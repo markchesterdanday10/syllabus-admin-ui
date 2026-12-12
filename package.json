@@ -6,7 +6,8 @@
     "start": "ng serve",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
-    "test": "ng test"
+    "test": "ng test --no-watch",
+    "prepare": "husky"
   },
   "private": true,
   "packageManager": "pnpm@12.29.0",
