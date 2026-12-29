@@ -39,7 +39,7 @@ describe('Account', () => {
       'Administrator',
       `Joined ${formatDate('2026-01-01T00:00:00.000Z')}`,
     ]);
-    expect(texts('h2')).toEqual(['Profile']);
+    expect(texts('h2')).toEqual(['Profile', 'Email']);
     expect(texts('mat-label')).not.toContain('Role');
   });
 
@@ -48,6 +48,24 @@ describe('Account', () => {
     await page.settle();
 
     expect(person()[0]).toBe('<b>Ana</b>');
+  });
+
+  it('saves one form without touching what was typed in the others', async () => {
+    await page.type('Full name', 'Unfinished');
+    await page.type('New email', 'new@example.com');
+    await page.type('Password to change email', 'password123');
+    press('Change email');
+
+    const http = TestBed.inject(HttpTestingController);
+    const call = await vi.waitFor(() => http.expectOne('/api/account/email'));
+    call.flush(testUser({ email: 'new@example.com' }));
+    await vi.waitFor(() => expect(success).toHaveBeenCalledExactlyOnceWith('Email changed.'));
+    await page.settle();
+
+    http.verify();
+    expect(texts('app-email-form p')).toEqual(['You log in with new@example.com.']);
+    expect(await page.value('New email')).toBe('');
+    expect(await page.value('Full name')).toBe('Unfinished');
   });
 
   it('shows a saved name at the top', async () => {
