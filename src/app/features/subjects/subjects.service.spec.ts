@@ -55,6 +55,17 @@ describe('SubjectsService', () => {
     expect(await list).toEqual(page);
   });
 
+  it('lists every subject for a select', async () => {
+    const all = subjects.listAll();
+    const call = http.expectOne(({ url }) => url === '/api/subjects');
+    call.flush({ items: [subject], total: 1, page: 1, pageSize: 100 });
+
+    expect(call.request.params.toString()).toBe(
+      'sort=courseCode&direction=asc&page=1&pageSize=100',
+    );
+    expect(await all).toEqual([subject]);
+  });
+
   it('gets one subject, whatever characters its ID has', async () => {
     const get = subjects.get('a/b');
     http.expectOne({ method: 'GET', url: '/api/subjects/a%2Fb' }).flush(subject);

@@ -3,6 +3,7 @@ import { Service, inject } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import { Page, SaveSubjectRequest, Subject } from '../../core/models';
+import { loadAll } from '../../shared/data-table/load-all';
 import { TableQuery } from '../../shared/data-table/table.model';
 import { toHttpParams } from '../../shared/data-table/table-params';
 
@@ -15,6 +16,15 @@ export class SubjectsService {
     return firstValueFrom(
       this.http.get<Page<Subject>>(this.baseUrl, { params: toHttpParams(query) }),
     );
+  }
+
+  /** Every subject, for a select. */
+  listAll(): Promise<Subject[]> {
+    return loadAll((query) => this.list(query), {
+      sort: 'courseCode',
+      direction: 'asc',
+      filters: {},
+    });
   }
 
   get(id: string): Promise<Subject> {
