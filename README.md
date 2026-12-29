@@ -36,7 +36,8 @@ These accounts exist only in the mock.
 ## Layout
 
 - `src/app/core/`: app-wide models and services
-- `src/app/shared/`: reusable components (added when first needed)
+- `src/app/layout/`: the signed-in shell, with sidebar and header
+- `src/app/shared/`: reusable components and form helpers
 - `src/app/features/`: one lazy-loaded folder per feature
 - `src/mocks/`: the mock API, development only
 - `src/styles/`: Material theme and design tokens

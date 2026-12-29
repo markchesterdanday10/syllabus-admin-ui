@@ -1,11 +1,81 @@
-import { Routes } from '@angular/router';
+import { inject } from '@angular/core';
+import { Route, Routes } from '@angular/router';
+import { homePath, REVIEWER_ROLES } from './core/auth/access';
+import { roleGuard, signedInGuard, signedOutGuard } from './core/auth/auth.guards';
+import { AuthService } from './core/auth/auth.service';
+
+/** A page that is not built yet. */
+function placeholder(path: string, title: string): Route {
+  return {
+    path,
+    title,
+    data: { heading: title },
+    loadComponent: () => import('./features/placeholder/placeholder').then((m) => m.Placeholder),
+  };
+}
+
+/** Redirects are resolved before guards run, so this has to wait for the session itself. */
+async function redirectHome(): Promise<string> {
+  const auth = inject(AuthService);
+  await auth.loadSession();
+  const user = auth.user();
+  return user ? homePath(user.role) : '/login';
+}
 
 export const routes: Routes = [
   {
     path: '',
-    pathMatch: 'full',
-    title: 'Home',
-    loadComponent: () => import('./features/home/home').then((m) => m.Home),
+    canActivate: [signedInGuard],
+    loadComponent: () => import('./layout/shell').then((m) => m.Shell),
+    children: [
+      {
+        path: '',
+        pathMatch: 'full',
+        redirectTo: redirectHome,
+      },
+      {
+        path: '',
+        canActivate: [roleGuard(REVIEWER_ROLES)],
+        children: [
+          placeholder('dashboard', 'Dashboard'),
+          placeholder('syllabi', 'Syllabi'),
+          placeholder('school-years', 'School years'),
+          placeholder('subjects', 'Subjects'),
+          placeholder('faculty', 'Faculty'),
+        ],
+      },
+      placeholder('my-files', 'My files'),
+      placeholder('account', 'Account'),
+    ],
+  },
+  {
+    path: '',
+    canActivate: [signedOutGuard],
+    loadComponent: () => import('./features/auth/auth-layout').then((m) => m.AuthLayout),
+    children: [
+      {
+        path: 'login',
+        title: 'Log in',
+        loadComponent: () => import('./features/auth/login/login').then((m) => m.Login),
+      },
+      {
+        path: 'signup',
+        title: 'Sign up',
+        loadComponent: () => import('./features/auth/signup/signup').then((m) => m.Signup),
+      },
+      {
+        path: 'forgot-password',
+        title: 'Forgot password',
+        loadComponent: () =>
+          import('./features/auth/forgot-password/forgot-password').then((m) => m.ForgotPassword),
+      },
+      {
+        path: 'reset-password',
+        title: 'Reset password',
+        loadComponent: () =>
+          import('./features/auth/reset-password/reset-password').then((m) => m.ResetPassword),
+      },
+    ],
   },
   {
     path: '**',
