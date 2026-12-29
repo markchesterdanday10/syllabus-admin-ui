@@ -42,5 +42,10 @@
     "typescript": "~6.0.2",
     "typescript-eslint": "^8.78.0",
     "vitest": "^4.0.8"
+  },
+  "msw": {
+    "workerDirectory": [
+      "public-dev"
+    ]
   }
 }
