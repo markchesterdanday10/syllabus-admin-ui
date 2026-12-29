@@ -41,6 +41,13 @@ export const routes: Routes = [
           placeholder('syllabi', 'Syllabi'),
           placeholder('school-years', 'School years'),
           {
+            path: 'school-years',
+            loadChildren: () =>
+              import('./features/school-years/school-years.routes').then(
+                (m) => m.SCHOOL_YEAR_ROUTES,
+              ),
+          },
+          {
             path: 'subjects',
             loadChildren: () =>
               import('./features/subjects/subjects.routes').then((m) => m.SUBJECT_ROUTES),
