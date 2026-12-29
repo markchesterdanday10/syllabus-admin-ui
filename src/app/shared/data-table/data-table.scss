@@ -1,0 +1,118 @@
+@use '@angular/material' as mat;
+
+:host {
+  display: block;
+
+  @include mat.paginator-overrides(
+    (
+      container-background-color: transparent,
+    )
+  );
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--app-space-sm) var(--app-space-md);
+  margin-block-end: var(--app-space-md);
+}
+
+app-table-search {
+  flex: 1 1 240px;
+  max-width: 400px;
+}
+
+.filter {
+  flex: 0 1 200px;
+}
+
+.export {
+  margin-inline-start: auto;
+}
+
+.frame {
+  position: relative;
+  border: 1px solid var(--mat-sys-outline-variant);
+  border-radius: var(--mat-sys-corner-medium);
+  background: var(--mat-sys-surface);
+}
+
+mat-progress-bar {
+  position: absolute;
+  inset-block-start: 0;
+  z-index: 1;
+  /* Quick loads do not flash the bar. */
+  animation: appear 0s 250ms backwards;
+}
+
+@keyframes appear {
+  from {
+    visibility: hidden;
+  }
+}
+
+.scroller {
+  overflow-x: auto;
+  border-radius: var(--mat-sys-corner-medium) var(--mat-sys-corner-medium) 0 0;
+
+  &:focus-visible {
+    outline: 2px solid var(--mat-sys-primary);
+    outline-offset: 2px;
+  }
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: var(--app-space-sm) var(--app-space-md);
+  text-align: start;
+}
+
+th {
+  height: 48px;
+  font: var(--mat-sys-title-small);
+  white-space: nowrap;
+}
+
+td {
+  /* Dates and school years stay on one line on phones, where the table scrolls. */
+  min-width: 136px;
+  height: 44px;
+  border-block-start: 1px solid var(--mat-sys-outline-variant);
+  font: var(--mat-sys-body-medium);
+}
+
+.end {
+  text-align: end;
+}
+
+a {
+  border-radius: var(--mat-sys-corner-extra-small);
+  color: var(--mat-sys-primary);
+
+  &:focus-visible {
+    outline: 2px solid var(--mat-sys-primary);
+    outline-offset: 2px;
+  }
+}
+
+mat-paginator {
+  padding-block: 4px;
+  border-block-start: 1px solid var(--mat-sys-outline-variant);
+}
+
+.empty,
+.clear {
+  margin: 0;
+  padding: var(--app-space-lg) var(--app-space-md);
+  text-align: center;
+}
+
+.clear {
+  padding-block-start: 0;
+}

@@ -1,0 +1,118 @@
+@if (searchLabel() || config().filters?.length || exportName()) {
+  <div class="toolbar">
+    @if (searchLabel(); as searchLabel) {
+      <app-table-search
+        [label]="searchLabel"
+        [value]="query().search ?? ''"
+        (valueChange)="changeSearch($event)"
+      />
+    }
+    @for (filter of config().filters; track filter.key) {
+      <mat-form-field class="filter">
+        <mat-label>{{ filter.label }}</mat-label>
+        <mat-select
+          [value]="query().filters[filter.key] ?? ''"
+          (valueChange)="changeFilter(filter.key, $event)"
+        >
+          <mat-option value="">All</mat-option>
+          @for (option of filter.options; track option.value) {
+            <mat-option [value]="option.value">{{ option.label }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+    }
+    @if (exportName(); as exportName) {
+      <app-table-export
+        class="export"
+        [name]="exportName"
+        [columns]="config().columns"
+        [query]="query()"
+        [load]="load()"
+        [disabled]="!total()"
+      />
+    }
+  </div>
+}
+
+<div class="frame">
+  @if (loading() && shown()) {
+    <mat-progress-bar mode="indeterminate" aria-label="Loading" />
+  }
+
+  <!-- Focusable, so that the keyboard can scroll it. -->
+  <div class="scroller" role="region" tabindex="0" [attr.aria-label]="label() + ' table'">
+    <table
+      matSort
+      matSortDisableClear
+      [attr.aria-label]="label()"
+      [attr.aria-busy]="loading()"
+      [matSortActive]="query().sort"
+      [matSortDirection]="query().direction"
+      (matSortChange)="changeSort($event)"
+    >
+      <thead>
+        <tr>
+          @for (column of config().columns; track column.key) {
+            @if (column.sortable) {
+              <th
+                scope="col"
+                [mat-sort-header]="column.key"
+                [arrowPosition]="column.align === 'end' ? 'before' : 'after'"
+              >
+                {{ column.header }}
+              </th>
+            } @else {
+              <th scope="col" [class.end]="column.align === 'end'">{{ column.header }}</th>
+            }
+          }
+        </tr>
+      </thead>
+      <tbody>
+        @for (row of rows(); track $index) {
+          <tr>
+            @for (column of config().columns; track column.key) {
+              <td [class.end]="column.align === 'end'">
+                @if (customCells().get(column.key); as template) {
+                  <ng-container
+                    [ngTemplateOutlet]="template"
+                    [ngTemplateOutletContext]="{ $implicit: row }"
+                  />
+                } @else if (column.link?.(row); as link) {
+                  <a [routerLink]="link">{{ column.value(row) }}</a>
+                } @else {
+                  {{ column.value(row) }}
+                }
+              </td>
+            }
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <app-load-state [loading]="loading() && !shown()" [error]="list.error()" (retry)="reload()" />
+
+  <div role="status">
+    @if (emptyText(); as text) {
+      <p class="empty">{{ text }}</p>
+    }
+  </div>
+  @if (nothingMatches()) {
+    <div class="clear">
+      <button matButton="outlined" type="button" (click)="clear()">{{ clearLabel() }}</button>
+    </div>
+  }
+
+  <!-- Announces the number of results, so it stays on the page once there are any to count. -->
+  @if (total() !== undefined) {
+    <mat-paginator
+      showFirstLastButtons
+      [attr.aria-label]="label() + ' pages'"
+      [length]="total()"
+      [pageIndex]="query().page - 1"
+      [pageSize]="query().pageSize"
+      [pageSizeOptions]="pageSizes"
+      (page)="changePage($event)"
+    />
+  }
+</div>
