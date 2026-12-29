@@ -55,7 +55,11 @@ export const routes: Routes = [
             loadChildren: () =>
               import('./features/subjects/subjects.routes').then((m) => m.SUBJECT_ROUTES),
           },
-          placeholder('faculty', 'Faculty'),
+          {
+            path: 'faculty',
+            loadChildren: () =>
+              import('./features/faculty/faculty.routes').then((m) => m.FACULTY_ROUTES),
+          },
         ],
       },
       {
