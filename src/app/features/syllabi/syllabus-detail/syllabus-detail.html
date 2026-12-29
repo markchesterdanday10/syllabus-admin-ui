@@ -4,6 +4,9 @@
   [backLabel]="areaName()"
 >
   @if (loaded(); as syllabus) {
+    @if (isReviewer()) {
+      <app-status-menu [syllabus]="syllabus" (saved)="show($event)" />
+    }
     @if (canEdit()) {
       <a matButton="outlined" [routerLink]="[areaPath(), syllabus.id, 'edit']">Edit</a>
       <button matButton="outlined" type="button" (click)="delete(syllabus)">Delete</button>

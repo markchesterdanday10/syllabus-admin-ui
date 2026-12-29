@@ -13,9 +13,10 @@ import { StatusChip } from '../../../shared/status-chip/status-chip';
 import { SyllabiService } from '../syllabi.service';
 import { canEditSyllabus } from '../syllabus-access';
 import { formatFileSize } from './file-size';
+import { StatusMenu } from './status-menu';
 
 @Component({
-  imports: [LoadState, MatButtonModule, PageHeader, RouterLink, StatusChip],
+  imports: [LoadState, MatButtonModule, PageHeader, RouterLink, StatusChip, StatusMenu],
   selector: 'app-syllabus-detail',
   styleUrl: './syllabus-detail.scss',
   templateUrl: './syllabus-detail.html',
@@ -58,6 +59,14 @@ export class SyllabusDetail {
     const user = this.auth.user();
     return user !== null && REVIEWER_ROLES.includes(user.role);
   });
+
+  /** Shows what was saved, without loading it again. */
+  protected show(saved: Syllabus): void {
+    // Setting the value also ends a running load, which could be that of the next syllabus.
+    if (saved.id === this.loaded()?.id) {
+      this.syllabus.set(saved);
+    }
+  }
 
   protected async delete({ id, title }: Syllabus): Promise<void> {
     const deleted = await this.confirm.open({
