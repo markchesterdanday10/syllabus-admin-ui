@@ -10,8 +10,7 @@ export const FACULTY_ROUTES: Routes = [
   {
     path: ':id',
     title: 'Faculty member',
-    data: { heading: 'Faculty member' },
-    loadComponent: () => import('../placeholder/placeholder').then((m) => m.Placeholder),
+    loadComponent: () => import('./faculty-detail/faculty-detail').then((m) => m.FacultyDetail),
   },
   {
     path: ':id/edit',

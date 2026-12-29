@@ -26,6 +26,7 @@ describe('App', () => {
         import('./layout/shell'),
         import('./features/auth/login/login'),
         import('./features/faculty/faculty.routes'),
+        import('./features/faculty/faculty-detail/faculty-detail'),
         import('./features/faculty/faculty-list/faculty-list'),
         import('./features/school-years/school-years.routes'),
         import('./features/school-years/school-year-new/school-year-new'),
