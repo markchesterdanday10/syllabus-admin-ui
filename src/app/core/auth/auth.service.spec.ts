@@ -85,6 +85,19 @@ describe('AuthService', () => {
     expect(auth.user()).toBeNull();
   });
 
+  it('shows changes to the signed-in user only', async () => {
+    const renamed = { ...user, name: 'Ana Reyes' };
+    auth.updateUser(renamed);
+    expect(auth.user()).toBeNull();
+
+    await logIn();
+    auth.updateUser({ ...renamed, id: 'u2' });
+    expect(auth.user()).toEqual(user);
+
+    auth.updateUser(renamed);
+    expect(auth.user()).toEqual(renamed);
+  });
+
   it('counts an already ended session as logged out', async () => {
     await logIn();
     const logout = auth.logout();

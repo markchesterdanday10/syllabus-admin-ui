@@ -59,6 +59,11 @@ export class AuthService {
     await this.post<null>('reset-password', request);
   }
 
+  /** Shows changes to the signed-in user. Ignores anyone else, so callers need not check. */
+  updateUser(user: User): void {
+    this.userState.update((current) => (current?.id === user.id ? user : current));
+  }
+
   /** Forgets the user in the browser only. */
   clearSession(): void {
     this.userState.set(null);
