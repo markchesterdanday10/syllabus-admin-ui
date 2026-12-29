@@ -36,9 +36,8 @@ export const SYLLABI_ROUTES: Routes = [
       {
         path: 'new',
         title: 'Add syllabus',
-        data: { heading: 'Add syllabus' },
         canActivate: [roleGuard(['administrator'])],
-        loadComponent: placeholder,
+        loadComponent: () => import('./syllabus-new/syllabus-new').then((m) => m.SyllabusNew),
       },
       ...SYLLABUS_PAGES,
     ],
@@ -59,8 +58,7 @@ export const MY_FILES_ROUTES: Routes = [
       {
         path: 'new',
         title: 'Add syllabus',
-        data: { heading: 'Add syllabus' },
-        loadComponent: placeholder,
+        loadComponent: () => import('./syllabus-new/syllabus-new').then((m) => m.SyllabusNew),
       },
       ...SYLLABUS_PAGES,
     ],

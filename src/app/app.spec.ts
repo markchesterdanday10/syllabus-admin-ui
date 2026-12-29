@@ -31,6 +31,7 @@ describe('App', () => {
         import('./features/subjects/subject-new/subject-new'),
         import('./features/syllabi/syllabi.routes'),
         import('./features/syllabi/my-files/my-files'),
+        import('./features/syllabi/syllabus-new/syllabus-new'),
         import('./features/placeholder/placeholder'),
       ]),
     30_000,
