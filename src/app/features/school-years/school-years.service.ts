@@ -3,6 +3,7 @@ import { Service, inject } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import { Page, SaveSchoolYearRequest, SchoolYear } from '../../core/models';
+import { loadAll } from '../../shared/data-table/load-all';
 import { TableQuery } from '../../shared/data-table/table.model';
 import { toHttpParams } from '../../shared/data-table/table-params';
 
@@ -15,6 +16,15 @@ export class SchoolYearsService {
     return firstValueFrom(
       this.http.get<Page<SchoolYear>>(this.baseUrl, { params: toHttpParams(query) }),
     );
+  }
+
+  /** Every school year, for a select. Newest first. */
+  listAll(): Promise<SchoolYear[]> {
+    return loadAll((query) => this.list(query), {
+      sort: 'startDate',
+      direction: 'desc',
+      filters: {},
+    });
   }
 
   get(id: string): Promise<SchoolYear> {

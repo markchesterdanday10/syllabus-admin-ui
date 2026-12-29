@@ -53,6 +53,17 @@ describe('SchoolYearsService', () => {
     expect(await list).toEqual(page);
   });
 
+  it('lists every school year for a select', async () => {
+    const all = schoolYears.listAll();
+    const call = http.expectOne(({ url }) => url === '/api/school-years');
+    call.flush({ items: [schoolYear], total: 1, page: 1, pageSize: 100 });
+
+    expect(call.request.params.toString()).toBe(
+      'sort=startDate&direction=desc&page=1&pageSize=100',
+    );
+    expect(await all).toEqual([schoolYear]);
+  });
+
   it('gets one school year', async () => {
     const get = schoolYears.get('y1');
     http.expectOne({ method: 'GET', url: '/api/school-years/y1' }).flush(schoolYear);
