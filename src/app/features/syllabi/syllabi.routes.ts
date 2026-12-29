@@ -54,8 +54,7 @@ export const MY_FILES_ROUTES: Routes = [
       {
         path: '',
         title: 'My files',
-        data: { heading: 'My files' },
-        loadComponent: placeholder,
+        loadComponent: () => import('./my-files/my-files').then((m) => m.MyFiles),
       },
       {
         path: 'new',
