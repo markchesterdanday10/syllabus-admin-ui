@@ -14,8 +14,7 @@ const SYLLABUS_PAGES: Routes = [
   {
     path: ':id/edit',
     title: 'Edit syllabus',
-    data: { heading: 'Edit syllabus' },
-    loadComponent: placeholder,
+    loadComponent: () => import('./syllabus-edit/syllabus-edit').then((m) => m.SyllabusEdit),
   },
 ];
 
