@@ -1,0 +1,33 @@
+import { TestBed } from '@angular/core/testing';
+import { ThemeService } from '../../core/theme/theme.service';
+import { ThemeMenu } from './theme-menu';
+
+describe('ThemeMenu', () => {
+  beforeEach(() => localStorage.clear());
+
+  afterEach(() => {
+    localStorage.clear();
+    document.documentElement.style.colorScheme = '';
+  });
+
+  it('changes the theme and names the current choice', async () => {
+    const fixture = TestBed.createComponent(ThemeMenu);
+    await fixture.whenStable();
+    const trigger = (fixture.nativeElement as HTMLElement).querySelector('button');
+    expect(trigger?.getAttribute('aria-label')).toBe('Theme: System');
+
+    trigger?.click();
+    await fixture.whenStable();
+    const items = [...document.querySelectorAll<HTMLElement>('[role=menuitemradio]')];
+    expect(items.map((item) => item.getAttribute('aria-checked'))).toEqual([
+      'false',
+      'false',
+      'true',
+    ]);
+    items[1].click();
+    await fixture.whenStable();
+
+    expect(TestBed.inject(ThemeService).preference()).toBe('dark');
+    expect(trigger?.getAttribute('aria-label')).toBe('Theme: Dark');
+  });
+});
