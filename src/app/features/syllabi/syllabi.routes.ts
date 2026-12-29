@@ -31,8 +31,7 @@ export const SYLLABI_ROUTES: Routes = [
       {
         path: '',
         title: 'Syllabi',
-        data: { heading: 'Syllabi' },
-        loadComponent: placeholder,
+        loadComponent: () => import('./syllabus-list/syllabus-list').then((m) => m.SyllabusList),
       },
       {
         path: 'new',
