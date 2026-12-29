@@ -3,6 +3,11 @@ import { roleGuard } from '../../core/auth/auth.guards';
 
 export const SUBJECT_ROUTES: Routes = [
   {
+    path: '',
+    title: 'Subjects',
+    loadComponent: () => import('./subject-list/subject-list').then((m) => m.SubjectList),
+  },
+  {
     path: 'new',
     title: 'Add subject',
     canActivate: [roleGuard(['administrator'])],
