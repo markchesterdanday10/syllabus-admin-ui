@@ -15,12 +15,16 @@
   "private": true,
   "packageManager": "pnpm@12.29.0",
   "dependencies": {
+    "@angular/cdk": "^22.3.5",
     "@angular/common": "^22.1.0",
     "@angular/compiler": "^22.1.0",
     "@angular/core": "^22.1.0",
     "@angular/forms": "^22.1.0",
+    "@angular/material": "^22.3.5",
     "@angular/platform-browser": "^22.1.0",
     "@angular/router": "^22.1.0",
+    "@fontsource-variable/open-sans": "^6.0.1",
+    "@fontsource/material-symbols-outlined": "^6.0.0",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0"
   },

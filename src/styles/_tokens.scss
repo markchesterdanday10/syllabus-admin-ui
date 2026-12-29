@@ -1,0 +1,15 @@
+// App-level tokens, for what Material's `--mat-sys-*` tokens do not cover.
+
+html {
+  // Syllabus statuses. Always use a text color with its own background: each pair meets 4.5:1.
+  --app-status-needs-review-text: light-dark(#7a4a00, #ffcf80);
+  --app-status-needs-review-background: light-dark(#fff1d6, #3d2c0a);
+  --app-status-needs-revisions-text: light-dark(#a3261f, #ffb4ab);
+  --app-status-needs-revisions-background: light-dark(#fde8e6, #4a1a17);
+  --app-status-approved-text: light-dark(#1e6b2b, #a5d6a7);
+  --app-status-approved-background: light-dark(#e3f4e5, #17351b);
+
+  --app-space-sm: 8px;
+  --app-space-md: 16px;
+  --app-space-lg: 24px;
+}

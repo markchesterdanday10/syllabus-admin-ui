@@ -1,0 +1,87 @@
+@use '@angular/material' as mat;
+
+// Material's azure palette supplies the full set of tones. The overrides bring it to the MUI blue
+// family and neutral greys of the app this one replaces. Blue 800 is used in light mode because
+// #2196f3 does not reach 4.5:1 on white.
+$overrides: (
+  primary: light-dark(#1565c0, #90caf9),
+  on-primary: light-dark(#ffffff, #0a2a47),
+  primary-container: light-dark(#d3e6fb, #0d4a86),
+  on-primary-container: light-dark(#0a3869, #d3e6fb),
+  inverse-primary: light-dark(#90caf9, #0d47a1),
+  secondary-container: light-dark(#dcebfa, #1f3b57),
+  on-secondary-container: light-dark(#10375f, #d3e6fb),
+  surface-tint: light-dark(#1565c0, #90caf9),
+  // Page background, then the raised surfaces on top of it (cards, tables, menus, dialogs).
+  background: light-dark(#fafafa, #121212),
+  on-background: light-dark(#212121, #e6e6e6),
+  surface: light-dark(#ffffff, #1e1e1e),
+  surface-bright: light-dark(#ffffff, #383838),
+  surface-dim: light-dark(#e0e0e0, #121212),
+  surface-container-lowest: light-dark(#ffffff, #0e0e0e),
+  surface-container-low: light-dark(#ffffff, #1e1e1e),
+  surface-container: light-dark(#ffffff, #242424),
+  surface-container-high: light-dark(#f5f5f5, #2a2a2a),
+  surface-container-highest: light-dark(#eeeeee, #323232),
+  surface-variant: light-dark(#eeeeee, #3a3a3a),
+  on-surface: light-dark(#212121, #e6e6e6),
+  on-surface-variant: light-dark(#5c5c5c, #b8b8b8),
+  outline: light-dark(#808080, #8c8c8c),
+  outline-variant: light-dark(#e0e0e0, #3a3a3a),
+  // Softly rounded corners. `corner-full` is left alone: switches, radios and badges need it.
+  corner-extra-small: 6px,
+  corner-extra-small-top: 6px 6px 0 0,
+  corner-medium: 8px,
+  corner-large: 12px,
+  corner-large-top: 12px 12px 0 0,
+  corner-large-start: 12px 0 0 12px,
+  corner-large-end: 0 12px 12px 0,
+  corner-extra-large: 12px,
+  corner-extra-large-top: 12px 12px 0 0,
+);
+
+html {
+  // Follows the operating system. ThemeService sets an inline value when the user picks a theme.
+  color-scheme: light dark;
+
+  @include mat.theme(
+    (
+      color: mat.$azure-palette,
+      typography: (
+        plain-family: (
+          'Open Sans',
+          sans-serif,
+        ),
+        medium-weight: 600,
+      ),
+      density: -2,
+    ),
+    $overrides
+  );
+
+  // Buttons are pills by default in Material 3.
+  @include mat.button-overrides(
+    (
+      filled-container-shape: var(--mat-sys-corner-small),
+      outlined-container-shape: var(--mat-sys-corner-small),
+      protected-container-shape: var(--mat-sys-corner-small),
+      text-container-shape: var(--mat-sys-corner-small),
+      tonal-container-shape: var(--mat-sys-corner-small),
+    )
+  );
+
+  // The density scale leaves toggles at 40px. Match the 32px buttons.
+  @include mat.button-toggle-overrides(
+    (
+      shape: var(--mat-sys-corner-small),
+      height: 32px,
+    )
+  );
+
+  // A visible ring for keyboard focus, in place of a faint tint.
+  @include mat.strong-focus-indicators(
+    (
+      border-color: var(--mat-sys-primary),
+    )
+  );
+}
