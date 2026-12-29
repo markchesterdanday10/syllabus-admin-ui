@@ -1,0 +1,75 @@
+import { Component, computed, inject, input, resource } from '@angular/core';
+import { MatButtonModule } from '@angular/material/button';
+import { Router, RouterLink } from '@angular/router';
+import { REVIEWER_ROLES } from '../../../core/auth/access';
+import { AuthService } from '../../../core/auth/auth.service';
+import { DEPARTMENT_LABELS, Syllabus } from '../../../core/models';
+import { NotifyService } from '../../../core/notify/notify.service';
+import { ConfirmService } from '../../../shared/confirm-dialog/confirm.service';
+import { formatDateTime } from '../../../shared/format';
+import { LoadState } from '../../../shared/load-state/load-state';
+import { PageHeader } from '../../../shared/page-header/page-header';
+import { StatusChip } from '../../../shared/status-chip/status-chip';
+import { SyllabiService } from '../syllabi.service';
+import { canEditSyllabus } from '../syllabus-access';
+import { formatFileSize } from './file-size';
+
+@Component({
+  imports: [LoadState, MatButtonModule, PageHeader, RouterLink, StatusChip],
+  selector: 'app-syllabus-detail',
+  styleUrl: './syllabus-detail.scss',
+  templateUrl: './syllabus-detail.html',
+})
+export class SyllabusDetail {
+  private readonly auth = inject(AuthService);
+  private readonly confirm = inject(ConfirmService);
+  private readonly notify = inject(NotifyService);
+  private readonly router = inject(Router);
+  private readonly syllabi = inject(SyllabiService);
+
+  /** From the route, like the two below. */
+  readonly id = input.required<string>();
+  /** The list this page was opened from: every syllabus, or the user's own. */
+  readonly areaPath = input.required<string>();
+  readonly areaName = input.required<string>();
+
+  protected readonly departmentLabels = DEPARTMENT_LABELS;
+  protected readonly formatDateTime = formatDateTime;
+  protected readonly formatFileSize = formatFileSize;
+
+  protected readonly syllabus = resource({
+    params: () => this.id(),
+    loader: ({ params: id }) => this.syllabi.get(id),
+  });
+  /** Reading the value of a failed resource throws. */
+  protected readonly loaded = computed(() =>
+    this.syllabus.hasValue() ? this.syllabus.value() : undefined,
+  );
+  protected readonly subjectName = computed(() => {
+    const subject = this.loaded()?.subject;
+    return subject && `${subject.courseCode}: ${subject.title}`;
+  });
+
+  protected readonly canEdit = computed(() => {
+    const syllabus = this.loaded();
+    return syllabus !== undefined && canEditSyllabus(this.auth.user(), syllabus);
+  });
+  protected readonly isReviewer = computed(() => {
+    const user = this.auth.user();
+    return user !== null && REVIEWER_ROLES.includes(user.role);
+  });
+
+  protected async delete({ id, title }: Syllabus): Promise<void> {
+    const deleted = await this.confirm.open({
+      title: 'Delete syllabus?',
+      message: `${title} will be deleted, along with its comments and past versions. This cannot be undone.`,
+      confirmLabel: 'Delete',
+      destructive: true,
+      action: () => this.syllabi.delete(id),
+    });
+    if (deleted) {
+      this.notify.success('Syllabus deleted.');
+      await this.router.navigateByUrl(this.areaPath());
+    }
+  }
+}

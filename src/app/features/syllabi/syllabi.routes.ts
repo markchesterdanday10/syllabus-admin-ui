@@ -1,15 +1,11 @@
 import { Routes } from '@angular/router';
 import { roleGuard } from '../../core/auth/auth.guards';
 
-/** Not built yet. */
-const placeholder = () => import('../placeholder/placeholder').then((m) => m.Placeholder);
-
 const SYLLABUS_PAGES: Routes = [
   {
     path: ':id',
     title: 'Syllabus',
-    data: { heading: 'Syllabus' },
-    loadComponent: placeholder,
+    loadComponent: () => import('./syllabus-detail/syllabus-detail').then((m) => m.SyllabusDetail),
   },
   {
     path: ':id/edit',
