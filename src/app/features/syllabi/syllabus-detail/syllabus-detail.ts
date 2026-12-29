@@ -10,6 +10,7 @@ import { formatDateTime } from '../../../shared/format';
 import { LoadState } from '../../../shared/load-state/load-state';
 import { PageHeader } from '../../../shared/page-header/page-header';
 import { StatusChip } from '../../../shared/status-chip/status-chip';
+import { canOpenFaculty } from '../../faculty/faculty-access';
 import { SyllabiService } from '../syllabi.service';
 import { canEditSyllabus } from '../syllabus-access';
 import { SyllabusComments } from '../syllabus-comments/syllabus-comments';
@@ -65,6 +66,10 @@ export class SyllabusDetail {
   protected readonly canEdit = computed(() => {
     const syllabus = this.loaded();
     return syllabus !== undefined && canEditSyllabus(this.auth.user(), syllabus);
+  });
+  protected readonly canOpenAuthor = computed(() => {
+    const syllabus = this.loaded();
+    return syllabus !== undefined && canOpenFaculty(this.auth.user(), syllabus.author);
   });
   protected readonly isReviewer = computed(() => {
     const user = this.auth.user();
