@@ -1,51 +1,91 @@
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { MatIconRegistry } from '@angular/material/icon';
 import { Router } from '@angular/router';
 import { App } from './app';
 import { appConfig } from './app.config';
-import { ThemeService } from './core/theme/theme.service';
+import { Role, User } from './core/models';
+
+function userWith(role: Role): User {
+  return {
+    id: 'u1',
+    employeeId: 'E-1',
+    name: 'Ana Cruz',
+    email: 'ana@example.com',
+    department: 'wmad',
+    role,
+    createdAt: '2026-01-01T00:00:00.000Z',
+  };
+}
 
 describe('App', () => {
+  // The first load can outlast a test's own waiting time on a busy machine.
+  beforeAll(
+    () => Promise.all([import('./layout/shell'), import('./features/auth/login/login')]),
+    30_000,
+  );
+
   beforeEach(() => {
-    localStorage.clear();
-    TestBed.configureTestingModule({ providers: appConfig.providers });
+    TestBed.configureTestingModule({
+      providers: [...appConfig.providers, provideHttpClientTesting()],
+    });
   });
 
-  afterEach(() => {
-    localStorage.clear();
-    document.documentElement.style.colorScheme = '';
-  });
-
-  async function openPage(url: string): Promise<HTMLElement> {
+  /** Opens an address as a fresh page load, answering the session check. */
+  async function open(url: string, role: Role | null): Promise<string> {
     const fixture = TestBed.createComponent(App);
-    await TestBed.inject(Router).navigateByUrl(url);
+    const router = TestBed.inject(Router);
+    const http = TestBed.inject(HttpTestingController);
+    const navigation = router.navigateByUrl(url);
+    const session = await vi.waitFor(() => http.expectOne('/api/auth/session'));
+    if (role) {
+      session.flush({ user: userWith(role) });
+    } else {
+      session.flush(
+        { code: 'unauthenticated', message: 'Please log in.' },
+        { status: 401, statusText: 'Unauthorized' },
+      );
+    }
+    await navigation;
     await fixture.whenStable();
-    return fixture.nativeElement as HTMLElement;
+    return router.url;
   }
 
-  it('shows the home page', async () => {
-    const page = await openPage('/');
-
-    expect(page.querySelector('h1')?.textContent).toBe('CICT Syllabus Admin');
-    expect(document.title).toBe('Home | CICT Syllabus Admin');
+  it.each<[string, Role | null, string]>([
+    // Signed out
+    ['/', null, '/login'],
+    ['/dashboard', null, '/login?returnUrl=%2Fdashboard'],
+    ['/subjects?page=2', null, '/login?returnUrl=%2Fsubjects%3Fpage%3D2'],
+    ['/signup', null, '/signup'],
+    ['/reset-password?token=t', null, '/reset-password?token=t'],
+    // Home depends on the role
+    ['/', 'administrator', '/dashboard'],
+    ['/', 'area-chair', '/dashboard'],
+    ['/', 'faculty', '/my-files'],
+    // Faculty cannot open reviewer pages
+    ['/dashboard', 'faculty', '/my-files'],
+    ['/syllabi', 'faculty', '/my-files'],
+    ['/school-years', 'faculty', '/my-files'],
+    ['/subjects', 'faculty', '/my-files'],
+    ['/faculty', 'faculty', '/my-files'],
+    ['/account', 'faculty', '/account'],
+    ['/faculty', 'area-chair', '/faculty'],
+    // Already signed in
+    ['/login', 'administrator', '/dashboard'],
+    ['/signup', 'faculty', '/my-files'],
+  ])('opening %s as %s ends at %s', async (url, role, expected) => {
+    expect(await open(url, role)).toBe(expected);
   });
 
   it('shows the not-found page for an unknown address', async () => {
-    const page = await openPage('/no-such-page');
+    const fixture = TestBed.createComponent(App);
+    await TestBed.inject(Router).navigateByUrl('/no-such-page');
+    await fixture.whenStable();
 
-    expect(page.querySelector('h1')?.textContent).toBe('Page not found');
-    expect(document.title).toBe('Page not found | CICT Syllabus Admin');
-  });
-
-  it('changes the theme from the home page', async () => {
-    const page = await openPage('/');
-    const dark = [...page.querySelectorAll('button')].find((button) =>
-      button.textContent.includes('Dark'),
+    expect((fixture.nativeElement as HTMLElement).querySelector('h1')?.textContent).toBe(
+      'Page not found',
     );
-
-    dark?.click();
-
-    expect(TestBed.inject(ThemeService).preference()).toBe('dark');
+    expect(document.title).toBe('Page not found | CICT Syllabus Admin');
   });
 
   it('uses the self-hosted icon font by default', () => {
