@@ -21,7 +21,13 @@ function userWith(role: Role): User {
 describe('App', () => {
   // The first load can outlast a test's own waiting time on a busy machine.
   beforeAll(
-    () => Promise.all([import('./layout/shell'), import('./features/auth/login/login')]),
+    () =>
+      Promise.all([
+        import('./layout/shell'),
+        import('./features/auth/login/login'),
+        import('./features/subjects/subjects.routes'),
+        import('./features/subjects/subject-new/subject-new'),
+      ]),
     30_000,
   );
 
@@ -70,6 +76,11 @@ describe('App', () => {
     ['/faculty', 'faculty', '/my-files'],
     ['/account', 'faculty', '/account'],
     ['/faculty', 'area-chair', '/faculty'],
+    // Only administrators add and edit
+    ['/subjects/new', 'administrator', '/subjects/new'],
+    ['/subjects/new', 'area-chair', '/dashboard'],
+    ['/subjects/s1/edit', 'area-chair', '/dashboard'],
+    ['/subjects/s1/edit', 'faculty', '/my-files'],
     // Already signed in
     ['/login', 'administrator', '/dashboard'],
     ['/signup', 'faculty', '/my-files'],

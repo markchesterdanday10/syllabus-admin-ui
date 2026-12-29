@@ -1,0 +1,31 @@
+<form novalidate (submit)="submit($event)">
+  <mat-form-field>
+    <mat-label>Course code</mat-label>
+    <input matInput autocomplete="off" spellcheck="false" [formField]="form.courseCode" />
+    <mat-error>{{ form.courseCode().errors()[0]?.message }}</mat-error>
+  </mat-form-field>
+
+  <mat-form-field>
+    <mat-label>Title</mat-label>
+    <input matInput autocomplete="off" [formField]="form.title" />
+    <mat-error>{{ form.title().errors()[0]?.message }}</mat-error>
+  </mat-form-field>
+
+  <!-- Not type="number": scrolling over a focused number field changes its value unnoticed. -->
+  <mat-form-field>
+    <mat-label>Credit units</mat-label>
+    <input matInput autocomplete="off" inputmode="decimal" [formField]="form.creditUnits" />
+    <mat-hint>From 0.5 to 12, in steps of 0.5</mat-hint>
+    <mat-error>{{ form.creditUnits().errors()[0]?.message }}</mat-error>
+  </mat-form-field>
+
+  <mat-form-field>
+    <mat-label>Description</mat-label>
+    <textarea matInput rows="6" [formField]="form.description"></textarea>
+    <mat-error>{{ form.description().errors()[0]?.message }}</mat-error>
+  </mat-form-field>
+
+  <app-form-actions [pending]="form().submitting()" [cancelLink]="cancelLink()">
+    {{ subject() ? 'Save changes' : 'Add subject' }}
+  </app-form-actions>
+</form>
