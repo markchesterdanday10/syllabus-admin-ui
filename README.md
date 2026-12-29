@@ -1,59 +1,47 @@
-# SyllabusAdminUi
+# CICT Syllabus Admin UI
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.1.6.
+Angular admin panel for submitting, reviewing and approving course syllabi. It is a rebuild of the
+earlier React and Firebase app. The Express backend comes later, so development runs on a mock API.
 
-## Development server
-
-To start a local development server, run:
-
-```bash
-ng serve
-```
-
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Run it
 
 ```bash
-ng generate component component-name
+pnpm install
+pnpm start
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Open http://localhost:4200. `pnpm start` also starts the mock API in the browser. Its data is made
+up and resets when you reload the page.
 
-```bash
-ng generate --help
-```
+| Role          | Email                 | Password      |
+| ------------- | --------------------- | ------------- |
+| Administrator | `admin@example.com`   | `password123` |
+| Area chair    | `chair@example.com`   | `password123` |
+| Faculty       | `faculty@example.com` | `password123` |
 
-## Building
+These accounts exist only in the mock.
 
-To build the project run:
+## Commands
 
-```bash
-ng build
-```
+| Command             | What it does                                    |
+| ------------------- | ----------------------------------------------- |
+| `pnpm start`        | Development server with the mock API            |
+| `pnpm build`        | Production build in `dist/`, without the mocks  |
+| `pnpm test`         | Unit tests (Vitest)                             |
+| `pnpm lint`         | ESLint, including template accessibility checks |
+| `pnpm type-check`   | Type check without building                     |
+| `pnpm format`       | Format `src/` with Prettier                     |
+| `pnpm format:check` | Check formatting without changing files         |
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+## Layout
 
-## Running unit tests
+- `src/app/core/`: app-wide models and services
+- `src/app/shared/`: reusable components (added when first needed)
+- `src/app/features/`: one lazy-loaded folder per feature
+- `src/mocks/`: the mock API, development only
+- `src/styles/`: Material theme and design tokens
+- `src/environments/`: settings per build
+- `docs/openapi.yaml`: the API contract that the mock follows and the backend will implement
+- `public-dev/`: files served in development only
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+File upload, download and avatars are not built yet.
