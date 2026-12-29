@@ -1,0 +1,35 @@
+// Shared by the sections of the account page.
+
+:host {
+  display: block;
+  padding-block: var(--app-space-lg);
+  border-block-start: 1px solid var(--mat-sys-outline-variant);
+}
+
+h2 {
+  margin: 0;
+  font: var(--mat-sys-title-large);
+}
+
+p,
+dl,
+dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+h2 + p {
+  margin-block-start: var(--app-space-sm);
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-md);
+  margin-block-start: var(--app-space-md);
+}
+
+app-submit-button,
+button {
+  align-self: flex-start;
+}

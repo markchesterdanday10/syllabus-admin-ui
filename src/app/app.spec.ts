@@ -25,6 +25,7 @@ describe('App', () => {
       Promise.all([
         import('./layout/shell'),
         import('./features/auth/login/login'),
+        import('./features/account/account'),
         import('./features/faculty/faculty.routes'),
         import('./features/faculty/faculty-detail/faculty-detail'),
         import('./features/faculty/faculty-list/faculty-list'),
