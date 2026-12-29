@@ -6,7 +6,7 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { Page } from '../../core/models';
 import { NotifyService } from '../../core/notify/notify.service';
 import { toCsv } from './csv';
-import { MAX_PAGE_SIZE } from './table-params';
+import { loadAll } from './load-all';
 import { TableColumn, TableQuery } from './table.model';
 
 /** Downloads every row that matches the query, not only the page on screen. */
@@ -56,7 +56,7 @@ export class TableExport<T> {
     }
     this.exporting.set(true);
     try {
-      const rows = await this.loadAll();
+      const rows = await loadAll(this.load(), this.query(), () => this.destroyRef.destroyed);
       // A download, or its failure, would be a surprise on another page.
       if (!this.destroyRef.destroyed) {
         this.download(toCsv(this.columns(), rows));
@@ -68,20 +68,6 @@ export class TableExport<T> {
     } finally {
       this.exporting.set(false);
     }
-  }
-
-  private async loadAll(): Promise<T[]> {
-    const load = this.load();
-    const query = this.query();
-    const rows: T[] = [];
-    for (let page = 1; !this.destroyRef.destroyed; page++) {
-      const { items, total } = await load({ ...query, page, pageSize: MAX_PAGE_SIZE });
-      rows.push(...items);
-      if (items.length === 0 || rows.length >= total) {
-        break;
-      }
-    }
-    return rows;
   }
 
   private download(csv: string): void {
