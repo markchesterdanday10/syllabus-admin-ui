@@ -68,6 +68,13 @@ export class FormPage<T> {
     await (await this.input(label)).setValue(text);
   }
 
+  /** Fills a field at once. `type` sends every key, which is too slow for long text. */
+  async paste(label: string, text: string): Promise<void> {
+    const input = await (await this.input(label)).host();
+    await input.setInputValue(text);
+    await input.dispatchEvent('input');
+  }
+
   async value(label: string): Promise<string> {
     return (await this.input(label)).getValue();
   }
