@@ -28,6 +28,7 @@ describe('App', () => {
         import('./features/faculty/faculty.routes'),
         import('./features/faculty/faculty-detail/faculty-detail'),
         import('./features/faculty/faculty-list/faculty-list'),
+        import('./features/faculty/faculty-edit/faculty-edit'),
         import('./features/school-years/school-years.routes'),
         import('./features/school-years/school-year-new/school-year-new'),
         import('./features/subjects/subjects.routes'),

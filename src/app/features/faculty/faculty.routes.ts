@@ -15,8 +15,7 @@ export const FACULTY_ROUTES: Routes = [
   {
     path: ':id/edit',
     title: 'Edit faculty member',
-    data: { heading: 'Edit faculty member' },
     canActivate: [roleGuard(['administrator'])],
-    loadComponent: () => import('../placeholder/placeholder').then((m) => m.Placeholder),
+    loadComponent: () => import('./faculty-edit/faculty-edit').then((m) => m.FacultyEdit),
   },
 ];
