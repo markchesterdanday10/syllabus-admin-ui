@@ -40,7 +40,6 @@ export const routes: Routes = [
           placeholder('dashboard', 'Dashboard'),
           placeholder('syllabi', 'Syllabi'),
           placeholder('school-years', 'School years'),
-          placeholder('subjects', 'Subjects'),
           {
             path: 'subjects',
             loadChildren: () =>
