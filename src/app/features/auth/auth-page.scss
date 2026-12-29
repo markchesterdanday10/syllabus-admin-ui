@@ -1,0 +1,44 @@
+// Shared by the pages inside AuthLayout.
+
+:host {
+  display: block;
+}
+
+h1 {
+  margin: 0;
+  font: var(--mat-sys-headline-small);
+
+  // Only focused by code, to announce a page whose content was replaced.
+  &:focus {
+    outline: none;
+  }
+}
+
+p {
+  margin: var(--app-space-sm) 0 0;
+  color: var(--mat-sys-on-surface-variant);
+  overflow-wrap: anywhere;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-md);
+  margin-top: var(--app-space-lg);
+}
+
+a:not([matButton]) {
+  color: var(--mat-sys-primary);
+}
+
+.form-error {
+  margin: 0;
+  padding: var(--app-space-sm) var(--app-space-md);
+  border-radius: var(--mat-sys-corner-small);
+  background: var(--mat-sys-error-container);
+  color: var(--mat-sys-on-error-container);
+}
+
+.action {
+  margin-top: var(--app-space-lg);
+}
