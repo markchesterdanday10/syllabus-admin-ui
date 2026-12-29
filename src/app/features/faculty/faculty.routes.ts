@@ -5,8 +5,7 @@ export const FACULTY_ROUTES: Routes = [
   {
     path: '',
     title: 'Faculty',
-    data: { heading: 'Faculty' },
-    loadComponent: () => import('../placeholder/placeholder').then((m) => m.Placeholder),
+    loadComponent: () => import('./faculty-list/faculty-list').then((m) => m.FacultyList),
   },
   {
     path: ':id',
