@@ -67,7 +67,11 @@ export const routes: Routes = [
         loadChildren: () =>
           import('./features/syllabi/syllabi.routes').then((m) => m.MY_FILES_ROUTES),
       },
-      placeholder('account', 'Account'),
+      {
+        path: 'account',
+        title: 'Account',
+        loadComponent: () => import('./features/account/account').then((m) => m.Account),
+      },
     ],
   },
   {
