@@ -25,6 +25,8 @@ describe('App', () => {
       Promise.all([
         import('./layout/shell'),
         import('./features/auth/login/login'),
+        import('./features/school-years/school-years.routes'),
+        import('./features/school-years/school-year-new/school-year-new'),
         import('./features/subjects/subjects.routes'),
         import('./features/subjects/subject-new/subject-new'),
       ]),
@@ -77,6 +79,10 @@ describe('App', () => {
     ['/account', 'faculty', '/account'],
     ['/faculty', 'area-chair', '/faculty'],
     // Only administrators add and edit
+    ['/school-years/new', 'administrator', '/school-years/new'],
+    ['/school-years/new', 'area-chair', '/dashboard'],
+    ['/school-years/y1/edit', 'area-chair', '/dashboard'],
+    ['/school-years/y1/edit', 'faculty', '/my-files'],
     ['/subjects/new', 'administrator', '/subjects/new'],
     ['/subjects/new', 'area-chair', '/dashboard'],
     ['/subjects/s1/edit', 'area-chair', '/dashboard'],
