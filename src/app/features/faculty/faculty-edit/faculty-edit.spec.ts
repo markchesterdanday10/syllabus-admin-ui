@@ -2,6 +2,8 @@ import { TestbedHarnessEnvironment } from '@angular/cdk/testing/testbed';
 import { signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { MatFormFieldHarness } from '@angular/material/form-field/testing';
+import { MATERIAL_ANIMATIONS } from '@angular/material/core';
+import { MatDialog } from '@angular/material/dialog';
 import { MatSelectHarness } from '@angular/material/select/testing';
 import { Router, provideRouter } from '@angular/router';
 import { AuthService } from '../../../core/auth/auth.service';
@@ -26,6 +28,9 @@ describe('FacultyEdit', () => {
   let fixture: ComponentFixture<FacultyEdit>;
   let page: FormPage<FacultyEdit>;
 
+  // The first load can outlast a test's own waiting time on a busy machine.
+  beforeAll(() => import('../../../shared/confirm-dialog/confirm-dialog'), 30_000);
+
   beforeEach(() => {
     vi.resetAllMocks();
     signedIn.set(admin);
@@ -43,6 +48,7 @@ describe('FacultyEdit', () => {
     TestBed.configureTestingModule({
       providers: [
         provideRouter([{ path: '**', children: [] }]),
+        { provide: MATERIAL_ANIMATIONS, useValue: { animationsDisabled: true } },
         { provide: AuthService, useValue: { user: signedIn } },
         { provide: FacultyService, useValue: { get, update } },
         { provide: NotifyService, useValue: { success, apiError } },
@@ -156,8 +162,40 @@ describe('FacultyEdit', () => {
     expect(await page.value('Full name')).toBe('Name of u3');
   });
 
+  it("does not ask before changing another administrator's role", async () => {
+    get.mockResolvedValue(personWith({ role: 'administrator' }));
+    await page.choose('Role', 'Faculty');
+    await page.submit();
+
+    expect(update).toHaveBeenCalledOnce();
+    expect(currentUrl()).toBe('/faculty/u2');
+  });
+
   describe('for the signed-in administrator', () => {
     beforeEach(() => fixture.componentRef.setInput('id', 'me'));
+    afterEach(() => TestBed.inject(MatDialog).closeAll());
+
+    const findDialog = () => document.querySelector('mat-dialog-container');
+
+    /** Submits, and waits for the question. */
+    async function submitAndFindDialog(): Promise<Element> {
+      await page.settle();
+      page.submitButton.click();
+      return vi.waitFor(() => {
+        const dialog = findDialog();
+        if (!dialog) {
+          throw new Error('No dialog is open.');
+        }
+        return dialog;
+      });
+    }
+
+    function press(dialog: Element, label: string): void {
+      const buttons = [...dialog.querySelectorAll('button')];
+      const button = buttons.find(({ textContent }) => textContent.trim() === label);
+      expect(button, label).toBeDefined();
+      button?.click();
+    }
 
     it('saves other changes and opens their own page', async () => {
       await page.type('Full name', 'New name');
@@ -167,15 +205,57 @@ describe('FacultyEdit', () => {
       expect(currentUrl()).toBe('/faculty/me');
     });
 
-    it.each<[string, Role, string]>([
-      ['Area Chair', 'area-chair', '/faculty/me'],
-      ['Faculty', 'faculty', '/my-files'],
-    ])('lands on a page their new role can open: %s', async (label, role, url) => {
-      await page.choose('Role', label);
+    it.each<[string, Role, string, string]>([
+      ['Area Chair', 'area-chair', 'You will no longer be able to edit people', '/faculty/me'],
+      ['Faculty', 'faculty', 'You will only be able to open your own files', '/my-files'],
+    ])(
+      'confirms becoming %s, and lands on a page the new role can open',
+      async (label, role, loss, url) => {
+        await page.choose('Role', label);
+        const dialog = await submitAndFindDialog();
+        expect(dialog.textContent).toContain(loss);
+        expect(update).not.toHaveBeenCalled();
+        press(dialog, 'Give up role');
+
+        await vi.waitFor(() => expect(currentUrl()).toBe(url));
+        expect(update).toHaveBeenCalledOnce();
+        expect(signedIn()?.role).toBe(role);
+      },
+    );
+
+    it('saves nothing and keeps the form when they cancel', async () => {
+      await page.type('Full name', 'Typed');
+      await page.choose('Role', 'Faculty');
+      press(await submitAndFindDialog(), 'Cancel');
+
+      await vi.waitFor(() => expect(findDialog()).toBeNull());
+      await page.settle();
+      expect(update).not.toHaveBeenCalled();
+      expect(await page.value('Full name')).toBe('Typed');
+      expect(await chosen('Role')).toBe('Faculty');
+    });
+
+    it('shows a refused role on its field after the dialog has closed', async () => {
+      const message = 'The last administrator cannot be given another role.';
+      update.mockRejectedValue(
+        apiFailure(409, { code: 'conflict', message, fieldErrors: { role: message } }),
+      );
+      await page.choose('Role', 'Faculty');
+      press(await submitAndFindDialog(), 'Give up role');
+
+      await vi.waitFor(async () => expect(await page.errors('Role')).toEqual([message]));
+      expect(findDialog()).toBeNull();
+      expect(await page.isFocused('Role')).toBe(true);
+      expect(apiError).not.toHaveBeenCalled();
+    });
+
+    it('points out mistakes before asking anything', async () => {
+      await page.type('Full name', '');
+      await page.choose('Role', 'Faculty');
       await page.submit();
 
-      expect(signedIn()?.role).toBe(role);
-      expect(currentUrl()).toBe(url);
+      expect(await page.errors('Full name')).toEqual(['Enter the full name.']);
+      expect(findDialog()).toBeNull();
     });
   });
 });
