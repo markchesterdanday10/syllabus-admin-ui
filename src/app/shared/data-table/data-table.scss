@@ -80,6 +80,7 @@ th {
 }
 
 td {
+  overflow-wrap: anywhere;
   /* Dates and school years stay on one line on phones, where the table scrolls. */
   min-width: 136px;
   height: 44px;
