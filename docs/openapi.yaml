@@ -1,0 +1,2004 @@
+openapi: 3.1.0
+info:
+  title: Syllabus Admin API
+  version: 0.1.0
+  summary: Accounts, users, subjects, school years and syllabi for the syllabus admin panel.
+  description: |
+    Body shapes mirror `src/app/core/models/*.ts`, which is the source of truth.
+
+    File upload, download, preview and avatars are out of scope; `Syllabus.file` is metadata only.
+
+    ## Conventions
+    - JSON only. Timestamps are ISO 8601 UTC. IDs are opaque strings.
+    - Every non-2xx response has an `ApiErrorBody`.
+    - Checks run in this order: 401, 404, 403, 422, 409. Rules that depend only on the caller's
+      role run before the 404 check.
+    - Strings are trimmed, and emails lowercased, before the length limits apply. Passwords are
+      used exactly as sent.
+    - Unknown `sort` values and bad paging values are 422, with the parameter name in `fieldErrors`.
+
+    ## Authentication
+    Login and signup set an httpOnly session cookie, `sid`. The server also sets a readable
+    `XSRF-TOKEN` cookie. Signed-in requests that change data must send its value in the
+    `X-XSRF-TOKEN` header; a bad token is 403 `forbidden`.
+
+    ## Roles
+    `administrator`, `area-chair` and `faculty`. Each operation lists the roles it permits.
+
+    ## Open points
+    These are assumptions, to be confirmed before the backend is built.
+    - Public POST endpoints do not require the CSRF token.
+    - `direction` defaults to the direction of the endpoint's default sort, whatever `sort` is.
+    - Invalid filter values are 422. A page past the end returns an empty `items`.
+    - A list filter never widens access: asking for records outside the caller's scope returns an
+      empty page, not 403.
+    - A required `description` must be non-empty, like other required text.
+    - The 8 to 128 character rule applies when a password is set, not when one is checked.
+    - Records keep the `UserSummary` of an author whose account was deleted.
+    - `PATCH /account` with a duplicate `employeeId` is 409, as in `PATCH /users/{id}`.
+    - Anyone who can read a syllabus can comment on it.
+    - Area chairs are limited to their own department for users only, not for syllabi, status
+      changes or the dashboard.
+servers:
+  - url: /api
+security:
+  - sessionCookie: []
+tags:
+  - name: Auth
+    description: Sign up, sign in, sign out and password reset.
+  - name: Account
+    description: The signed-in user's own account.
+  - name: Users
+    description: User administration.
+  - name: Subjects
+    description: Subjects that syllabi are written for.
+  - name: School years
+    description: School years that syllabi belong to.
+  - name: Syllabi
+    description: Syllabi, their review status, past versions and comments.
+  - name: Notifications
+    description: The signed-in user's own notifications.
+  - name: Dashboard
+    description: Totals for the dashboard page.
+
+paths:
+  /auth/login:
+    post:
+      operationId: login
+      tags: [Auth]
+      summary: Sign in
+      description: |
+        Permitted: public.
+
+        A wrong email or password is 401 `invalid-credentials`, without saying which was wrong.
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+      responses:
+        '200':
+          $ref: '#/components/responses/SessionStarted'
+        '401':
+          $ref: '#/components/responses/InvalidCredentials'
+        '422':
+          $ref: '#/components/responses/ValidationFailed'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /auth/signup:
+    post:
+      operationId: signup
+      tags: [Auth]
+      summary: Create an account and sign in
+      description: |
+        Permitted: public.
+
+        The new account always has the `faculty` role; a supplied `role` is ignored.
+        A duplicate `email` or `employeeId` is 409 with `fieldErrors`.
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SignupRequest'
+      responses:
+        '201':
+          $ref: '#/components/responses/SessionStarted'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/ValidationFailed'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /auth/logout:
+    post:
+      operationId: logout
+      tags: [Auth]
+      summary: Sign out
+      description: |
+        Permitted: any signed-in user.
+
+        Ends the session.
+      security:
+        - sessionCookie: []
+          xsrfToken: []
+      responses:
+        '204':
+          $ref: '#/components/responses/NoContent'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /auth/session:
+    get:
+      operationId: getSession
+      tags: [Auth]
+      summary: Get the current session
+      description: 'Permitted: any signed-in user.'
+      responses:
+        '200':
+          description: The current session.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Session'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /auth/forgot-password:
+    post:
+      operationId: forgotPassword
+      tags: [Auth]
+      summary: Request a password reset
+      description: |
+        Permitted: public.
+
+        A valid request is always 204, whether or not the email belongs to an account.
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ForgotPasswordRequest'
+      responses:
+        '204':
+          $ref: '#/components/responses/NoContent'
+        '422':
+          $ref: '#/components/responses/ValidationFailed'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /auth/reset-password:
+    post:
+      operationId: resetPassword
+      tags: [Auth]
+      summary: Set a new password with a reset token
+      description: |
+        Permitted: public.
+
+        A bad or expired token is 422 with `fieldErrors.token`.
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ResetPasswordRequest'
+      responses:
+        '204':
+          $ref: '#/components/responses/NoContent'
+        '422':
+          $ref: '#/components/responses/ValidationFailed'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /account:
+    patch:
+      operationId: updateProfile
+      tags: [Account]
+      summary: Update own profile
+      description: |
+        Permitted: any signed-in user, own account only.
+
+        The role cannot be changed here; a supplied `role` is ignored.
+        A duplicate `employeeId` is 409 with `fieldErrors`.
+      security:
+        - sessionCookie: []
+          xsrfToken: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateProfileRequest'
+      responses:
+        '200':
+          $ref: '#/components/responses/UserOk'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/ValidationFailed'
+        '500':
+          $ref: '#/components/responses/InternalError'
+    delete:
+      operationId: deleteAccount
+      tags: [Account]
+      summary: Delete own account
+      description: |
+        Permitted: any signed-in user, own account only.
+
+        Ends the session. The user's syllabi and comments are kept.
+        A wrong password is 422 with `fieldErrors.currentPassword`.
+        The last administrator cannot delete their account: 409.
+      security:
+        - sessionCookie: []
+          xsrfToken: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DeleteAccountRequest'
+      responses:
+        '204':
+          $ref: '#/components/responses/NoContent'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/ValidationFailed'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /account/email:
+    put:
+      operationId: changeEmail
+      tags: [Account]
+      summary: Change own email
+      description: |
+        Permitted: any signed-in user, own account only.
+
+        A wrong password is 422 with `fieldErrors.currentPassword`. An email that is already taken
+        is 409 with `fieldErrors.email`.
+      security:
+        - sessionCookie: []
+          xsrfToken: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ChangeEmailRequest'
+      responses:
+        '200':
+          $ref: '#/components/responses/UserOk'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/ValidationFailed'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /account/password:
+    put:
+      operationId: changePassword
+      tags: [Account]
+      summary: Change own password
+      description: |
+        Permitted: any signed-in user, own account only.
+
+        A wrong password is 422 with `fieldErrors.currentPassword`.
+      security:
+        - sessionCookie: []
+          xsrfToken: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ChangePasswordRequest'
+      responses:
+        '204':
+          $ref: '#/components/responses/NoContent'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '422':
+          $ref: '#/components/responses/ValidationFailed'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /users:
+    get:
+      operationId: listUsers
+      tags: [Users]
+      summary: List users
+      description: |
+        Permitted: administrator, area-chair.
+
+        An area chair only gets users in their own department. `search` matches name, email and
+        employee ID.
+      parameters:
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/PageSize'
+        - name: sort
+          in: query
+          description: Field to sort by.
+          schema:
+            type: string
+            enum: [name, employeeId, department, role, createdAt]
+            default: name
+        - $ref: '#/components/parameters/DirectionAsc'
+        - $ref: '#/components/parameters/Search'
+        - name: department
+          in: query
+          description: Only users in this department.
+          schema:
+            $ref: '#/components/schemas/Department'
+        - name: role
+          in: query
+          description: Only users with this role.
+          schema:
+            $ref: '#/components/schemas/Role'
+      responses:
+        '200':
+          description: One page of users.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserPage'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '422':
+          $ref: '#/components/responses/ValidationFailed'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /users/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      operationId: getUser
+      tags: [Users]
+      summary: Get a user
+      description: |
+        Permitted: administrator; area-chair for users in their own department (otherwise 403).
+      responses:
+        '200':
+          $ref: '#/components/responses/UserOk'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalError'
+    patch:
+      operationId: updateUser
+      tags: [Users]
+      summary: Update a user
+      description: |
+        Permitted: administrator.
+
+        A duplicate `employeeId` is 409 with `fieldErrors`. Demoting the last administrator is 409.
+      security:
+        - sessionCookie: []
+          xsrfToken: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateUserRequest'
+      responses:
+        '200':
+          $ref: '#/components/responses/UserOk'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/ValidationFailed'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /users/{id}/syllabi:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      operationId: listUserSyllabi
+      tags: [Users]
+      summary: List a user's syllabi
+      description: |
+        Permitted: administrator; area-chair for users in their own department (otherwise 403).
+
+        `search` matches title, author name and course code.
+      parameters:
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/PageSize'
+        - $ref: '#/components/parameters/SyllabusSort'
+        - $ref: '#/components/parameters/DirectionDesc'
+        - $ref: '#/components/parameters/Search'
+        - $ref: '#/components/parameters/SyllabusStatusFilter'
+        - $ref: '#/components/parameters/SubjectIdFilter'
+        - $ref: '#/components/parameters/SchoolYearIdFilter'
+      responses:
+        '200':
+          $ref: '#/components/responses/SyllabusPageOk'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/ValidationFailed'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /subjects:
+    get:
+      operationId: listSubjects
+      tags: [Subjects]
+      summary: List subjects
+      description: |
+        Permitted: any signed-in user.
+
+        `search` matches course code and title.
+      parameters:
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/PageSize'
+        - name: sort
+          in: query
+          description: Field to sort by.
+          schema:
+            type: string
+            enum: [courseCode, title, creditUnits, createdAt]
+            default: courseCode
+        - $ref: '#/components/parameters/DirectionAsc'
+        - $ref: '#/components/parameters/Search'
+      responses:
+        '200':
+          description: One page of subjects.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SubjectPage'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '422':
+          $ref: '#/components/responses/ValidationFailed'
+        '500':
+          $ref: '#/components/responses/InternalError'
+    post:
+      operationId: createSubject
+      tags: [Subjects]
+      summary: Create a subject
+      description: |
+        Permitted: administrator.
+
+        A duplicate `courseCode` (ignoring case) is 409 with `fieldErrors`.
+      security:
+        - sessionCookie: []
+          xsrfToken: []
+      requestBody:
+        $ref: '#/components/requestBodies/SaveSubject'
+      responses:
+        '201':
+          description: The created subject.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Subject'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/ValidationFailed'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /subjects/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      operationId: getSubject
+      tags: [Subjects]
+      summary: Get a subject
+      description: 'Permitted: any signed-in user.'
+      responses:
+        '200':
+          $ref: '#/components/responses/SubjectOk'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalError'
+    put:
+      operationId: updateSubject
+      tags: [Subjects]
+      summary: Replace a subject
+      description: |
+        Permitted: administrator.
+
+        A duplicate `courseCode` (ignoring case) is 409 with `fieldErrors`.
+      security:
+        - sessionCookie: []
+          xsrfToken: []
+      requestBody:
+        $ref: '#/components/requestBodies/SaveSubject'
+      responses:
+        '200':
+          $ref: '#/components/responses/SubjectOk'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/ValidationFailed'
+        '500':
+          $ref: '#/components/responses/InternalError'
+    delete:
+      operationId: deleteSubject
+      tags: [Subjects]
+      summary: Delete a subject
+      description: |
+        Permitted: administrator.
+
+        A subject that a syllabus still uses cannot be deleted: 409.
+      security:
+        - sessionCookie: []
+          xsrfToken: []
+      responses:
+        '204':
+          $ref: '#/components/responses/NoContent'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /school-years:
+    get:
+      operationId: listSchoolYears
+      tags: [School years]
+      summary: List school years
+      description: |
+        Permitted: any signed-in user.
+
+        `search` matches title.
+      parameters:
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/PageSize'
+        - name: sort
+          in: query
+          description: Field to sort by.
+          schema:
+            type: string
+            enum: [startDate, title, createdAt]
+            default: startDate
+        - $ref: '#/components/parameters/DirectionDesc'
+        - $ref: '#/components/parameters/Search'
+        - name: status
+          in: query
+          description: Only school years with this status.
+          schema:
+            $ref: '#/components/schemas/SchoolYearStatus'
+      responses:
+        '200':
+          description: One page of school years.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SchoolYearPage'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '422':
+          $ref: '#/components/responses/ValidationFailed'
+        '500':
+          $ref: '#/components/responses/InternalError'
+    post:
+      operationId: createSchoolYear
+      tags: [School years]
+      summary: Create a school year
+      description: |
+        Permitted: administrator.
+
+        The server derives the title from the dates. An `endDate` that is not after `startDate` is
+        422. A duplicate title is 409 with `fieldErrors.startDate`.
+      security:
+        - sessionCookie: []
+          xsrfToken: []
+      requestBody:
+        $ref: '#/components/requestBodies/SaveSchoolYear'
+      responses:
+        '201':
+          description: The created school year.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SchoolYear'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/ValidationFailed'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /school-years/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      operationId: getSchoolYear
+      tags: [School years]
+      summary: Get a school year
+      description: 'Permitted: any signed-in user.'
+      responses:
+        '200':
+          $ref: '#/components/responses/SchoolYearOk'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalError'
+    put:
+      operationId: updateSchoolYear
+      tags: [School years]
+      summary: Replace a school year
+      description: |
+        Permitted: administrator.
+
+        The server derives the title from the dates. An `endDate` that is not after `startDate` is
+        422. A duplicate title is 409 with `fieldErrors.startDate`.
+      security:
+        - sessionCookie: []
+          xsrfToken: []
+      requestBody:
+        $ref: '#/components/requestBodies/SaveSchoolYear'
+      responses:
+        '200':
+          $ref: '#/components/responses/SchoolYearOk'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/ValidationFailed'
+        '500':
+          $ref: '#/components/responses/InternalError'
+    delete:
+      operationId: deleteSchoolYear
+      tags: [School years]
+      summary: Delete a school year
+      description: |
+        Permitted: administrator.
+
+        A school year that a syllabus still uses cannot be deleted: 409.
+      security:
+        - sessionCookie: []
+          xsrfToken: []
+      responses:
+        '204':
+          $ref: '#/components/responses/NoContent'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /syllabi:
+    get:
+      operationId: listSyllabi
+      tags: [Syllabi]
+      summary: List syllabi
+      description: |
+        Permitted: any signed-in user. Faculty only get their own syllabi.
+
+        `search` matches title, author name and course code.
+      parameters:
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/PageSize'
+        - $ref: '#/components/parameters/SyllabusSort'
+        - $ref: '#/components/parameters/DirectionDesc'
+        - $ref: '#/components/parameters/Search'
+        - $ref: '#/components/parameters/SyllabusStatusFilter'
+        - $ref: '#/components/parameters/SubjectIdFilter'
+        - $ref: '#/components/parameters/SchoolYearIdFilter'
+        - name: authorId
+          in: query
+          description: Only syllabi by this user.
+          schema:
+            type: string
+      responses:
+        '200':
+          $ref: '#/components/responses/SyllabusPageOk'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '422':
+          $ref: '#/components/responses/ValidationFailed'
+        '500':
+          $ref: '#/components/responses/InternalError'
+    post:
+      operationId: createSyllabus
+      tags: [Syllabi]
+      summary: Create a syllabus
+      description: |
+        Permitted: any signed-in user.
+
+        The author is the current user, `status` is `needs-review`, `version` is 1 and `file` is
+        null. An unknown subject, an unknown school year or a closed school year is 422.
+      security:
+        - sessionCookie: []
+          xsrfToken: []
+      requestBody:
+        $ref: '#/components/requestBodies/SaveSyllabus'
+      responses:
+        '201':
+          description: The created syllabus.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Syllabus'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '422':
+          $ref: '#/components/responses/ValidationFailed'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /syllabi/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      operationId: getSyllabus
+      tags: [Syllabi]
+      summary: Get a syllabus
+      description: |
+        Permitted: administrator, area-chair; faculty for their own syllabi (otherwise 403).
+      responses:
+        '200':
+          $ref: '#/components/responses/SyllabusOk'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalError'
+    put:
+      operationId: updateSyllabus
+      tags: [Syllabi]
+      summary: Edit a syllabus
+      description: |
+        Permitted: the author, administrator.
+
+        Stores the prior state as a `SyllabusVersion`, adds 1 to `version` and sets `status` back to
+        `needs-review`. `file` does not change. An unknown subject or school year is 422. So is a
+        closed school year, unless the syllabus already has it.
+      security:
+        - sessionCookie: []
+          xsrfToken: []
+      requestBody:
+        $ref: '#/components/requestBodies/SaveSyllabus'
+      responses:
+        '200':
+          $ref: '#/components/responses/SyllabusOk'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/ValidationFailed'
+        '500':
+          $ref: '#/components/responses/InternalError'
+    delete:
+      operationId: deleteSyllabus
+      tags: [Syllabi]
+      summary: Delete a syllabus
+      description: |
+        Permitted: the author, administrator.
+
+        Also removes the syllabus's comments, versions and notifications.
+      security:
+        - sessionCookie: []
+          xsrfToken: []
+      responses:
+        '204':
+          $ref: '#/components/responses/NoContent'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /syllabi/{id}/status:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    put:
+      operationId: setSyllabusStatus
+      tags: [Syllabi]
+      summary: Set the review status
+      description: |
+        Permitted: administrator, area-chair.
+
+        Notifies the author, unless they made the change. Does not change `version`. Setting the
+        status it already has does nothing and sends no notification.
+      security:
+        - sessionCookie: []
+          xsrfToken: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SetSyllabusStatusRequest'
+      responses:
+        '200':
+          $ref: '#/components/responses/SyllabusOk'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/ValidationFailed'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /syllabi/{id}/versions:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      operationId: listSyllabusVersions
+      tags: [Syllabi]
+      summary: List past versions
+      description: |
+        Permitted: administrator, area-chair; faculty for their own syllabi (otherwise 403).
+      responses:
+        '200':
+          description: Past versions, newest first. Empty if the syllabus was never edited.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/SyllabusVersion'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /syllabi/{id}/comments:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      operationId: listSyllabusComments
+      tags: [Syllabi]
+      summary: List comments
+      description: |
+        Permitted: administrator, area-chair; faculty for their own syllabi (otherwise 403).
+      responses:
+        '200':
+          description: Comments, newest first.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/SyllabusComment'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalError'
+    post:
+      operationId: createSyllabusComment
+      tags: [Syllabi]
+      summary: Add a comment
+      description: |
+        Permitted: administrator, area-chair; faculty for their own syllabi (otherwise 403).
+      security:
+        - sessionCookie: []
+          xsrfToken: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateCommentRequest'
+      responses:
+        '201':
+          description: The created comment.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SyllabusComment'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/ValidationFailed'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /notifications:
+    get:
+      operationId: listNotifications
+      tags: [Notifications]
+      summary: List own notifications
+      description: 'Permitted: any signed-in user, own notifications only.'
+      responses:
+        '200':
+          description: Notifications, newest first.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/AppNotification'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /notifications/read-all:
+    post:
+      operationId: markAllNotificationsRead
+      tags: [Notifications]
+      summary: Mark all own notifications as read
+      description: 'Permitted: any signed-in user, own notifications only.'
+      security:
+        - sessionCookie: []
+          xsrfToken: []
+      responses:
+        '204':
+          $ref: '#/components/responses/NoContent'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /notifications/{id}/read:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    post:
+      operationId: markNotificationRead
+      tags: [Notifications]
+      summary: Mark a notification as read
+      description: |
+        Permitted: any signed-in user, own notifications only. Someone else's notification is 404.
+      security:
+        - sessionCookie: []
+          xsrfToken: []
+      responses:
+        '204':
+          $ref: '#/components/responses/NoContent'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /dashboard:
+    get:
+      operationId: getDashboard
+      tags: [Dashboard]
+      summary: Get dashboard totals
+      description: |
+        Permitted: administrator, area-chair. Both get totals for all departments.
+      responses:
+        '200':
+          description: Dashboard totals.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DashboardSummary'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+components:
+  securitySchemes:
+    sessionCookie:
+      type: apiKey
+      in: cookie
+      name: sid
+      description: httpOnly session cookie, set by login and signup.
+    xsrfToken:
+      type: apiKey
+      in: header
+      name: X-XSRF-TOKEN
+      description: Value of the readable `XSRF-TOKEN` cookie. Angular's HttpClient sends it by default.
+
+  parameters:
+    Id:
+      name: id
+      in: path
+      required: true
+      description: ID of the record.
+      schema:
+        type: string
+    Page:
+      name: page
+      in: query
+      description: Page number, starting at 1.
+      schema:
+        type: integer
+        minimum: 1
+        default: 1
+    PageSize:
+      name: pageSize
+      in: query
+      description: Items per page.
+      schema:
+        type: integer
+        minimum: 1
+        maximum: 100
+        default: 10
+    DirectionAsc:
+      name: direction
+      in: query
+      description: Sort direction.
+      schema:
+        type: string
+        enum: [asc, desc]
+        default: asc
+    DirectionDesc:
+      name: direction
+      in: query
+      description: Sort direction.
+      schema:
+        type: string
+        enum: [asc, desc]
+        default: desc
+    Search:
+      name: search
+      in: query
+      description: Case-insensitive "contains" search. The operation lists the fields it matches.
+      schema:
+        type: string
+    SyllabusSort:
+      name: sort
+      in: query
+      description: Field to sort by. `author` sorts by the author's name.
+      schema:
+        type: string
+        enum: [updatedAt, createdAt, title, status, author]
+        default: updatedAt
+    SyllabusStatusFilter:
+      name: status
+      in: query
+      description: Only syllabi with this status.
+      schema:
+        $ref: '#/components/schemas/SyllabusStatus'
+    SubjectIdFilter:
+      name: subjectId
+      in: query
+      description: Only syllabi for this subject.
+      schema:
+        type: string
+    SchoolYearIdFilter:
+      name: schoolYearId
+      in: query
+      description: Only syllabi for this school year.
+      schema:
+        type: string
+
+  requestBodies:
+    SaveSubject:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/SaveSubjectRequest'
+    SaveSchoolYear:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/SaveSchoolYearRequest'
+    SaveSyllabus:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/SaveSyllabusRequest'
+
+  responses:
+    SessionStarted:
+      description: Signed in.
+      headers:
+        Set-Cookie:
+          description: Sets the httpOnly `sid` session cookie.
+          schema:
+            type: string
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Session'
+    UserOk:
+      description: The user.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/User'
+    SubjectOk:
+      description: The subject.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Subject'
+    SchoolYearOk:
+      description: The school year.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/SchoolYear'
+    SyllabusOk:
+      description: The syllabus.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Syllabus'
+    SyllabusPageOk:
+      description: One page of syllabi.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/SyllabusPage'
+    NoContent:
+      description: Done. No body.
+    InvalidCredentials:
+      description: Wrong email or password (`invalid-credentials`).
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ApiErrorBody'
+          example:
+            code: invalid-credentials
+            message: The email or password is incorrect.
+    Unauthenticated:
+      description: No valid session (`unauthenticated`).
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ApiErrorBody'
+          example:
+            code: unauthenticated
+            message: Sign in to continue.
+    Forbidden:
+      description: >-
+        Not permitted for this user or, on requests that change data, a bad CSRF token (`forbidden`).
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ApiErrorBody'
+          example:
+            code: forbidden
+            message: You do not have access to this.
+    NotFound:
+      description: No such record (`not-found`).
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ApiErrorBody'
+          example:
+            code: not-found
+            message: This record does not exist.
+    Conflict:
+      description: >-
+        The request conflicts with existing data (`conflict`). `fieldErrors` is present when a
+        request field caused it.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ApiErrorBody'
+          examples:
+            duplicate:
+              summary: A field must be unique
+              value:
+                code: conflict
+                message: Some values are already in use.
+                fieldErrors:
+                  employeeId: This employee ID is already in use.
+            blocked:
+              summary: The current data does not allow it
+              value:
+                code: conflict
+                message: This record is still in use.
+    ValidationFailed:
+      description: >-
+        The body or query parameters are invalid (`validation-failed`). `fieldErrors` has one
+        message per invalid field.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ApiErrorBody'
+          example:
+            code: validation-failed
+            message: Check the highlighted fields.
+            fieldErrors:
+              title: Enter a title.
+    InternalError:
+      description: Unexpected server error (`internal-error`).
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ApiErrorBody'
+          example:
+            code: internal-error
+            message: Something went wrong. Try again.
+
+  schemas:
+    # api.model.ts
+    ApiErrorCode:
+      type: string
+      enum:
+        - validation-failed
+        - invalid-credentials
+        - unauthenticated
+        - forbidden
+        - not-found
+        - conflict
+        - internal-error
+    ApiErrorBody:
+      type: object
+      description: Body of every non-2xx response.
+      required: [code, message]
+      properties:
+        code:
+          $ref: '#/components/schemas/ApiErrorCode'
+        message:
+          type: string
+        fieldErrors:
+          type: object
+          description: One message per request field. Only with `validation-failed` and `conflict`.
+          additionalProperties:
+            type: string
+
+    # Page<T>, one schema per item type
+    UserPage:
+      type: object
+      required: [items, total, page, pageSize]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/User'
+        total:
+          type: integer
+          minimum: 0
+          description: Matching records across all pages.
+        page:
+          type: integer
+          minimum: 1
+        pageSize:
+          type: integer
+          minimum: 1
+          maximum: 100
+    SubjectPage:
+      type: object
+      required: [items, total, page, pageSize]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Subject'
+        total:
+          type: integer
+          minimum: 0
+          description: Matching records across all pages.
+        page:
+          type: integer
+          minimum: 1
+        pageSize:
+          type: integer
+          minimum: 1
+          maximum: 100
+    SchoolYearPage:
+      type: object
+      required: [items, total, page, pageSize]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/SchoolYear'
+        total:
+          type: integer
+          minimum: 0
+          description: Matching records across all pages.
+        page:
+          type: integer
+          minimum: 1
+        pageSize:
+          type: integer
+          minimum: 1
+          maximum: 100
+    SyllabusPage:
+      type: object
+      required: [items, total, page, pageSize]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Syllabus'
+        total:
+          type: integer
+          minimum: 0
+          description: Matching records across all pages.
+        page:
+          type: integer
+          minimum: 1
+        pageSize:
+          type: integer
+          minimum: 1
+          maximum: 100
+
+    # auth.model.ts
+    LoginRequest:
+      type: object
+      required: [email, password]
+      properties:
+        email:
+          type: string
+          format: email
+        password:
+          type: string
+          format: password
+          minLength: 1
+    SignupRequest:
+      type: object
+      description: The server always creates a faculty account.
+      required: [employeeId, name, email, department, password]
+      properties:
+        employeeId:
+          type: string
+          minLength: 1
+          maxLength: 40
+        name:
+          type: string
+          minLength: 1
+          maxLength: 120
+        email:
+          type: string
+          format: email
+        department:
+          $ref: '#/components/schemas/Department'
+        password:
+          type: string
+          format: password
+          minLength: 8
+          maxLength: 128
+      examples:
+        - employeeId: EMP-0042
+          name: Rowan Ellery
+          email: rowan.ellery@example.com
+          department: wmad
+          password: correct-horse-battery
+    ForgotPasswordRequest:
+      type: object
+      required: [email]
+      properties:
+        email:
+          type: string
+          format: email
+    ResetPasswordRequest:
+      type: object
+      required: [token, password]
+      properties:
+        token:
+          type: string
+          minLength: 1
+        password:
+          type: string
+          format: password
+          minLength: 8
+          maxLength: 128
+    Session:
+      type: object
+      description: The session itself is the httpOnly `sid` cookie.
+      required: [user]
+      properties:
+        user:
+          $ref: '#/components/schemas/User'
+    UpdateProfileRequest:
+      type: object
+      description: At least one of these fields is required.
+      properties:
+        employeeId:
+          type: string
+          minLength: 1
+          maxLength: 40
+        name:
+          type: string
+          minLength: 1
+          maxLength: 120
+        department:
+          $ref: '#/components/schemas/Department'
+      anyOf:
+        - required: [employeeId]
+        - required: [name]
+        - required: [department]
+    ChangeEmailRequest:
+      type: object
+      required: [email, currentPassword]
+      properties:
+        email:
+          type: string
+          format: email
+        currentPassword:
+          type: string
+          format: password
+          minLength: 1
+    ChangePasswordRequest:
+      type: object
+      required: [currentPassword, newPassword]
+      properties:
+        currentPassword:
+          type: string
+          format: password
+          minLength: 1
+        newPassword:
+          type: string
+          format: password
+          minLength: 8
+          maxLength: 128
+    DeleteAccountRequest:
+      type: object
+      required: [currentPassword]
+      properties:
+        currentPassword:
+          type: string
+          format: password
+          minLength: 1
+
+    # user.model.ts
+    Role:
+      type: string
+      enum: [administrator, area-chair, faculty]
+    Department:
+      type: string
+      enum: [wmad, business-analytics, service-management]
+    User:
+      type: object
+      required: [id, employeeId, name, email, department, role, createdAt]
+      properties:
+        id:
+          type: string
+        employeeId:
+          type: string
+        name:
+          type: string
+        email:
+          type: string
+          format: email
+        department:
+          $ref: '#/components/schemas/Department'
+        role:
+          $ref: '#/components/schemas/Role'
+        createdAt:
+          type: string
+          format: date-time
+      examples:
+        - id: 5b0f6a52-3c1e-4f7e-9a55-0d6a1f0c7e11
+          employeeId: EMP-0042
+          name: Rowan Ellery
+          email: rowan.ellery@example.com
+          department: wmad
+          role: faculty
+          createdAt: '2026-08-03T01:15:00Z'
+    UserSummary:
+      type: object
+      description: The part of a user that is embedded in other records.
+      required: [id, name, department]
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        department:
+          $ref: '#/components/schemas/Department'
+    UpdateUserRequest:
+      type: object
+      description: At least one of these fields is required.
+      properties:
+        employeeId:
+          type: string
+          minLength: 1
+          maxLength: 40
+        name:
+          type: string
+          minLength: 1
+          maxLength: 120
+        department:
+          $ref: '#/components/schemas/Department'
+        role:
+          $ref: '#/components/schemas/Role'
+      anyOf:
+        - required: [employeeId]
+        - required: [name]
+        - required: [department]
+        - required: [role]
+
+    # subject.model.ts
+    Subject:
+      type: object
+      required: [id, courseCode, title, description, creditUnits, createdAt, updatedAt]
+      properties:
+        id:
+          type: string
+        courseCode:
+          type: string
+        title:
+          type: string
+        description:
+          type: string
+        creditUnits:
+          type: number
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+      examples:
+        - id: 0c9d2f34-8a47-4b0e-b7a1-52f3c1f0a901
+          courseCode: WEB 101
+          title: Introduction to Web Development
+          description: HTML, CSS and JavaScript basics.
+          creditUnits: 3
+          createdAt: '2026-08-03T01:15:00Z'
+          updatedAt: '2026-08-10T06:30:00Z'
+    SubjectSummary:
+      type: object
+      required: [id, courseCode, title]
+      properties:
+        id:
+          type: string
+        courseCode:
+          type: string
+        title:
+          type: string
+    SaveSubjectRequest:
+      type: object
+      required: [courseCode, title, description, creditUnits]
+      properties:
+        courseCode:
+          type: string
+          minLength: 1
+          maxLength: 20
+          description: Unique, ignoring case.
+        title:
+          type: string
+          minLength: 1
+          maxLength: 200
+        description:
+          type: string
+          minLength: 1
+          maxLength: 5000
+        creditUnits:
+          type: number
+          exclusiveMinimum: 0
+          maximum: 12
+          multipleOf: 0.5
+      examples:
+        - courseCode: WEB 101
+          title: Introduction to Web Development
+          description: HTML, CSS and JavaScript basics.
+          creditUnits: 3
+
+    # school-year.model.ts
+    SchoolYearStatus:
+      type: string
+      enum: [open, closed]
+    SchoolYear:
+      type: object
+      required: [id, title, startDate, endDate, status, createdAt]
+      properties:
+        id:
+          type: string
+        title:
+          type: string
+          description: Derived by the server as `SY <start year>-<end year>`.
+        startDate:
+          type: string
+          format: date
+        endDate:
+          type: string
+          format: date
+        status:
+          $ref: '#/components/schemas/SchoolYearStatus'
+        createdAt:
+          type: string
+          format: date-time
+      examples:
+        - id: e1a7c0d8-6b52-4d3f-8f0e-7c2b9a4d6f20
+          title: SY 2026-2027
+          startDate: '2026-08-10'
+          endDate: '2027-05-28'
+          status: open
+          createdAt: '2026-06-01T02:00:00Z'
+    SchoolYearSummary:
+      type: object
+      required: [id, title]
+      properties:
+        id:
+          type: string
+        title:
+          type: string
+    SaveSchoolYearRequest:
+      type: object
+      required: [startDate, endDate, status]
+      properties:
+        startDate:
+          type: string
+          format: date
+        endDate:
+          type: string
+          format: date
+          description: Must be after `startDate`.
+        status:
+          $ref: '#/components/schemas/SchoolYearStatus'
+      examples:
+        - startDate: '2026-08-10'
+          endDate: '2027-05-28'
+          status: open
+
+    # syllabus.model.ts
+    SyllabusStatus:
+      type: string
+      enum: [needs-review, needs-revisions, approved]
+    SyllabusFile:
+      type: object
+      description: Metadata only.
+      required: [name, mimeType, sizeBytes]
+      properties:
+        name:
+          type: string
+        mimeType:
+          type: string
+        sizeBytes:
+          type: integer
+          minimum: 0
+    Syllabus:
+      type: object
+      required:
+        - id
+        - title
+        - description
+        - status
+        - author
+        - subject
+        - schoolYear
+        - file
+        - version
+        - createdAt
+        - updatedAt
+      properties:
+        id:
+          type: string
+        title:
+          type: string
+        description:
+          type: string
+        status:
+          $ref: '#/components/schemas/SyllabusStatus'
+        author:
+          $ref: '#/components/schemas/UserSummary'
+        subject:
+          $ref: '#/components/schemas/SubjectSummary'
+        schoolYear:
+          $ref: '#/components/schemas/SchoolYearSummary'
+        file:
+          description: Always null for records created before file upload is built.
+          oneOf:
+            - $ref: '#/components/schemas/SyllabusFile'
+            - type: 'null'
+        version:
+          type: integer
+          minimum: 1
+          description: Starts at 1 and increases by one with each edit.
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+      examples:
+        - id: 9f3b7d10-21c4-4e8a-a6d9-3b5e8c7f1402
+          title: Introduction to Web Development, first semester
+          description: Weekly topics, activities and grading.
+          status: needs-review
+          author:
+            id: 5b0f6a52-3c1e-4f7e-9a55-0d6a1f0c7e11
+            name: Rowan Ellery
+            department: wmad
+          subject:
+            id: 0c9d2f34-8a47-4b0e-b7a1-52f3c1f0a901
+            courseCode: WEB 101
+            title: Introduction to Web Development
+          schoolYear:
+            id: e1a7c0d8-6b52-4d3f-8f0e-7c2b9a4d6f20
+            title: SY 2026-2027
+          file: null
+          version: 1
+          createdAt: '2026-08-12T03:20:00Z'
+          updatedAt: '2026-08-12T03:20:00Z'
+    SyllabusVersion:
+      type: object
+      description: A past state of a syllabus, recorded each time it is edited.
+      required:
+        - id
+        - syllabusId
+        - title
+        - description
+        - status
+        - subject
+        - schoolYear
+        - file
+        - version
+        - replacedBy
+        - replacedAt
+      properties:
+        id:
+          type: string
+        syllabusId:
+          type: string
+        title:
+          type: string
+        description:
+          type: string
+        status:
+          $ref: '#/components/schemas/SyllabusStatus'
+        subject:
+          $ref: '#/components/schemas/SubjectSummary'
+        schoolYear:
+          $ref: '#/components/schemas/SchoolYearSummary'
+        file:
+          oneOf:
+            - $ref: '#/components/schemas/SyllabusFile'
+            - type: 'null'
+        version:
+          type: integer
+          minimum: 1
+        replacedBy:
+          description: Who made the edit that replaced this version.
+          $ref: '#/components/schemas/UserSummary'
+        replacedAt:
+          type: string
+          format: date-time
+    SaveSyllabusRequest:
+      type: object
+      required: [title, description, subjectId, schoolYearId]
+      properties:
+        title:
+          type: string
+          minLength: 1
+          maxLength: 200
+        description:
+          type: string
+          minLength: 1
+          maxLength: 5000
+        subjectId:
+          type: string
+          minLength: 1
+        schoolYearId:
+          type: string
+          minLength: 1
+      examples:
+        - title: Introduction to Web Development, first semester
+          description: Weekly topics, activities and grading.
+          subjectId: 0c9d2f34-8a47-4b0e-b7a1-52f3c1f0a901
+          schoolYearId: e1a7c0d8-6b52-4d3f-8f0e-7c2b9a4d6f20
+    SetSyllabusStatusRequest:
+      type: object
+      required: [status]
+      properties:
+        status:
+          $ref: '#/components/schemas/SyllabusStatus'
+    SyllabusComment:
+      type: object
+      required: [id, syllabusId, author, body, createdAt]
+      properties:
+        id:
+          type: string
+        syllabusId:
+          type: string
+        author:
+          $ref: '#/components/schemas/UserSummary'
+        body:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+    CreateCommentRequest:
+      type: object
+      required: [body]
+      properties:
+        body:
+          type: string
+          minLength: 1
+          maxLength: 2000
+      examples:
+        - body: Please add the grading rubric for week 6.
+
+    # notification.model.ts
+    NotificationType:
+      type: string
+      enum: [syllabus-status-changed]
+    AppNotification:
+      type: object
+      required: [id, type, title, message, syllabusId, read, createdAt]
+      properties:
+        id:
+          type: string
+        type:
+          $ref: '#/components/schemas/NotificationType'
+        title:
+          type: string
+        message:
+          type: string
+        syllabusId:
+          type: string
+        read:
+          type: boolean
+        createdAt:
+          type: string
+          format: date-time
+      examples:
+        - id: 72d4e6b9-0f18-4c5a-8e3d-1a9b6c2f5d33
+          type: syllabus-status-changed
+          title: Syllabus approved
+          message: Your syllabus "Introduction to Web Development, first semester" was approved.
+          syllabusId: 9f3b7d10-21c4-4e8a-a6d9-3b5e8c7f1402
+          read: false
+          createdAt: '2026-08-14T05:45:00Z'
+
+    # dashboard.model.ts
+    DashboardSummary:
+      type: object
+      required:
+        - syllabiByStatus
+        - usersByDepartment
+        - syllabiBySchoolYear
+        - syllabiBySubject
+        - recentSyllabi
+      properties:
+        syllabiByStatus:
+          type: array
+          description: One entry per status, including zero counts.
+          items:
+            type: object
+            required: [status, count]
+            properties:
+              status:
+                $ref: '#/components/schemas/SyllabusStatus'
+              count:
+                type: integer
+                minimum: 0
+        usersByDepartment:
+          type: array
+          description: One entry per department, including zero counts.
+          items:
+            type: object
+            required: [department, count]
+            properties:
+              department:
+                $ref: '#/components/schemas/Department'
+              count:
+                type: integer
+                minimum: 0
+        syllabiBySchoolYear:
+          type: array
+          description: One entry per school year, including zero counts, newest `startDate` first.
+          items:
+            type: object
+            required: [schoolYear, count]
+            properties:
+              schoolYear:
+                $ref: '#/components/schemas/SchoolYearSummary'
+              count:
+                type: integer
+                minimum: 0
+        syllabiBySubject:
+          type: array
+          description: One entry per subject, including zero counts, by `courseCode` ascending.
+          items:
+            type: object
+            required: [subject, count]
+            properties:
+              subject:
+                $ref: '#/components/schemas/SubjectSummary'
+              count:
+                type: integer
+                minimum: 0
+        recentSyllabi:
+          type: array
+          description: The five most recently updated syllabi.
+          maxItems: 5
+          items:
+            $ref: '#/components/schemas/Syllabus'
