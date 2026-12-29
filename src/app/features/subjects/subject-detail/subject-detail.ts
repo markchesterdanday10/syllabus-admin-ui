@@ -1,6 +1,6 @@
 import { Component, computed, inject, input, resource } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../../core/auth/auth.service';
 import { Subject } from '../../../core/models';
 import { NotifyService } from '../../../core/notify/notify.service';
@@ -10,7 +10,7 @@ import { PageHeader } from '../../../shared/page-header/page-header';
 import { SubjectsService } from '../subjects.service';
 
 @Component({
-  imports: [LoadState, MatButtonModule, PageHeader],
+  imports: [LoadState, MatButtonModule, PageHeader, RouterLink],
   selector: 'app-subject-detail',
   styles: `
     dl {
@@ -42,6 +42,7 @@ import { SubjectsService } from '../subjects.service';
       backLabel="Subjects"
     >
       @if (isAdmin() && loaded(); as subject) {
+        <a matButton="outlined" [routerLink]="['/subjects', subject.id, 'edit']">Edit</a>
         <button matButton="outlined" type="button" (click)="delete(subject)">Delete</button>
       }
     </app-page-header>

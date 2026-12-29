@@ -67,6 +67,12 @@ describe('SubjectDetail', () => {
     ]);
   });
 
+  it('links administrators to the edit page', async () => {
+    await open();
+
+    expect(page.element.querySelector('a[href="/subjects/s1/edit"]')?.textContent).toBe('Edit');
+  });
+
   it('has no edit and delete for area chairs', async () => {
     await open('area-chair');
 

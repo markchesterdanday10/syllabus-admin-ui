@@ -1,9 +1,22 @@
 import { Routes } from '@angular/router';
+import { roleGuard } from '../../core/auth/auth.guards';
 
 export const SUBJECT_ROUTES: Routes = [
+  {
+    path: 'new',
+    title: 'Add subject',
+    canActivate: [roleGuard(['administrator'])],
+    loadComponent: () => import('./subject-new/subject-new').then((m) => m.SubjectNew),
+  },
   {
     path: ':id',
     title: 'Subject',
     loadComponent: () => import('./subject-detail/subject-detail').then((m) => m.SubjectDetail),
+  },
+  {
+    path: ':id/edit',
+    title: 'Edit subject',
+    canActivate: [roleGuard(['administrator'])],
+    loadComponent: () => import('./subject-edit/subject-edit').then((m) => m.SubjectEdit),
   },
 ];
