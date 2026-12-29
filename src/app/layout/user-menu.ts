@@ -4,24 +4,19 @@ import { MatMenuModule } from '@angular/material/menu';
 import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../core/auth/auth.service';
 import { ROLE_LABELS, User } from '../core/models';
+import { Avatar } from '../shared/avatar/avatar';
+import { initials } from '../shared/avatar/initials';
 import { ConfirmService } from '../shared/confirm-dialog/confirm.service';
-import { initials } from './initials';
 
 @Component({
-  imports: [MatIconModule, MatMenuModule, RouterLink],
+  imports: [Avatar, MatIconModule, MatMenuModule, RouterLink],
   selector: 'app-user-menu',
   styles: `
-    .avatar {
-      display: grid;
-      place-items: center;
-      width: 36px;
-      height: 36px;
+    .trigger {
       padding: 0;
       border: 0;
       border-radius: 50%;
-      background: var(--mat-sys-primary-container);
-      color: var(--mat-sys-on-primary-container);
-      font: var(--mat-sys-label-large);
+      background: none;
       cursor: pointer;
 
       &:hover {
@@ -49,12 +44,8 @@ import { initials } from './initials';
     }
   `,
   template: `
-    <button class="avatar" type="button" [attr.aria-label]="label()" [matMenuTriggerFor]="menu">
-      @if (initials(); as letters) {
-        {{ letters }}
-      } @else {
-        <mat-icon>person</mat-icon>
-      }
+    <button class="trigger" type="button" [attr.aria-label]="label()" [matMenuTriggerFor]="menu">
+      <app-avatar [name]="user().name" />
     </button>
     <!-- Arrow keys skip the details, so they are also the menu's name and read when it opens. -->
     <mat-menu #menu="matMenu" xPosition="before" aria-labelledby="user-menu-details">
@@ -81,10 +72,9 @@ export class UserMenu {
 
   readonly user = input.required<User>();
 
-  protected readonly initials = computed(() => initials(this.user().name));
   protected readonly roleLabel = computed(() => ROLE_LABELS[this.user().role]);
   // Starts with the visible letters, so that people using voice control can say what they see.
-  protected readonly label = computed(() => `${this.initials()} Account menu`.trim());
+  protected readonly label = computed(() => `${initials(this.user().name)} Account menu`.trim());
 
   protected async logOut(): Promise<void> {
     const loggedOut = await this.confirm.open({
