@@ -12,11 +12,22 @@ import { PageHeader } from '../../../shared/page-header/page-header';
 import { StatusChip } from '../../../shared/status-chip/status-chip';
 import { SyllabiService } from '../syllabi.service';
 import { canEditSyllabus } from '../syllabus-access';
+import { SyllabusComments } from '../syllabus-comments/syllabus-comments';
+import { SyllabusVersions } from '../syllabus-versions/syllabus-versions';
 import { formatFileSize } from './file-size';
 import { StatusMenu } from './status-menu';
 
 @Component({
-  imports: [LoadState, MatButtonModule, PageHeader, RouterLink, StatusChip, StatusMenu],
+  imports: [
+    LoadState,
+    MatButtonModule,
+    PageHeader,
+    RouterLink,
+    StatusChip,
+    StatusMenu,
+    SyllabusComments,
+    SyllabusVersions,
+  ],
   selector: 'app-syllabus-detail',
   styleUrl: './syllabus-detail.scss',
   templateUrl: './syllabus-detail.html',

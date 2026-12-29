@@ -69,4 +69,6 @@
     <h2>Description</h2>
     <p>{{ syllabus.description }}</p>
   </section>
+  <section><app-syllabus-comments [syllabusId]="syllabus.id" /></section>
+  <section><app-syllabus-versions [syllabusId]="syllabus.id" /></section>
 }

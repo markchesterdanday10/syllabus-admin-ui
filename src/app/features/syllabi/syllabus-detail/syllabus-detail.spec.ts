@@ -25,6 +25,8 @@ describe('SyllabusDetail', () => {
   const get = vi.fn();
   const deleteSyllabus = vi.fn();
   const setStatus = vi.fn();
+  const listComments = vi.fn();
+  const listVersions = vi.fn();
   const apiError = vi.fn();
   const success = vi.fn();
   let harness: RouterTestingHarness;
@@ -36,6 +38,8 @@ describe('SyllabusDetail', () => {
     vi.resetAllMocks();
     get.mockImplementation((id: string) => Promise.resolve(syllabusWith({ id })));
     deleteSyllabus.mockResolvedValue(undefined);
+    listComments.mockResolvedValue([]);
+    listVersions.mockResolvedValue([]);
     setStatus.mockImplementation((id: string, status: SyllabusStatus) =>
       Promise.resolve(syllabusWith({ id, status, updatedAt: '2026-07-01T09:00:00.000Z' })),
     );
@@ -64,7 +68,10 @@ describe('SyllabusDetail', () => {
         { provide: MATERIAL_ANIMATIONS, useValue: { animationsDisabled: true } },
         { provide: AuthService, useValue: { user: signal<User | null>(user) } },
         { provide: NotifyService, useValue: { apiError, success } },
-        { provide: SyllabiService, useValue: { get, delete: deleteSyllabus, setStatus } },
+        {
+          provide: SyllabiService,
+          useValue: { get, delete: deleteSyllabus, setStatus, listComments, listVersions },
+        },
       ],
     });
     harness = await RouterTestingHarness.create();
@@ -105,6 +112,44 @@ describe('SyllabusDetail', () => {
       return element as Element;
     });
   }
+
+  describe('comments and past versions', () => {
+    const headings = () => [...page().querySelectorAll('h2')].map(({ textContent }) => textContent);
+
+    it('shows those of the syllabus below its description', async () => {
+      await open(author, '/my-files/x1');
+
+      expect(headings()).toEqual(['Description', 'Comments (0)', 'Past versions']);
+      expect(listComments).toHaveBeenCalledExactlyOnceWith('x1');
+      expect(listVersions).toHaveBeenCalledExactlyOnceWith('x1');
+    });
+
+    it('leaves them out when the syllabus could not be loaded', async () => {
+      get.mockRejectedValue(apiFailure(404, { code: 'not-found', message: 'Not found.' }));
+      await open(author, '/my-files/x1');
+
+      expect(headings()).toEqual([]);
+      expect(listComments).not.toHaveBeenCalled();
+      expect(listVersions).not.toHaveBeenCalled();
+    });
+
+    it('keeps them, and a half-written comment, when the status changes', async () => {
+      await open(chair);
+      const box = page().querySelector('textarea');
+
+      page().querySelector<HTMLButtonElement>('app-status-menu button')?.click();
+      await harness.fixture.whenStable();
+      [...document.querySelectorAll<HTMLButtonElement>('[role=menuitemradio]')]
+        .find(({ textContent }) => textContent.includes('Approved'))
+        ?.click();
+      await harness.fixture.whenStable();
+
+      expect(detail('Status')).toEqual(['Approved']);
+      expect(box).not.toBeNull();
+      expect(page().querySelector('textarea')).toBe(box);
+      expect(listComments).toHaveBeenCalledOnce();
+    });
+  });
 
   describe('details', () => {
     it('shows the syllabus', async () => {
