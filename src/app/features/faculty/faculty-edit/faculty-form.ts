@@ -9,17 +9,26 @@ import { AuthService } from '../../../core/auth/auth.service';
 import {
   DEPARTMENTS,
   DEPARTMENT_LABELS,
+  Role,
   ROLES,
   ROLE_LABELS,
   UpdateUserRequest,
   User,
 } from '../../../core/models';
 import { NotifyService } from '../../../core/notify/notify.service';
+import { ConfirmService } from '../../../shared/confirm-dialog/confirm.service';
 import { FormActions } from '../../../shared/forms/form-actions';
 import { requiredText } from '../../../shared/forms/rules';
 import { submitForm } from '../../../shared/forms/submit-form';
 import { canOpenFaculty } from '../faculty-access';
 import { FacultyService } from '../faculty.service';
+
+/** What administrators lose when they give themselves another role. */
+const LOSSES: Record<Exclude<Role, 'administrator'>, string> = {
+  'area-chair':
+    "You will no longer be able to edit people, subjects, school years or other people's syllabi, and will only see the faculty of your own department.",
+  faculty: 'You will only be able to open your own files and your account.',
+};
 
 /** Edits a person. Administrators can also open it for themselves. */
 @Component({
@@ -37,6 +46,7 @@ import { FacultyService } from '../faculty.service';
 })
 export class FacultyForm {
   private readonly auth = inject(AuthService);
+  private readonly confirm = inject(ConfirmService);
   private readonly faculty = inject(FacultyService);
   private readonly notify = inject(NotifyService);
   private readonly router = inject(Router);
@@ -68,6 +78,9 @@ export class FacultyForm {
 
   protected async submit(event: Event): Promise<void> {
     event.preventDefault();
+    if (this.form().valid() && !(await this.confirmOwnRole())) {
+      return;
+    }
     await submitForm(
       this.form,
       async () => {
@@ -86,6 +99,27 @@ export class FacultyForm {
       },
       (error) => this.notify.apiError(error),
     );
+  }
+
+  /** False when signed-in administrators decide to keep their role after all. */
+  private async confirmOwnRole(): Promise<boolean> {
+    const { role } = this.model();
+    const user = this.auth.user();
+    if (
+      user?.id !== this.person().id ||
+      user.role !== 'administrator' ||
+      role === 'administrator'
+    ) {
+      return true;
+    }
+    return this.confirm.open({
+      title: 'Give up your administrator role?',
+      message: `${LOSSES[role]} Only another administrator can give the role back to you.`,
+      confirmLabel: 'Give up role',
+      destructive: true,
+      // Saving waits until the dialog has closed, so that errors can go to their fields.
+      action: () => Promise.resolve(),
+    });
   }
 }
 
