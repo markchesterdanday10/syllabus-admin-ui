@@ -1,0 +1,40 @@
+import { HttpClient } from '@angular/common/http';
+import { Service, inject } from '@angular/core';
+import { firstValueFrom } from 'rxjs';
+import { environment } from '../../../environments/environment';
+import { Page, SaveSubjectRequest, Subject } from '../../core/models';
+import { TableQuery } from '../../shared/data-table/table.model';
+import { toHttpParams } from '../../shared/data-table/table-params';
+
+@Service()
+export class SubjectsService {
+  private readonly http = inject(HttpClient);
+  private readonly baseUrl = `${environment.apiUrl}/subjects`;
+
+  list(query: TableQuery): Promise<Page<Subject>> {
+    return firstValueFrom(
+      this.http.get<Page<Subject>>(this.baseUrl, { params: toHttpParams(query) }),
+    );
+  }
+
+  get(id: string): Promise<Subject> {
+    return firstValueFrom(this.http.get<Subject>(this.urlOf(id)));
+  }
+
+  create(request: SaveSubjectRequest): Promise<Subject> {
+    return firstValueFrom(this.http.post<Subject>(this.baseUrl, request));
+  }
+
+  update(id: string, request: SaveSubjectRequest): Promise<Subject> {
+    return firstValueFrom(this.http.put<Subject>(this.urlOf(id), request));
+  }
+
+  async delete(id: string): Promise<void> {
+    await firstValueFrom(this.http.delete<null>(this.urlOf(id)));
+  }
+
+  // The ID can come from an address the user typed.
+  private urlOf(id: string): string {
+    return `${this.baseUrl}/${encodeURIComponent(id)}`;
+  }
+}
