@@ -5,11 +5,12 @@ import { Avatar } from '../../shared/avatar/avatar';
 import { formatDate } from '../../shared/format';
 import { PageHeader } from '../../shared/page-header/page-header';
 import { EmailForm } from './email-form/email-form';
+import { PasswordForm } from './password-form/password-form';
 import { ProfileForm } from './profile-form/profile-form';
 
 /** The signed-in user's own account. */
 @Component({
-  imports: [Avatar, EmailForm, PageHeader, ProfileForm],
+  imports: [Avatar, EmailForm, PageHeader, PasswordForm, ProfileForm],
   selector: 'app-account',
   styles: `
     :host {
@@ -54,6 +55,7 @@ import { ProfileForm } from './profile-form/profile-form';
       </div>
       <app-profile-form [user]="user" />
       <app-email-form [currentEmail]="user.email" />
+      <app-password-form [email]="user.email" />
     }
   `,
 })
