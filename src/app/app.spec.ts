@@ -29,6 +29,8 @@ describe('App', () => {
         import('./features/school-years/school-year-new/school-year-new'),
         import('./features/subjects/subjects.routes'),
         import('./features/subjects/subject-new/subject-new'),
+        import('./features/syllabi/syllabi.routes'),
+        import('./features/placeholder/placeholder'),
       ]),
     30_000,
   );
@@ -87,6 +89,14 @@ describe('App', () => {
     ['/subjects/new', 'area-chair', '/dashboard'],
     ['/subjects/s1/edit', 'area-chair', '/dashboard'],
     ['/subjects/s1/edit', 'faculty', '/my-files'],
+    // Everyone adds from My files, only administrators from Syllabi
+    ['/my-files/new', 'faculty', '/my-files/new'],
+    ['/my-files/x1/edit', 'faculty', '/my-files/x1/edit'],
+    ['/syllabi/new', 'administrator', '/syllabi/new'],
+    ['/syllabi/new', 'area-chair', '/dashboard'],
+    ['/syllabi/x1', 'faculty', '/my-files'],
+    // Not limited to administrators, because a chair can be the author
+    ['/syllabi/x1/edit', 'area-chair', '/syllabi/x1/edit'],
     // Already signed in
     ['/login', 'administrator', '/dashboard'],
     ['/signup', 'faculty', '/my-files'],

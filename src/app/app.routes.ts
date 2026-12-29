@@ -38,7 +38,11 @@ export const routes: Routes = [
         canActivate: [roleGuard(REVIEWER_ROLES)],
         children: [
           placeholder('dashboard', 'Dashboard'),
-          placeholder('syllabi', 'Syllabi'),
+          {
+            path: 'syllabi',
+            loadChildren: () =>
+              import('./features/syllabi/syllabi.routes').then((m) => m.SYLLABI_ROUTES),
+          },
           {
             path: 'school-years',
             loadChildren: () =>
@@ -54,7 +58,11 @@ export const routes: Routes = [
           placeholder('faculty', 'Faculty'),
         ],
       },
-      placeholder('my-files', 'My files'),
+      {
+        path: 'my-files',
+        loadChildren: () =>
+          import('./features/syllabi/syllabi.routes').then((m) => m.MY_FILES_ROUTES),
+      },
       placeholder('account', 'Account'),
     ],
   },
