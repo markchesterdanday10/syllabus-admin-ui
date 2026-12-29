@@ -1,10 +1,12 @@
 import { Component, signal } from '@angular/core';
+import { TestbedHarnessEnvironment } from '@angular/cdk/testing/testbed';
 import { TestBed } from '@angular/core/testing';
 import { MATERIAL_ANIMATIONS } from '@angular/material/core';
+import { MatMenuHarness } from '@angular/material/menu/testing';
 import { Router, provideRouter, withComponentInputBinding } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { AuthService } from '../../../core/auth/auth.service';
-import { Syllabus, User } from '../../../core/models';
+import { Syllabus, SyllabusStatus, User } from '../../../core/models';
 import { NotifyService } from '../../../core/notify/notify.service';
 import { formatDateTime } from '../../../shared/format';
 import { apiFailure } from '../../../shared/forms/testing';
@@ -22,6 +24,7 @@ const chair = userWith({ id: 'u2', role: 'area-chair' });
 describe('SyllabusDetail', () => {
   const get = vi.fn();
   const deleteSyllabus = vi.fn();
+  const setStatus = vi.fn();
   const apiError = vi.fn();
   const success = vi.fn();
   let harness: RouterTestingHarness;
@@ -33,6 +36,9 @@ describe('SyllabusDetail', () => {
     vi.resetAllMocks();
     get.mockImplementation((id: string) => Promise.resolve(syllabusWith({ id })));
     deleteSyllabus.mockResolvedValue(undefined);
+    setStatus.mockImplementation((id: string, status: SyllabusStatus) =>
+      Promise.resolve(syllabusWith({ id, status, updatedAt: '2026-07-01T09:00:00.000Z' })),
+    );
   });
 
   /** Opens an address of the app the way the router does, so that `id` can change on the page. */
@@ -58,7 +64,7 @@ describe('SyllabusDetail', () => {
         { provide: MATERIAL_ANIMATIONS, useValue: { animationsDisabled: true } },
         { provide: AuthService, useValue: { user: signal<User | null>(user) } },
         { provide: NotifyService, useValue: { apiError, success } },
-        { provide: SyllabiService, useValue: { get, delete: deleteSyllabus } },
+        { provide: SyllabiService, useValue: { get, delete: deleteSyllabus, setStatus } },
       ],
     });
     harness = await RouterTestingHarness.create();
@@ -73,9 +79,13 @@ describe('SyllabusDetail', () => {
   const page = () => harness.fixture.nativeElement as HTMLElement;
   const heading = () => page().querySelector('h1')?.textContent;
   const currentUrl = () => TestBed.inject(Router).url;
-  const texts = (selector: string) =>
-    [...page().querySelectorAll(selector)].map(({ textContent }) => textContent.trim());
-  const actions = () => texts('app-page-header a[matButton], app-page-header button');
+  const actions = () => {
+    const names = [
+      ...page().querySelectorAll('app-page-header a[matButton], app-page-header button'),
+    ];
+    // The icon of the menu is not part of its name.
+    return names.map(({ textContent }) => textContent.replace('arrow_drop_down', '').trim());
+  };
   const button = (root: Element, name: string) =>
     [...root.querySelectorAll('button')].find(({ textContent }) => textContent.trim() === name);
 
@@ -159,7 +169,149 @@ describe('SyllabusDetail', () => {
       expect(page().querySelector('a[href$="/edit"]')?.getAttribute('href')).toBe(
         edits ? `${area}/x1/edit` : undefined,
       );
-      expect(actions()).toEqual(edits ? ['Edit', 'Delete'] : []);
+      expect(actions()).toEqual([
+        ...(reviews ? ['Set status'] : []),
+        ...(edits ? ['Edit', 'Delete'] : []),
+      ]);
+    });
+  });
+
+  describe('setting the status', () => {
+    const statusMenu = () =>
+      TestbedHarnessEnvironment.loader(harness.fixture).getHarness(MatMenuHarness);
+    const items = () => [...document.querySelectorAll<HTMLElement>('[role=menuitemradio]')];
+
+    /** Clicks items of the menu at once. The save only ends when the returned function is called. */
+    async function startSaving(
+      ...clicks: number[]
+    ): Promise<(result: Syllabus | Error) => Promise<void>> {
+      let answer: (result: Syllabus | Promise<Syllabus>) => void = () => undefined;
+      setStatus.mockReturnValueOnce(new Promise<Syllabus>((resolve) => (answer = resolve)));
+      await (await statusMenu()).open();
+      const choices = items();
+      clicks.forEach((index) => choices[index].click());
+      await harness.fixture.whenStable();
+      return async (result) => {
+        answer(result instanceof Error ? Promise.reject(result) : result);
+        await harness.fixture.whenStable();
+      };
+    }
+
+    it('marks the current status in the menu', async () => {
+      await open(chair);
+      await (await statusMenu()).open();
+
+      expect(items().map((item) => item.querySelector('span')?.textContent)).toEqual([
+        'Needs review',
+        'Needs revisions',
+        'Approved',
+      ]);
+      expect(items().map((item) => item.getAttribute('aria-checked'))).toEqual([
+        'true',
+        'false',
+        'false',
+      ]);
+    });
+
+    it.each(['/syllabi', '/my-files'])('saves and shows the choice in %s', async (area) => {
+      await open(chair, `${area}/x1`);
+      const menu = await statusMenu();
+      await menu.open();
+      await menu.clickItem({ text: /Approved/ });
+
+      expect(setStatus).toHaveBeenCalledExactlyOnceWith('x1', 'approved');
+      expect(detail('Status')).toEqual(['Approved']);
+      expect(detail('Last updated')).toEqual([formatDateTime('2026-07-01T09:00:00.000Z')]);
+      expect(success).toHaveBeenCalledExactlyOnceWith('Status set to Approved.');
+      expect(get).toHaveBeenCalledOnce();
+      expect(await menu.isFocused()).toBe(true);
+
+      await menu.open();
+      expect(items().map((item) => item.getAttribute('aria-checked'))).toEqual([
+        'false',
+        'false',
+        'true',
+      ]);
+    });
+
+    it('sends nothing when the current status is chosen', async () => {
+      await open(chair);
+      const menu = await statusMenu();
+      await menu.open();
+      await menu.clickItem({ text: /Needs review/ });
+
+      expect(await menu.isOpen()).toBe(false);
+      expect(setStatus).not.toHaveBeenCalled();
+      expect(success).not.toHaveBeenCalled();
+    });
+
+    it('keeps the old status and reports a failure', async () => {
+      const failure = apiFailure(500, { code: 'internal-error', message: 'It broke.' });
+      setStatus.mockRejectedValueOnce(failure);
+      await open(chair);
+      const menu = await statusMenu();
+      await menu.open();
+      await menu.clickItem({ text: /Approved/ });
+
+      expect(apiError).toHaveBeenCalledExactlyOnceWith(failure);
+      expect(success).not.toHaveBeenCalled();
+      expect(detail('Status')).toEqual(['Needs review']);
+      expect(await menu.isFocused()).toBe(true);
+
+      await menu.open();
+      await menu.clickItem({ text: /Approved/ });
+      expect(detail('Status')).toEqual(['Approved']);
+    });
+
+    it('allows one change at a time and keeps the page and the focus meanwhile', async () => {
+      await open(chair);
+      // A double-click, then another status, before the menu has closed.
+      const answer = await startSaving(2, 2, 1);
+
+      const trigger = page().querySelector<HTMLElement>('app-status-menu button');
+      expect(setStatus).toHaveBeenCalledExactlyOnceWith('x1', 'approved');
+      expect(trigger?.getAttribute('aria-disabled')).toBe('true');
+      expect(document.activeElement).toBe(trigger);
+      expect(detail('Status')).toEqual(['Needs review']);
+      trigger?.click();
+      await harness.fixture.whenStable();
+      expect(items()).toHaveLength(0);
+
+      await answer(syllabusWith({ status: 'approved' }));
+      await vi.waitFor(() => expect(detail('Status')).toEqual(['Approved']));
+      expect(trigger?.getAttribute('aria-disabled')).not.toBe('true');
+      expect(document.activeElement).toBe(trigger);
+    });
+
+    it('ignores an answer that arrives after another syllabus was opened', async () => {
+      await open(chair);
+      const answer = await startSaving(2);
+      await goTo('/syllabi/x2');
+      await answer(syllabusWith({ title: 'First', status: 'approved' }));
+
+      expect(get).toHaveBeenLastCalledWith('x2');
+      expect(heading()).toBe('Web Fundamentals: Day section');
+      expect(detail('Status')).toEqual(['Needs review']);
+      expect(success).not.toHaveBeenCalled();
+      expect(apiError).not.toHaveBeenCalled();
+      expect(page().querySelector('app-status-menu [aria-disabled=true]')).toBeNull();
+    });
+
+    it('says nothing about a success after the page was left, but reports a failure', async () => {
+      await open(chair);
+      const succeed = await startSaving(2);
+      await goTo('/syllabi');
+      await succeed(syllabusWith({ status: 'approved' }));
+      expect(success).not.toHaveBeenCalled();
+      expect(apiError).not.toHaveBeenCalled();
+      expect(currentUrl()).toBe('/syllabi');
+
+      await goTo('/syllabi/x1');
+      const fail = await startSaving(2);
+      await goTo('/syllabi');
+      const failure = new Error('offline');
+      await fail(failure);
+      await vi.waitFor(() => expect(apiError).toHaveBeenCalledExactlyOnceWith(failure));
     });
   });
 
