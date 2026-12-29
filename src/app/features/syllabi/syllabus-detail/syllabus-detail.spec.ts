@@ -208,9 +208,8 @@ describe('SyllabusDetail', () => {
       const back = page().querySelector('app-page-header a.back');
       expect(back?.getAttribute('href')).toBe(area);
       expect(back?.textContent).toContain(name);
-      expect(page().querySelector('dl a')?.getAttribute('href')).toBe(
-        reviews ? '/subjects/s1' : undefined,
-      );
+      const links = [...page().querySelectorAll('dl a')].map((link) => link.getAttribute('href'));
+      expect(links).toEqual(reviews ? ['/faculty/u3', '/subjects/s1'] : []);
       expect(page().querySelector('a[href$="/edit"]')?.getAttribute('href')).toBe(
         edits ? `${area}/x1/edit` : undefined,
       );
@@ -219,6 +218,14 @@ describe('SyllabusDetail', () => {
         ...(edits ? ['Edit', 'Delete'] : []),
       ]);
     });
+  });
+
+  it('names the author without a link for a chair of another department', async () => {
+    await open({ ...chair, department: 'business-analytics' });
+
+    expect(detail('Author')).toEqual(['Sam Torres', 'Web and Mobile Application Development']);
+    const links = [...page().querySelectorAll('dl a')].map((link) => link.getAttribute('href'));
+    expect(links).toEqual(['/subjects/s1']);
   });
 
   describe('setting the status', () => {

@@ -26,7 +26,13 @@
     </div>
     <div>
       <dt>Author</dt>
-      <dd>{{ syllabus.author.name }}</dd>
+      <dd>
+        @if (canOpenAuthor()) {
+          <a [routerLink]="['/faculty', syllabus.author.id]">{{ syllabus.author.name }}</a>
+        } @else {
+          {{ syllabus.author.name }}
+        }
+      </dd>
       <dd class="secondary">{{ departmentLabels[syllabus.author.department] }}</dd>
     </div>
     <div>
