@@ -51,6 +51,13 @@ describe('LoadState', () => {
     expect(button()).toBeNull();
   });
 
+  it('offers no second try for a record the user may not see', async () => {
+    await show(false, apiFailure(403, { code: 'forbidden', message: 'Not allowed.' }));
+
+    expect(alertText()).toBe('Not allowed.');
+    expect(button()).toBeNull();
+  });
+
   it('leaves an ended session to the interceptor', async () => {
     await show(false, apiFailure(401, { code: 'unauthenticated', message: 'Please log in.' }));
 

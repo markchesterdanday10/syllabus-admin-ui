@@ -48,7 +48,7 @@ import { toApiError } from '../../core/http/api-error';
       @if (failure(); as failure) {
         <div class="error">
           <p>{{ failure.message }}</p>
-          @if (failure.code !== 'not-found') {
+          @if (canRetry()) {
             <button matButton="outlined" type="button" (click)="tryAgain()">Try again</button>
           }
         </div>
@@ -72,6 +72,12 @@ export class LoadState {
     const failure = toApiError(error);
     // The interceptor reports an ended session and leaves the page.
     return failure.code === 'unauthenticated' ? null : failure;
+  });
+
+  /** Not when the answer would stay the same. */
+  protected readonly canRetry = computed(() => {
+    const code = this.failure()?.code;
+    return code !== 'not-found' && code !== 'forbidden';
   });
 
   protected tryAgain(): void {
