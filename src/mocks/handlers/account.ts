@@ -7,7 +7,7 @@ import {
   User,
 } from '../../app/core/models';
 import { db, UserRecord } from '../db';
-import { conflict, validationFailed } from '../errors';
+import { conflict, forbidden, validationFailed } from '../errors';
 import { json, noContent, route } from '../route';
 import { toUser, toUserSummary } from '../serializers';
 import { endSession, requireUser } from '../session';
@@ -31,6 +31,10 @@ export const accountHandlers = [
       name: text(LIMITS.name),
       department: oneOf(DEPARTMENTS),
     });
+    // The department decides which users an area chair can see.
+    if (user.role === 'area-chair' && (changes.department ?? user.department) !== user.department) {
+      throw forbidden();
+    }
     requireUniqueUser(changes, user.id);
     Object.assign(user, changes);
     return json<User>(toUser(user));
