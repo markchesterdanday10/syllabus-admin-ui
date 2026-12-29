@@ -4,13 +4,14 @@ import { ROLE_LABELS, User } from '../../core/models';
 import { Avatar } from '../../shared/avatar/avatar';
 import { formatDate } from '../../shared/format';
 import { PageHeader } from '../../shared/page-header/page-header';
+import { DeleteAccount } from './delete-account/delete-account';
 import { EmailForm } from './email-form/email-form';
 import { PasswordForm } from './password-form/password-form';
 import { ProfileForm } from './profile-form/profile-form';
 
 /** The signed-in user's own account. */
 @Component({
-  imports: [Avatar, EmailForm, PageHeader, PasswordForm, ProfileForm],
+  imports: [Avatar, DeleteAccount, EmailForm, PageHeader, PasswordForm, ProfileForm],
   selector: 'app-account',
   styles: `
     :host {
@@ -56,6 +57,7 @@ import { ProfileForm } from './profile-form/profile-form';
       <app-profile-form [user]="user" />
       <app-email-form [currentEmail]="user.email" />
       <app-password-form [email]="user.email" />
+      <app-delete-account [email]="user.email" />
     }
   `,
 })

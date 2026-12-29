@@ -39,7 +39,7 @@ describe('Account', () => {
       'Administrator',
       `Joined ${formatDate('2026-01-01T00:00:00.000Z')}`,
     ]);
-    expect(texts('h2')).toEqual(['Profile', 'Email', 'Password']);
+    expect(texts('h2')).toEqual(['Profile', 'Email', 'Password', 'Delete account']);
     expect(texts('mat-label')).not.toContain('Role');
   });
 
@@ -48,6 +48,17 @@ describe('Account', () => {
     await page.settle();
 
     expect(person()[0]).toBe('<b>Ana</b>');
+  });
+
+  it('gives every field and button its own name', () => {
+    const labels = texts('mat-label');
+    const buttons = [...page.element.querySelectorAll('button')].map(
+      (button) => button.getAttribute('aria-label') ?? button.textContent.trim(),
+    );
+
+    expect(labels).toHaveLength(9);
+    expect(new Set(labels).size).toBe(labels.length);
+    expect(new Set(buttons).size).toBe(buttons.length);
   });
 
   it('saves one form without touching what was typed in the others', async () => {
