@@ -43,7 +43,7 @@ describe('App', () => {
 
   /** Opens an address as a fresh page load, answering the session check. */
   async function open(url: string, role: Role | null): Promise<string> {
-    const fixture = TestBed.createComponent(App);
+    TestBed.createComponent(App);
     const router = TestBed.inject(Router);
     const http = TestBed.inject(HttpTestingController);
     const navigation = router.navigateByUrl(url);
@@ -56,8 +56,8 @@ describe('App', () => {
         { status: 401, statusText: 'Unauthorized' },
       );
     }
+    // Not `whenStable`: nothing answers the requests of the page that opens.
     await navigation;
-    await fixture.whenStable();
     return router.url;
   }
 
