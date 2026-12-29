@@ -21,6 +21,10 @@ const MESSAGE_ID = 'confirm-dialog-message';
   styles: `
     @use '@angular/material' as mat;
 
+    mat-dialog-content {
+      overflow-wrap: anywhere;
+    }
+
     .destructive {
       @include mat.button-overrides(
         (
