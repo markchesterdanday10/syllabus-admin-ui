@@ -212,6 +212,8 @@ paths:
         Permitted: any signed-in user, own account only.
 
         The role cannot be changed here; a supplied `role` is ignored.
+        An area chair cannot change their own department, because it decides which users they can
+        see: 403. An administrator changes it with `PATCH /users/{id}`.
         A duplicate `employeeId` is 409 with `fieldErrors`.
       security:
         - sessionCookie: []

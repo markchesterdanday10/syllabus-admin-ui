@@ -35,6 +35,21 @@ describe('account handlers', () => {
     expect((await call('PATCH', '/account', { employeeId: 'EMP-0003' })).status).toBe(200);
   });
 
+  it('lets everyone but an area chair change their own department', async () => {
+    const move = () => call<User>('PATCH', '/account', { department: 'business-analytics' });
+    signInAs('faculty');
+    expect((await move()).body.department).toBe('business-analytics');
+
+    signInAs('chair');
+    await expectError(move(), 403, 'forbidden');
+    const { status, body } = await call<User>('PATCH', '/account', {
+      name: 'Morgan L.',
+      department: 'wmad',
+    });
+    expect(status).toBe(200);
+    expect(body).toMatchObject({ name: 'Morgan L.', department: 'wmad' });
+  });
+
   it('changes the email, checking the password before duplicates', async () => {
     signInAs('faculty');
     const change = (email: string, currentPassword: string) =>
