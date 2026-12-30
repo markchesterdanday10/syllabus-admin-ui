@@ -26,6 +26,8 @@
     "@angular/router": "^22.1.0",
     "@fontsource-variable/open-sans": "^6.0.1",
     "@fontsource/material-symbols-outlined": "^6.0.0",
+    "@ng-icons/core": "^32.5.0",
+    "@ng-icons/lucide": "^32.5.0",
     "@spartan-ng/brain": "1.11.3",
     "chart.js": "^4.6.4",
     "class-variance-authority": "^0.7.1",
