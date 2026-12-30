@@ -47,7 +47,7 @@ For AI assistants. Holds only what the code does not make obvious. Not repeated 
 - **Pages:** `PageHeader` (the only h1), `LoadState`, `ConfirmService`, `NotifyService`, `Avatar`, `StatusChip`, `format.ts`.
 - **Charts:** `ChartCard` in `features/dashboard/` shows counts as bars and as a table. Never ship a chart without its table, because the canvas is hidden from screen readers.
 - **Browser tests:** `e2e/fixtures.ts` (`openAs`, `field`, `choose`, `expectMessage`). Add every new page to the list in `e2e/accessibility.spec.ts`.
-- **Specs:** `shared/forms/testing.ts` (`openFormPage`, `apiFailure`), `layout/test-user.ts`, `features/syllabi/testing.ts`, `mocks/testing.ts`, `stubCanvas` for charts.
+- **Specs:** `shared/testing.ts` (`press`, `openDialog`: by role and name, never by a library's tags), `shared/forms/testing.ts` (`openFormPage`, `apiFailure`), `layout/test-user.ts`, `features/syllabi/testing.ts`, `mocks/testing.ts`, `stubCanvas` for charts.
 
 ## Traps
 
