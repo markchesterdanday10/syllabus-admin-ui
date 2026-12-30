@@ -26,6 +26,7 @@
     "@angular/router": "^22.1.0",
     "@fontsource-variable/open-sans": "^6.0.1",
     "@fontsource/material-symbols-outlined": "^6.0.0",
+    "@spartan-ng/brain": "1.11.3",
     "chart.js": "^4.6.4",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0"
@@ -48,6 +49,7 @@
     "postcss": "^8.5.35",
     "prettier": "^3.8.1",
     "tailwindcss": "^4.3.5",
+    "tw-animate-css": "^1.5.0",
     "typescript": "~6.0.2",
     "typescript-eslint": "^8.78.0",
     "vitest": "^4.0.8"
