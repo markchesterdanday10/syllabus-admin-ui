@@ -1,9 +1,8 @@
 import { Component, computed, inject, input, linkedSignal, untracked } from '@angular/core';
 import { FormField, form, required } from '@angular/forms/signals';
-import { MatFormFieldModule } from '@angular/material/form-field';
-import { MatInputModule } from '@angular/material/input';
-import { MatSelectModule } from '@angular/material/select';
 import { Router } from '@angular/router';
+import { HlmFieldImports } from '@spartan-ng/helm/field';
+import { HlmInput } from '@spartan-ng/helm/input';
 import { homePath } from '../../../core/auth/access';
 import { AuthService } from '../../../core/auth/auth.service';
 import {
@@ -20,6 +19,7 @@ import { ConfirmService } from '../../../shared/confirm-dialog/confirm.service';
 import { FormActions } from '../../../shared/forms/form-actions';
 import { requiredText } from '../../../shared/forms/rules';
 import { submitForm } from '../../../shared/forms/submit-form';
+import { SelectField } from '../../../shared/select-field/select-field';
 import { canOpenFaculty } from '../faculty-access';
 import { FacultyService } from '../faculty.service';
 
@@ -32,16 +32,8 @@ const LOSSES: Record<Exclude<Role, 'administrator'>, string> = {
 
 /** Edits a person. Administrators can also open it for themselves. */
 @Component({
-  imports: [FormActions, FormField, MatFormFieldModule, MatInputModule, MatSelectModule],
+  imports: [FormActions, FormField, HlmFieldImports, HlmInput, SelectField],
   selector: 'app-faculty-form',
-  styles: `
-    form {
-      display: flex;
-      flex-direction: column;
-      gap: var(--app-space-md);
-      max-width: 640px;
-    }
-  `,
   templateUrl: './faculty-form.html',
 })
 export class FacultyForm {
@@ -53,10 +45,11 @@ export class FacultyForm {
 
   readonly person = input.required<User>();
 
-  protected readonly departments = DEPARTMENTS;
-  protected readonly departmentLabels = DEPARTMENT_LABELS;
-  protected readonly roles = ROLES;
-  protected readonly roleLabels = ROLE_LABELS;
+  protected readonly departmentOptions = DEPARTMENTS.map((value) => ({
+    value,
+    label: DEPARTMENT_LABELS[value],
+  }));
+  protected readonly roleOptions = ROLES.map((value) => ({ value, label: ROLE_LABELS[value] }));
   protected readonly cancelLink = computed(() => `/faculty/${this.person().id}`);
 
   private readonly personId = computed(() => this.person().id);
