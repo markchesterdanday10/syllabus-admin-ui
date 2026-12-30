@@ -27,8 +27,6 @@ describe('Account', () => {
 
   const texts = (selector: string) =>
     [...page.element.querySelectorAll(selector)].map((e) => e.textContent.trim());
-  /** Without the hidden usernames for password managers, which need no label. */
-  const labels = () => page.labels().filter(Boolean);
   const person = () => texts('.person p');
 
   it('shows who is signed in, with the role as text', () => {
@@ -39,7 +37,7 @@ describe('Account', () => {
       `Joined ${formatDate('2026-01-01T00:00:00.000Z')}`,
     ]);
     expect(texts('h2')).toEqual(['Profile', 'Email', 'Password', 'Delete account']);
-    expect(labels()).not.toContain('Role');
+    expect(page.labels()).not.toContain('Role');
   });
 
   it('shows a name that looks like HTML as it was typed', async () => {
@@ -53,8 +51,8 @@ describe('Account', () => {
     // A select can be a button too, but its name is its label.
     const buttons = [...page.element.querySelectorAll('button:not([role=combobox])')].map(nameOf);
 
-    expect(labels()).toHaveLength(9);
-    expect(new Set(labels()).size).toBe(9);
+    expect(page.labels()).toHaveLength(9);
+    expect(new Set(page.labels()).size).toBe(9);
     expect(new Set(buttons).size).toBe(buttons.length);
   });
 
