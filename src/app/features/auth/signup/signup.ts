@@ -1,9 +1,8 @@
 import { Component, inject, signal } from '@angular/core';
 import { FormField, form, required } from '@angular/forms/signals';
-import { MatFormFieldModule } from '@angular/material/form-field';
-import { MatInputModule } from '@angular/material/input';
-import { MatSelectModule } from '@angular/material/select';
 import { Router, RouterLink } from '@angular/router';
+import { HlmFieldImports } from '@spartan-ng/helm/field';
+import { HlmInput } from '@spartan-ng/helm/input';
 import { homePath } from '../../../core/auth/access';
 import { AuthService } from '../../../core/auth/auth.service';
 import { DEPARTMENTS, DEPARTMENT_LABELS, Department } from '../../../core/models';
@@ -18,19 +17,19 @@ import {
 import { SubmitButton } from '../../../shared/forms/submit-button';
 import { submitForm } from '../../../shared/forms/submit-form';
 import { PasswordField } from '../../../shared/password-field/password-field';
+import { SelectField } from '../../../shared/select-field/select-field';
 
 @Component({
   imports: [
     FormField,
-    MatFormFieldModule,
-    MatInputModule,
-    MatSelectModule,
+    HlmFieldImports,
+    HlmInput,
     PasswordField,
     RouterLink,
+    SelectField,
     SubmitButton,
   ],
   selector: 'app-signup',
-  styleUrl: '../auth-page.scss',
   templateUrl: './signup.html',
 })
 export class Signup {
@@ -38,8 +37,10 @@ export class Signup {
   private readonly notify = inject(NotifyService);
   private readonly router = inject(Router);
 
-  protected readonly departments = DEPARTMENTS;
-  protected readonly departmentLabels = DEPARTMENT_LABELS;
+  protected readonly departmentOptions = DEPARTMENTS.map((value) => ({
+    value,
+    label: DEPARTMENT_LABELS[value],
+  }));
   protected readonly passwordHint = `At least ${MIN_PASSWORD_LENGTH} characters`;
 
   private readonly model = signal({
