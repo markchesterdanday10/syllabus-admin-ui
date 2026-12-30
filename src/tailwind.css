@@ -93,6 +93,6 @@
   /* Tailwind removes the underline, but color alone does not mark a link inside a text. Links that
      look like something else, such as a button, have a class. */
   a:not([class]) {
-    text-decoration: underline;
+    @apply text-primary underline underline-offset-4;
   }
 }
