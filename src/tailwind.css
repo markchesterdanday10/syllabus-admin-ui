@@ -118,7 +118,13 @@
  * Keyboard focus. Spartan shows it with a faint ring or tint, which does not reach 3:1. This is not in a
  * layer, so that it wins over the classes of its components.
  */
-:where(a, button:not([role='combobox']), [tabindex='0'], [role^='menuitem']):focus-visible {
+:where(
+  a,
+  button:not([role='combobox']),
+  summary,
+  [tabindex='0'],
+  [role^='menuitem']
+):focus-visible {
   outline: 2px solid var(--ring);
   outline-offset: 2px;
 }
