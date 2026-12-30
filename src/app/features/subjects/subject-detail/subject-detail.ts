@@ -8,6 +8,7 @@ import { ConfirmService } from '../../../shared/confirm-dialog/confirm.service';
 import { DataTable } from '../../../shared/data-table/data-table';
 import { TableCell } from '../../../shared/data-table/table-cell';
 import { TableConfig, TableQuery } from '../../../shared/data-table/table.model';
+import { DetailList } from '../../../shared/detail-list/detail-list';
 import { LoadState } from '../../../shared/load-state/load-state';
 import { PageHeader } from '../../../shared/page-header/page-header';
 import { StatusChip } from '../../../shared/status-chip/status-chip';
@@ -16,36 +17,17 @@ import { syllabusColumns } from '../../syllabi/syllabus-list/syllabus-columns';
 import { SubjectsService } from '../subjects.service';
 
 @Component({
-  imports: [DataTable, HlmButton, LoadState, PageHeader, RouterLink, StatusChip, TableCell],
+  imports: [
+    DataTable,
+    DetailList,
+    HlmButton,
+    LoadState,
+    PageHeader,
+    RouterLink,
+    StatusChip,
+    TableCell,
+  ],
   selector: 'app-subject-detail',
-  styles: `
-    dl {
-      display: grid;
-      gap: var(--app-space-md);
-      max-width: 640px;
-      margin: 0;
-    }
-
-    dt {
-      color: var(--mat-sys-on-surface-variant);
-      font: var(--mat-sys-label-large);
-    }
-
-    dd {
-      margin: 0;
-      font: var(--mat-sys-body-large);
-      overflow-wrap: anywhere;
-    }
-
-    .description {
-      white-space: pre-wrap;
-    }
-
-    h2 {
-      margin: var(--app-space-lg) 0 var(--app-space-md);
-      font: var(--mat-sys-title-large);
-    }
-  `,
   template: `
     <app-page-header
       [heading]="loaded()?.title ?? 'Subject'"
@@ -63,7 +45,7 @@ import { SubjectsService } from '../subjects.service';
       (retry)="subject.reload()"
     />
     @if (loaded(); as subject) {
-      <dl>
+      <dl appDetailList class="max-w-270">
         <div>
           <dt>Course code</dt>
           <dd>{{ subject.courseCode }}</dd>
@@ -72,12 +54,12 @@ import { SubjectsService } from '../subjects.service';
           <dt>Credit units</dt>
           <dd>{{ subject.creditUnits }}</dd>
         </div>
-        <div>
+        <div class="col-span-full max-w-160">
           <dt>Description</dt>
-          <dd class="description">{{ subject.description }}</dd>
+          <dd class="whitespace-pre-wrap">{{ subject.description }}</dd>
         </div>
       </dl>
-      <h2>Syllabi</h2>
+      <h2 class="mt-8 mb-3 text-base font-semibold">Syllabi</h2>
       <app-data-table
         label="Syllabi"
         emptyMessage="No syllabi for this subject yet."
