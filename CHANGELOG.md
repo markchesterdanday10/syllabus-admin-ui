@@ -3,6 +3,57 @@
 Every merge into `master`, newest first. The release workflow writes this file, and `RELEASE.md`
 explains how. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.3.0](https://github.com/markchesterdanday10/syllabus-admin-ui/compare/v0.2.3...v0.3.0) - 2026-12-30
+
+**Merged [#15](https://github.com/markchesterdanday10/syllabus-admin-ui/pull/15):** feat: finish the move to spartan/ui [PART 2]\
+Branch `feat/spartan-ui-part-2` · Commit [`35ebc54`](https://github.com/markchesterdanday10/syllabus-admin-ui/commit/35ebc546bd6caadfc7730276f4b0b8234cc67116a5a5567d35c4ae70538f87f9) · Author [@markchesterdanday10](https://github.com/markchesterdanday10)
+
+### Added
+
+- **select:** say and show when a choice is required ([`5e18c1b`](https://github.com/markchesterdanday10/syllabus-admin-ui/commit/5e18c1b37b5b4d4a64e37b3e99a8fa79b2d673c4201d4238b53f4d1902b6cc63))
+- **forms:** add a select with its label and error ([`f9fae4f`](https://github.com/markchesterdanday10/syllabus-admin-ui/commit/f9fae4fe7bda621bccfe2e993f45a1743156b68a504641c7838d96b8d190e5a8))
+- **detail-list:** add a shared style for the facts on a detail page ([`0b9db67`](https://github.com/markchesterdanday10/syllabus-admin-ui/commit/0b9db674bd3275a7f4f64c7335fca0687d220976fba074b58759816eb7c23d1f))
+- **dashboard:** draw the charts in spartan's colors ([`030a4e1`](https://github.com/markchesterdanday10/syllabus-admin-ui/commit/030a4e171896aa48b97188386eef088dfeebcb4c814c3b2ed67c9cb9ca85cad5))
+- **dashboard:** move the chart cards to spartan's card and table ([`4a6db4b`](https://github.com/markchesterdanday10/syllabus-admin-ui/commit/4a6db4b4d1e653b8daafb9574c26b9c54bc1c2e44cca23bdae7cef77d23d29b7))
+- **dashboard:** move the page and its recent syllabi to spartan ([`9c9cb64`](https://github.com/markchesterdanday10/syllabus-admin-ui/commit/9c9cb643c727815a505acf72bd9b55bf7f1cc483ac05727628485fff02664669))
+- **subjects:** move the subject form to spartan ([`f0b040a`](https://github.com/markchesterdanday10/syllabus-admin-ui/commit/f0b040ad73875ae88d3c6eed7d46ab233339e8d0d2dd2846a497f39de36c24ee))
+- **subjects:** move the subject page to spartan ([`53b1240`](https://github.com/markchesterdanday10/syllabus-admin-ui/commit/53b12409df01230d9f2d3e0aa33aee86b128fba9fc71af02023d568ece3ece17))
+- **faculty:** move the edit page to spartan ([`fa0dc90`](https://github.com/markchesterdanday10/syllabus-admin-ui/commit/fa0dc9020716006af22f7c3a24d79796128fc23a64c39fd2eb96961794271f59))
+- **faculty:** move the page of a person to spartan ([`0f18541`](https://github.com/markchesterdanday10/syllabus-admin-ui/commit/0f1854122a8fd9376d50224ad547d411ec8823ac9867958ce4e468f1d34d1c85))
+- **school-years:** move the school year form to spartan ([`3bb7ad8`](https://github.com/markchesterdanday10/syllabus-admin-ui/commit/3bb7ad883284e171213ce965fa4ee6946c2f0b4a91a17dda8f92a61a7de92ee8))
+- **select:** match the text size of inputs on phones ([`c5617fe`](https://github.com/markchesterdanday10/syllabus-admin-ui/commit/c5617fe55043b42e6bdd244e110e24c00e8a8b6a0e304eb71e062e2f899a7052))
+- **syllabi:** move the syllabus form to spartan ([`e327652`](https://github.com/markchesterdanday10/syllabus-admin-ui/commit/e327652db69034dd60ef3b5b6a27a7b5254cb3bd35b9f4771715679b91b61fef))
+- **syllabi:** move the comment form to spartan ([`fbafa88`](https://github.com/markchesterdanday10/syllabus-admin-ui/commit/fbafa88b20baadc4df5db56676355ab514069bdef5b1100dc71a421a6af97e68))
+- **syllabi:** style the comments with Tailwind ([`56c29fd`](https://github.com/markchesterdanday10/syllabus-admin-ui/commit/56c29fd020d7a4db030a2773c39350be441a0ac47cab1020ed4b27e882ca5094))
+- **syllabi:** style the past versions with Tailwind ([`36403d4`](https://github.com/markchesterdanday10/syllabus-admin-ui/commit/36403d491ef190824be81c1b9e6cb43f3d89ecbb9cbceb89dc42938089d7b0ac))
+- **syllabi:** style the syllabus page with Tailwind ([`308e422`](https://github.com/markchesterdanday10/syllabus-admin-ui/commit/308e422dfd8c2eabcf5e5e665c68075ed693e7220c32f4a582cc77e55129c372))
+- **theme:** outline the past version that has the keyboard focus ([`25417d6`](https://github.com/markchesterdanday10/syllabus-admin-ui/commit/25417d6e05c0eedbf5fd2a75fa3de5059b4db1e99f3361711e1461569ca03735))
+- **auth:** move the signup page to spartan ([`cb36d61`](https://github.com/markchesterdanday10/syllabus-admin-ui/commit/cb36d61419ae3ce7c9f4c96e619c97f7c445ab50c6d0fc62d58ce4b14d7e9e4c))
+- **auth:** move the forgot password page to spartan ([`2526d73`](https://github.com/markchesterdanday10/syllabus-admin-ui/commit/2526d73248fffebada5d1c0b0270f829155c682ec1afbc37ab8ed63ba0e28a20))
+- **auth:** move the reset password page to spartan ([`78aa92e`](https://github.com/markchesterdanday10/syllabus-admin-ui/commit/78aa92e29415ae43220ff9e4abd9523e30b4171cb38507cfbe915d0a2c891b37))
+- **account:** move the top of the account page to spartan ([`bf901dd`](https://github.com/markchesterdanday10/syllabus-admin-ui/commit/bf901dda47e8b572a5977caff89a2e1f040b531cd0dc77786606734c19535027))
+- **account:** move the profile form to spartan ([`5154b31`](https://github.com/markchesterdanday10/syllabus-admin-ui/commit/5154b3123e393f73468ff910fc070f148c437c41c16fb27d3d75b8504cc711dd))
+- **account:** move the email form to spartan ([`40ce294`](https://github.com/markchesterdanday10/syllabus-admin-ui/commit/40ce294b20b6275c47aadf742f781b42996d1f6d1e00d318710e5e82c087e533))
+- **account:** move the password form to spartan ([`57e8d24`](https://github.com/markchesterdanday10/syllabus-admin-ui/commit/57e8d246343e1c45d003472447547467cde349f06d1572add5298d25bbc57fa9))
+- **account:** move deleting the account to spartan ([`e592423`](https://github.com/markchesterdanday10/syllabus-admin-ui/commit/e592423ae1a866b26bcd6f3e11f321ccca4e82aa1df60f444fc11fd994946d18))
+
+### Changed
+
+- remove the icon font of Material ([`dd6600f`](https://github.com/markchesterdanday10/syllabus-admin-ui/commit/dd6600f8ab0314f8e4cd4ad2c987022cd22f3cc40662007591945a9d4f52def6))
+- **theme:** keep the status colors with the other colors ([`d03806e`](https://github.com/markchesterdanday10/syllabus-admin-ui/commit/d03806edc25842bac898707ba9d23606177036a3adc9288bd6383bc563c49ac2))
+- **faculty:** style the email column of the list with Tailwind ([`60dd89a`](https://github.com/markchesterdanday10/syllabus-admin-ui/commit/60dd89a305ed9f47d541abc6a40a912d25aa906fe03ea1c4e87f01e01d4e503a))
+- **account:** check that every label belongs to its own field ([`9766e23`](https://github.com/markchesterdanday10/syllabus-admin-ui/commit/9766e234cb74d3532728ae05887d5dd294d3d8a34c906e2620d028e0eea9f05f))
+- remove Angular Material ([`63426e0`](https://github.com/markchesterdanday10/syllabus-admin-ui/commit/63426e0c9ff9733aedf37431a55a33252a04105bdb6511f3d95b66ca0061a359))
+- move the fonts to plain CSS and drop Sass ([`8966674`](https://github.com/markchesterdanday10/syllabus-admin-ui/commit/8966674928cb66213b67e1a195682cdec23382faef3d408379a46e039691a8a7))
+- **auth:** drop the wrapper around the title of a broken link ([`a25a33b`](https://github.com/markchesterdanday10/syllabus-admin-ui/commit/a25a33bcbddf2cf1565e41b74aef78002c2b082d73bbadc4d7f8be85dd242bdb))
+- record that spartan has replaced Material ([`35ebc54`](https://github.com/markchesterdanday10/syllabus-admin-ui/commit/35ebc546bd6caadfc7730276f4b0b8234cc67116a5a5567d35c4ae70538f87f9))
+
+### Fixed
+
+- **select:** ignore a mouse that rests where the list opens ([`feafc1d`](https://github.com/markchesterdanday10/syllabus-admin-ui/commit/feafc1d0d250721b01093fa85fae9332a0de6f8516f134f764c97b9971e4ab08))
+- **button:** keep the text readable while the mouse is over a button ([`d77fe23`](https://github.com/markchesterdanday10/syllabus-admin-ui/commit/d77fe23d047bd6616c1566a6062e1bd5ec3c2c518510eaf1d9c79e6d43017ea7))
+- **select:** keep long options inside the list and the button ([`c5b9616`](https://github.com/markchesterdanday10/syllabus-admin-ui/commit/c5b9616c1aebab795fa8139cb7454fd529b2e7fa3748a2307007dedd476a4148))
+
 ## [0.2.3](https://github.com/markchesterdanday10/syllabus-admin-ui/compare/v0.2.2...v0.2.3) - 2026-12-30
 
 **Merged [#14](https://github.com/markchesterdanday10/syllabus-admin-ui/pull/14):** fix(deps): fix all known vulnerabilities in packages\
