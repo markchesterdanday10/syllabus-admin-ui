@@ -16,9 +16,11 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { MatButtonModule } from '@angular/material/button';
 import { MatPaginatorModule, PageEvent } from '@angular/material/paginator';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
-import { MatSortModule, Sort } from '@angular/material/sort';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { Page, SortDirection } from '../../core/models';
+import { NgIcon, provideIcons } from '@ng-icons/core';
+import { lucideArrowDown, lucideArrowUp, lucideArrowUpDown } from '@ng-icons/lucide';
+import { HlmButton } from '@spartan-ng/helm/button';
+import { Page } from '../../core/models';
 import { LoadState } from '../load-state/load-state';
 import { TableCell } from './table-cell';
 import { TableExport } from './table-export';
@@ -26,6 +28,13 @@ import { TableFilterSelect } from './table-filter';
 import { readUrl, toUrl } from './table-params';
 import { TableSearch } from './table-search';
 import { TableConfig, TableQuery } from './table.model';
+
+/** By the value of `aria-sort`. */
+const SORT_ICONS = {
+  ascending: 'lucideArrowUp',
+  descending: 'lucideArrowDown',
+  none: 'lucideArrowUpDown',
+} as const;
 
 /** Rows together with the query they answer. */
 interface Loaded<T> extends Page<T> {
@@ -40,17 +49,19 @@ interface Loaded<T> extends Page<T> {
  */
 @Component({
   imports: [
+    HlmButton,
     LoadState,
     MatButtonModule,
     MatPaginatorModule,
     MatProgressBarModule,
-    MatSortModule,
+    NgIcon,
     NgTemplateOutlet,
     RouterLink,
     TableExport,
     TableFilterSelect,
     TableSearch,
   ],
+  providers: [provideIcons({ lucideArrowDown, lucideArrowUp, lucideArrowUpDown })],
   selector: 'app-data-table',
   styleUrl: './data-table.scss',
   templateUrl: './data-table.html',
@@ -131,6 +142,7 @@ export class DataTable<T> {
     return [this.searchLabel() ? 'search' : '', filters].filter(Boolean).join(' and ');
   });
 
+  protected readonly sortIcons = SORT_ICONS;
   protected readonly customCells = computed(
     () => new Map(this.cells().map((cell) => [cell.key(), cell.template])),
   );
@@ -146,6 +158,15 @@ export class DataTable<T> {
     });
   }
 
+  /** The value of `aria-sort` for a column. */
+  protected sorted(column: string): keyof typeof SORT_ICONS {
+    const { sort, direction } = this.query();
+    if (sort !== column) {
+      return 'none';
+    }
+    return direction === 'asc' ? 'ascending' : 'descending';
+  }
+
   /** Call it after changing a row. */
   reload(): void {
     this.reloads.update((count) => count + 1);
@@ -159,9 +180,9 @@ export class DataTable<T> {
     this.change({ filters: { ...this.query().filters, [key]: value } });
   }
 
-  protected changeSort({ active, direction }: Sort): void {
-    // Never empty, because clearing the sort is turned off.
-    this.change({ sort: active, direction: direction as SortDirection });
+  /** Turns the direction around, and starts ascending on another column. */
+  protected changeSort(sort: string): void {
+    this.change({ sort, direction: this.sorted(sort) === 'ascending' ? 'desc' : 'asc' });
   }
 
   protected changePage({ pageIndex, pageSize }: PageEvent): void {

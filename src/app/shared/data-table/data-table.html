@@ -35,29 +35,36 @@
 
   <!-- Focusable, so that the keyboard can scroll it. -->
   <div class="scroller" role="region" tabindex="0" [attr.aria-label]="label() + ' table'">
-    <table
-      matSort
-      matSortDisableClear
-      [attr.aria-label]="label()"
-      [attr.aria-busy]="loading()"
-      [matSortActive]="query().sort"
-      [matSortDirection]="query().direction"
-      (matSortChange)="changeSort($event)"
-    >
+    <table [attr.aria-label]="label()" [attr.aria-busy]="loading()">
       <thead>
         <tr>
           @for (column of config().columns; track column.key) {
-            @if (column.sortable) {
-              <th
-                scope="col"
-                [mat-sort-header]="column.key"
-                [arrowPosition]="column.align === 'end' ? 'before' : 'after'"
-              >
+            <th
+              scope="col"
+              [class.end]="column.align === 'end'"
+              [attr.aria-sort]="column.sortable ? sorted(column.key) : null"
+            >
+              @if (column.sortable) {
+                <!-- The margin lines up its text with the cells below. -->
+                <button
+                  hlmBtn
+                  variant="ghost"
+                  type="button"
+                  class="-mx-2.25"
+                  [class.flex-row-reverse]="column.align === 'end'"
+                  (click)="changeSort(column.key)"
+                >
+                  {{ column.header }}
+                  <ng-icon
+                    class="text-[length:--spacing(3.5)]"
+                    [class.text-muted-foreground]="sorted(column.key) === 'none'"
+                    [name]="sortIcons[sorted(column.key)]"
+                  />
+                </button>
+              } @else {
                 {{ column.header }}
-              </th>
-            } @else {
-              <th scope="col" [class.end]="column.align === 'end'">{{ column.header }}</th>
-            }
+              }
+            </th>
           }
         </tr>
       </thead>
