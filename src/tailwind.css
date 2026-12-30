@@ -96,3 +96,17 @@
     @apply text-primary underline underline-offset-4;
   }
 }
+
+/*
+ * Keyboard focus. Spartan shows it with a faint ring or tint, which does not reach 3:1. This is not in a
+ * layer, so that it wins over the classes of its components. Fields change the color of their border.
+ */
+:where(a, button:not([role='combobox']), [tabindex='0'], [role^='menuitem']):focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+/* A menu cuts off what is outside of its items. */
+:where([role^='menuitem']):focus-visible {
+  outline-offset: -2px;
+}
