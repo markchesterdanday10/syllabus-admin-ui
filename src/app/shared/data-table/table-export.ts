@@ -1,8 +1,9 @@
 import { DOCUMENT } from '@angular/common';
 import { Component, DestroyRef, inject, input, signal } from '@angular/core';
-import { MatButtonModule } from '@angular/material/button';
-import { MatIconModule } from '@angular/material/icon';
-import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { NgIcon, provideIcons } from '@ng-icons/core';
+import { lucideDownload } from '@ng-icons/lucide';
+import { HlmButton } from '@spartan-ng/helm/button';
+import { HlmSpinner } from '@spartan-ng/helm/spinner';
 import { Page } from '../../core/models';
 import { NotifyService } from '../../core/notify/notify.service';
 import { toCsv } from './csv';
@@ -11,27 +12,23 @@ import { TableColumn, TableQuery } from './table.model';
 
 /** Downloads every row that matches the query, not only the page on screen. */
 @Component({
-  imports: [MatButtonModule, MatIconModule, MatProgressSpinnerModule],
+  imports: [HlmButton, HlmSpinner, NgIcon],
+  providers: [provideIcons({ lucideDownload })],
   selector: 'app-table-export',
   template: `
     <button
-      matButton="outlined"
+      hlmBtn
+      variant="outline"
       type="button"
-      disabledInteractive
-      [disabled]="disabled() || exporting()"
-      [showProgress]="exporting()"
+      [attr.aria-disabled]="disabled() || exporting() || null"
       (click)="export()"
     >
-      <mat-icon>download</mat-icon>
-      Export CSV
       @if (exporting()) {
-        <mat-progress-spinner
-          progressIndicator
-          mode="indeterminate"
-          diameter="20"
-          aria-label="Please wait"
-        />
+        <hlm-spinner aria-label="Please wait" data-icon="inline-start" />
+      } @else {
+        <ng-icon name="lucideDownload" data-icon="inline-start" />
       }
+      Export CSV
     </button>
   `,
 })
