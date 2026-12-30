@@ -118,6 +118,17 @@
   outline-offset: -1px;
 }
 
+/* The star of a required field. The field itself tells screen readers, so for them the star is empty. */
+[data-slot='field']:has(:required) > [data-slot='field-label'] {
+  column-gap: --spacing(0.5);
+
+  &::after {
+    color: var(--destructive);
+    content: '*';
+    content: '*' / '';
+  }
+}
+
 /* Invisible for a moment, so that something that loads quickly does not flash a spinner. */
 @utility appear-late {
   animation: appear-late 0s 250ms backwards;
