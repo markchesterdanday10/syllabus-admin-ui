@@ -56,6 +56,13 @@ describe('Account', () => {
     expect(new Set(buttons).size).toBe(buttons.length);
   });
 
+  it('connects every label to its own field, although the forms have fields in common', () => {
+    const fields = [...page.element.querySelectorAll('label')].map(({ control }) => control);
+
+    expect(fields).not.toContain(null);
+    expect(new Set(fields).size).toBe(9);
+  });
+
   it('saves one form without touching what was typed in the others', async () => {
     await page.type('Full name', 'Unfinished');
     await page.type('New password', 'unfinished');
