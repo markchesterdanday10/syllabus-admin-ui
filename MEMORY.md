@@ -6,10 +6,10 @@ For AI assistants. Holds only what the code does not make obvious. Not repeated 
 
 ## Status (2026-12-30)
 
-- Rebuild of a React + Firebase admin panel. Frontend first, on a mock API; the Express backend comes later in its own repo.
+- Rebuild of a React + Firebase admin panel. It runs on a mock API while the Express backend is built in the `syllabus-admin-api` repo.
 - Done: 1 foundation, 2 shell and login, 3 shared pieces, 4 subjects and school years, 5 syllabi and My files, 6 faculty and account, 7 dashboard and notifications, 8 browser tests per role and AXE in CI.
 - The frontend roadmap is complete.
-- Separate later sessions: file upload, preview and download, and avatars (people show as initials). Backend and migration of the old data.
+- Separate later sessions: file upload, preview and download, and avatars (people show as initials).
 
 ## Decisions
 
@@ -17,7 +17,9 @@ For AI assistants. Holds only what the code does not make obvious. Not repeated 
 - Login is an httpOnly cookie plus an XSRF token. Never keep anything sensitive in localStorage.
 - State is signals in services and components. No NgRx.
 - `src/app/core/models/` is the source of truth for data shapes; `docs/openapi.yaml` and `src/mocks/` must match it. Change all three together.
-- Seed data is made up. Never commit real records.
+- Seed data is made up. Never commit real records. The backend's `src/testing/seed.ts` holds the same records: change both together.
+- Syllabus status will later follow from criteria instead of being set by hand. Until then, keep the manual status as it is.
+- The backend uses MongoDB for now, and a mix of databases later. Its plans and login limits are in its own `MEMORY.md`.
 
 ## Who can do what (the API must enforce it too)
 
@@ -32,9 +34,6 @@ For AI assistants. Holds only what the code does not make obvious. Not repeated 
 
 ## Open questions (ask the owner, do not assume)
 
-- May reviewers set the status of their own syllabi? Allowed for now.
-- PostgreSQL or MongoDB? PostgreSQL was recommended, not confirmed.
-- Rate limits for login, signup and forgot password.
 - "Open points" in `docs/openapi.yaml`.
 
 ## Reuse before writing
