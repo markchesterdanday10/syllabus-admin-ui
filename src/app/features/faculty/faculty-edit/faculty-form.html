@@ -1,35 +1,28 @@
-<form novalidate (submit)="submit($event)">
-  <mat-form-field>
-    <mat-label>Employee ID</mat-label>
-    <input matInput autocomplete="off" spellcheck="false" [formField]="form.employeeId" />
-    <mat-error>{{ form.employeeId().errors()[0]?.message }}</mat-error>
-  </mat-form-field>
+<form class="flex max-w-160 flex-col gap-4" novalidate (submit)="submit($event)">
+  <div hlmField>
+    <label hlmFieldLabel for="employeeId">Employee ID</label>
+    <input
+      hlmInput
+      id="employeeId"
+      autocomplete="off"
+      spellcheck="false"
+      [formField]="form.employeeId"
+    />
+    <hlm-field-error>{{ form.employeeId().errors()[0]?.message }}</hlm-field-error>
+  </div>
 
-  <mat-form-field>
-    <mat-label>Full name</mat-label>
-    <input matInput autocomplete="off" spellcheck="false" [formField]="form.name" />
-    <mat-error>{{ form.name().errors()[0]?.message }}</mat-error>
-  </mat-form-field>
+  <div hlmField>
+    <label hlmFieldLabel for="name">Full name</label>
+    <input hlmInput id="name" autocomplete="off" spellcheck="false" [formField]="form.name" />
+    <hlm-field-error>{{ form.name().errors()[0]?.message }}</hlm-field-error>
+  </div>
 
-  <mat-form-field>
-    <mat-label>Department</mat-label>
-    <mat-select [formField]="form.department">
-      @for (department of departments; track department) {
-        <mat-option [value]="department">{{ departmentLabels[department] }}</mat-option>
-      }
-    </mat-select>
-    <mat-error>{{ form.department().errors()[0]?.message }}</mat-error>
-  </mat-form-field>
-
-  <mat-form-field>
-    <mat-label>Role</mat-label>
-    <mat-select [formField]="form.role">
-      @for (role of roles; track role) {
-        <mat-option [value]="role">{{ roleLabels[role] }}</mat-option>
-      }
-    </mat-select>
-    <mat-error>{{ form.role().errors()[0]?.message }}</mat-error>
-  </mat-form-field>
+  <app-select-field
+    label="Department"
+    [options]="departmentOptions"
+    [formField]="form.department"
+  />
+  <app-select-field label="Role" [options]="roleOptions" [formField]="form.role" />
 
   <app-form-actions [pending]="form().submitting()" [cancelLink]="cancelLink()">
     Save changes
