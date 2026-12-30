@@ -1,18 +1,18 @@
 import { BreakpointObserver } from '@angular/cdk/layout';
-import { TestKey } from '@angular/cdk/testing';
-import { TestbedHarnessEnvironment } from '@angular/cdk/testing/testbed';
 import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { MatButtonHarness } from '@angular/material/button/testing';
-import { MatSidenavHarness } from '@angular/material/sidenav/testing';
 import { provideRouter } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { BehaviorSubject } from 'rxjs';
 import { AuthService } from '../core/auth/auth.service';
 import { User } from '../core/models';
+import { findButton, nameOf, press, pressEscape } from '../shared/testing';
 import { NotificationsService } from './notifications.service';
 import { Shell } from './shell';
 import { testUser } from './test-user';
+
+// Material's sidenav makes the page behind it inert, and spartan's sheet hides it from screen readers.
+const BLOCKED = '[inert], [aria-hidden=true]';
 
 @Component({ template: '<h1>Page</h1><button type="button">Filter</button>' })
 class Page {}
@@ -40,42 +40,64 @@ describe('Shell', () => {
       ],
     });
     router = await RouterTestingHarness.create(url);
-    await router.fixture.whenStable();
+    await settle();
     return router.fixture.nativeElement as HTMLElement;
   }
 
   async function goTo(url: string): Promise<void> {
     await router.navigateByUrl(url);
-    await router.fixture.whenStable();
+    await settle();
   }
 
-  const loader = () => TestbedHarnessEnvironment.loader(router.fixture);
-  const drawer = () => loader().getHarness(MatSidenavHarness);
-  const menuButtons = () =>
-    loader().getAllHarnesses(MatButtonHarness.with({ selector: '[aria-label="Open menu"]' }));
+  /** Long enough for a menu that is wrongly closing to be gone. */
+  async function settle(): Promise<void> {
+    await router.fixture.whenStable();
+    await new Promise((resolve) => setTimeout(resolve));
+  }
 
-  async function openDrawer(page: HTMLElement): Promise<MatSidenavHarness> {
-    const [button] = await menuButtons();
-    await button.focus();
-    await button.click();
-    await vi.waitFor(() =>
-      expect(page.querySelector('mat-sidenav')?.contains(document.activeElement)).toBe(true),
+  /** The navigation on screen. On a narrow screen it can open outside the page. */
+  const navigation = () =>
+    [...document.querySelectorAll('nav')].filter(
+      (nav) => nameOf(nav) === 'Main' && getComputedStyle(nav).visibility !== 'hidden',
     );
-    return drawer();
+  const menuButton = () => findButton(document, 'Open menu');
+  const closeButton = () => findButton(document, 'Close menu');
+  /** Whether the page cannot be used, because the navigation covers it. */
+  const isBlocked = () => document.querySelector('main')?.closest(BLOCKED) !== null;
+
+  /** Opens the navigation of a narrow screen, which takes the focus and blocks the page. */
+  async function openNavigation(): Promise<void> {
+    menuButton()?.focus();
+    press(document, 'Open menu');
+    await vi.waitFor(() => {
+      expect(navigation()[0]?.contains(document.activeElement)).toBe(true);
+      expect(isBlocked()).toBe(true);
+    });
+  }
+
+  async function expectClosed(focused: () => Element | null | undefined): Promise<void> {
+    await vi.waitFor(() => {
+      expect(navigation()).toHaveLength(0);
+      expect(isBlocked()).toBe(false);
+      expect(document.activeElement).toBe(focused());
+    });
   }
 
   describe('on a wide screen', () => {
     it('keeps the sidebar open without a menu button', async () => {
       await open('/dashboard', { wide: true });
-      const sidebar = await drawer();
 
-      expect(await sidebar.getMode()).toBe('side');
-      expect(await sidebar.isOpen()).toBe(true);
-      expect(await menuButtons()).toHaveLength(0);
+      expect(navigation()).toHaveLength(1);
+      expect(isBlocked()).toBe(false);
+      expect(menuButton()).toBeUndefined();
+      expect(closeButton()).toBeUndefined();
 
-      await (await sidebar.host()).sendKeys(TestKey.ESCAPE);
+      navigation()[0].querySelector('a')?.focus();
+      pressEscape();
+      await settle();
+      expect(navigation()).toHaveLength(1);
       await goTo('/syllabi');
-      expect(await sidebar.isOpen()).toBe(true);
+      expect(navigation()).toHaveLength(1);
     });
 
     it('has one main region, after a skip link that comes first', async () => {
@@ -91,61 +113,69 @@ describe('Shell', () => {
   });
 
   describe('on a narrow screen', () => {
+    beforeEach(() => {
+      // jsdom has no layout, and elements without a size are skipped when looking for a focus target.
+      const width = vi.spyOn(HTMLElement.prototype, 'offsetWidth', 'get').mockReturnValue(1);
+      onTestFinished(() => width.mockRestore());
+    });
+
     it('hides the sidebar until the menu button is used, and moves focus into it', async () => {
-      const page = await open('/dashboard', { wide: false });
-      expect(await (await drawer()).isOpen()).toBe(false);
+      await open('/dashboard', { wide: false });
+      expect(navigation()).toHaveLength(0);
+      expect(isBlocked()).toBe(false);
 
-      const sidebar = await openDrawer(page);
+      await openNavigation();
 
-      expect(await sidebar.getMode()).toBe('over');
-      expect(await sidebar.isOpen()).toBe(true);
+      expect(navigation()).toHaveLength(1);
     });
 
     it('closes on Escape and returns focus to the menu button', async () => {
-      const page = await open('/dashboard', { wide: false });
-      const sidebar = await openDrawer(page);
+      await open('/dashboard', { wide: false });
+      await openNavigation();
 
-      await (await sidebar.host()).sendKeys(TestKey.ESCAPE);
+      pressEscape();
 
-      expect(await sidebar.isOpen()).toBe(false);
-      expect(document.activeElement?.getAttribute('aria-label')).toBe('Open menu');
+      await expectClosed(menuButton);
     });
 
     it('closes with its own button', async () => {
-      const page = await open('/dashboard', { wide: false });
-      const sidebar = await openDrawer(page);
+      await open('/dashboard', { wide: false });
+      await openNavigation();
 
-      page.querySelector<HTMLElement>('[aria-label="Close menu"]')?.click();
+      closeButton()?.focus();
+      press(document, 'Close menu');
 
-      expect(await sidebar.isOpen()).toBe(false);
+      await expectClosed(menuButton);
     });
 
     it.each([
-      ['another page', '/syllabi', 'main'],
-      ['the current page', '/dashboard', ''],
-    ])('closes when choosing the link of %s', async (_case, path, focusedId) => {
-      const page = await open('/dashboard', { wide: false });
-      const sidebar = await openDrawer(page);
+      ['another page', '/syllabi', () => document.querySelector('main')],
+      ['the current page', '/dashboard', menuButton],
+    ])('closes when choosing the link of %s', async (_case, path, focused) => {
+      await open('/dashboard', { wide: false });
+      await openNavigation();
 
-      page.querySelector<HTMLElement>(`a[href="${path}"]`)?.click();
-      await router.fixture.whenStable();
+      navigation()[0].querySelector<HTMLElement>(`a[href="${path}"]`)?.click();
 
-      expect(await sidebar.isOpen()).toBe(false);
-      expect(page.querySelector('mat-sidenav-content')?.hasAttribute('inert')).toBe(false);
-      await vi.waitFor(() => expect(document.activeElement?.id).toBe(focusedId));
+      await expectClosed(focused);
     });
 
     it('follows the screen width', async () => {
-      const page = await open('/dashboard', { wide: false });
-      const sidebar = await openDrawer(page);
+      await open('/dashboard', { wide: false });
+      await openNavigation();
 
       wide.next({ matches: true });
-      expect(await sidebar.getMode()).toBe('side');
-      expect(await sidebar.isOpen()).toBe(true);
+      await settle();
+      await vi.waitFor(() => expect(navigation()).toHaveLength(1));
+      expect(isBlocked()).toBe(false);
+      expect(menuButton()).toBeUndefined();
+      expect(closeButton()).toBeUndefined();
 
       wide.next({ matches: false });
-      expect(await sidebar.getMode()).toBe('over');
-      expect(await sidebar.isOpen()).toBe(false);
+      await settle();
+      expect(navigation()).toHaveLength(0);
+      expect(isBlocked()).toBe(false);
+      expect(menuButton()).toBeDefined();
     });
   });
 
@@ -198,7 +228,7 @@ describe('Shell', () => {
     const before = page.textContent;
 
     user.set(null);
-    await router.fixture.whenStable();
+    await settle();
     expect(page.textContent).toBe(before);
 
     await goTo('/login');
