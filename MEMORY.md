@@ -9,7 +9,7 @@ For AI assistants. Holds only what the code does not make obvious. Not repeated 
 - Rebuild of a React + Firebase admin panel. It runs on a mock API while the Express backend is built in the `syllabus-admin-api` repo.
 - Done: 1 foundation, 2 shell and login, 3 shared pieces, 4 subjects and school years, 5 syllabi and My files, 6 faculty and account, 7 dashboard and notifications, 8 browser tests per role and AXE in CI.
 - The frontend roadmap is complete.
-- In progress on `feat/spartan-ui`: replacing Angular Material with spartan/ui. The foundation is done, but no page uses it yet.
+- In progress on `feat/spartan-ui`: replacing Angular Material with spartan/ui. The foundation, dark mode and tests that fit both libraries are done, but no page uses spartan yet.
 - Separate later sessions: file upload, preview and download, and avatars (people show as initials).
 
 ## Decisions
@@ -47,7 +47,7 @@ For AI assistants. Holds only what the code does not make obvious. Not repeated 
 - **Pages:** `PageHeader` (the only h1), `LoadState`, `ConfirmService`, `NotifyService`, `Avatar`, `StatusChip`, `format.ts`.
 - **Charts:** `ChartCard` in `features/dashboard/` shows counts as bars and as a table. Never ship a chart without its table, because the canvas is hidden from screen readers.
 - **Browser tests:** `e2e/fixtures.ts` (`openAs`, `field`, `choose`, `expectMessage`). Add every new page to the list in `e2e/accessibility.spec.ts`.
-- **Specs:** `shared/testing.ts` (`press`, `openDialog`: by role and name, never by a library's tags), `shared/forms/testing.ts` (`openFormPage`, `apiFailure`), `layout/test-user.ts`, `features/syllabi/testing.ts`, `mocks/testing.ts`, `stubCanvas` for charts.
+- **Specs:** `shared/testing.ts` (`press`, `openDialog`, `chooseMenuItem`: by role and name, never by a library's tags), `shared/forms/testing.ts` (`openFormPage`, `apiFailure`), `layout/test-user.ts`, `features/syllabi/testing.ts`, `mocks/testing.ts`, `stubCanvas` for charts.
 
 ## Traps
 
@@ -57,6 +57,7 @@ For AI assistants. Holds only what the code does not make obvious. Not repeated 
 - Styles in components win over Tailwind classes, whatever their specificity. Remove the old styles of an element when it gets classes.
 - A text link must not have a class: `src/tailwind.css` underlines `a:not([class])` only.
 - The build inlines spartan's light colors in `index.html` but not its `.dark` ones. Give `body` a `light-dark()` background when it leaves Material, or dark mode flashes white while loading.
+- Spartan's spinner is a `role="status"` and its select a `<button role="combobox">`. Find a spinner by its name, and do not count every button.
 - `ConfirmService` reports a failed `action` itself. To show the error on a field, see `delete-account.ts`.
 - Services must not cache user data, or it survives logout.
 - `Router` redirects run before guards, so they must wait for `AuthService.loadSession()`.
