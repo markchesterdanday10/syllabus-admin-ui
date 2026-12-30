@@ -10,6 +10,7 @@
     "libs/ui/**/*.ts"
   ],
   "exclude": [
-    "src/**/*.spec.ts"
+    "src/**/*.spec.ts",
+    "src/test-setup.ts"
   ]
 }
