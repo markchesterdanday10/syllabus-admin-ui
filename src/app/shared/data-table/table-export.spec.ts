@@ -63,7 +63,8 @@ describe('TableExport', () => {
     vi.restoreAllMocks();
   });
 
-  const isBusy = () => button.querySelector('[role=progressbar]') !== null;
+  // By its name, because the role differs: Material's spinner is a progress bar, spartan's a status.
+  const isBusy = () => button.querySelector('[aria-label="Please wait"]') !== null;
 
   function rows(from: number, to: number): Row[] {
     return Array.from({ length: to - from }, (_, index) => ({ name: `row ${from + index}` }));
