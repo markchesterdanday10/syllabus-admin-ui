@@ -69,7 +69,7 @@ describe('MyFiles', () => {
     list.mockResolvedValue(pageOf());
     await open();
 
-    expect(texts('.empty')).toEqual([
+    expect(texts('[role=status] p')).toEqual([
       'You have no syllabi yet. Select “Add syllabus” to submit your first one for review.',
     ]);
   });

@@ -1,7 +1,5 @@
 import { Component, signal } from '@angular/core';
-import { TestbedHarnessEnvironment } from '@angular/cdk/testing/testbed';
 import { TestBed } from '@angular/core/testing';
-import { MatMenuHarness } from '@angular/material/menu/testing';
 import { Router, provideRouter, withComponentInputBinding } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { AuthService } from '../../../core/auth/auth.service';
@@ -9,6 +7,7 @@ import { Syllabus, SyllabusStatus, User } from '../../../core/models';
 import { NotifyService } from '../../../core/notify/notify.service';
 import { formatDateTime } from '../../../shared/format';
 import { apiFailure } from '../../../shared/forms/testing';
+import { findButton, findDialog, nameOf, openDialog, press, textOf } from '../../../shared/testing';
 import { SyllabiService } from '../syllabi.service';
 import { syllabusWith, userWith } from '../testing';
 import { SyllabusDetail } from './syllabus-detail';
@@ -84,15 +83,8 @@ describe('SyllabusDetail', () => {
   const page = () => harness.fixture.nativeElement as HTMLElement;
   const heading = () => page().querySelector('h1')?.textContent;
   const currentUrl = () => TestBed.inject(Router).url;
-  const actions = () => {
-    const names = [
-      ...page().querySelectorAll('app-page-header a[matButton], app-page-header button'),
-    ];
-    // The icon of the menu is not part of its name.
-    return names.map(({ textContent }) => textContent.replace('arrow_drop_down', '').trim());
-  };
-  const button = (root: Element, name: string) =>
-    [...root.querySelectorAll('button')].find(({ textContent }) => textContent.trim() === name);
+  /** The links and buttons around the heading, starting with the link back. */
+  const actions = () => [...page().querySelectorAll('app-page-header :is(a, button)')].map(nameOf);
 
   /** What is listed under a term, one entry for each line. */
   const detail = (term: string) => {
@@ -102,13 +94,28 @@ describe('SyllabusDetail', () => {
     return [...(entry?.querySelectorAll('dd') ?? [])].map(({ textContent }) => textContent.trim());
   };
 
-  async function openDeleteDialog(): Promise<Element> {
-    button(page(), 'Delete')?.click();
-    return vi.waitFor(() => {
-      const element = document.querySelector('mat-dialog-container');
-      expect(element).not.toBeNull();
-      return element as Element;
-    });
+  function openDeleteDialog(): Promise<HTMLElement> {
+    press(page(), 'Delete');
+    return vi.waitFor(openDialog);
+  }
+
+  const statusButton = () => findButton(page(), 'Set status');
+  /** What the open menu offers. It opens outside the page. */
+  const statuses = () => [...document.querySelectorAll<HTMLElement>('[role=menuitemradio]')];
+
+  async function openStatusMenu(): Promise<void> {
+    press(page(), 'Set status');
+    await harness.fixture.whenStable();
+  }
+
+  async function chooseStatus(name: string): Promise<void> {
+    await openStatusMenu();
+    const status = statuses().find((item) => textOf(item) === name);
+    if (!status) {
+      throw new Error(`The menu does not offer "${name}".`);
+    }
+    status.click();
+    await harness.fixture.whenStable();
   }
 
   describe('comments and past versions', () => {
@@ -135,12 +142,7 @@ describe('SyllabusDetail', () => {
       await open(chair);
       const box = page().querySelector('textarea');
 
-      page().querySelector<HTMLButtonElement>('app-status-menu button')?.click();
-      await harness.fixture.whenStable();
-      [...document.querySelectorAll<HTMLButtonElement>('[role=menuitemradio]')]
-        .find(({ textContent }) => textContent.includes('Approved'))
-        ?.click();
-      await harness.fixture.whenStable();
+      await chooseStatus('Approved');
 
       expect(detail('Status')).toEqual(['Approved']);
       expect(box).not.toBeNull();
@@ -203,15 +205,14 @@ describe('SyllabusDetail', () => {
     ])('shows %s in %3$s what they may use', async (_who, user, area, name, reviews, edits) => {
       await open(user, `${area}/x1`);
 
-      const back = page().querySelector('app-page-header a.back');
-      expect(back?.getAttribute('href')).toBe(area);
-      expect(back?.textContent).toContain(name);
+      expect(page().querySelector('app-page-header a')?.getAttribute('href')).toBe(area);
       const links = [...page().querySelectorAll('dl a')].map((link) => link.getAttribute('href'));
       expect(links).toEqual(reviews ? ['/faculty/u3', '/subjects/s1'] : []);
       expect(page().querySelector('a[href$="/edit"]')?.getAttribute('href')).toBe(
         edits ? `${area}/x1/edit` : undefined,
       );
       expect(actions()).toEqual([
+        name,
         ...(reviews ? ['Set status'] : []),
         ...(edits ? ['Edit', 'Delete'] : []),
       ]);
@@ -227,9 +228,8 @@ describe('SyllabusDetail', () => {
   });
 
   describe('setting the status', () => {
-    const statusMenu = () =>
-      TestbedHarnessEnvironment.loader(harness.fixture).getHarness(MatMenuHarness);
-    const items = () => [...document.querySelectorAll<HTMLElement>('[role=menuitemradio]')];
+    /** For each status, whether the menu marks it as the current one. */
+    const marks = () => statuses().map((item) => item.getAttribute('aria-checked'));
 
     /** Clicks items of the menu at once. The save only ends when the returned function is called. */
     async function startSaving(
@@ -237,8 +237,8 @@ describe('SyllabusDetail', () => {
     ): Promise<(result: Syllabus | Error) => Promise<void>> {
       let answer: (result: Syllabus | Promise<Syllabus>) => void = () => undefined;
       setStatus.mockReturnValueOnce(new Promise<Syllabus>((resolve) => (answer = resolve)));
-      await (await statusMenu()).open();
-      const choices = items();
+      await openStatusMenu();
+      const choices = statuses();
       clicks.forEach((index) => choices[index].click());
       await harness.fixture.whenStable();
       return async (result) => {
@@ -249,48 +249,32 @@ describe('SyllabusDetail', () => {
 
     it('marks the current status in the menu', async () => {
       await open(chair);
-      await (await statusMenu()).open();
+      await openStatusMenu();
 
-      expect(items().map((item) => item.querySelector('span')?.textContent)).toEqual([
-        'Needs review',
-        'Needs revisions',
-        'Approved',
-      ]);
-      expect(items().map((item) => item.getAttribute('aria-checked'))).toEqual([
-        'true',
-        'false',
-        'false',
-      ]);
+      expect(statuses().map(textOf)).toEqual(['Needs review', 'Needs revisions', 'Approved']);
+      expect(marks()).toEqual(['true', 'false', 'false']);
     });
 
     it.each(['/syllabi', '/my-files'])('saves and shows the choice in %s', async (area) => {
       await open(chair, `${area}/x1`);
-      const menu = await statusMenu();
-      await menu.open();
-      await menu.clickItem({ text: /Approved/ });
+      await chooseStatus('Approved');
 
       expect(setStatus).toHaveBeenCalledExactlyOnceWith('x1', 'approved');
       expect(detail('Status')).toEqual(['Approved']);
       expect(detail('Last updated')).toEqual([formatDateTime('2026-07-01T09:00:00.000Z')]);
       expect(success).toHaveBeenCalledExactlyOnceWith('Status set to Approved.');
       expect(get).toHaveBeenCalledOnce();
-      expect(await menu.isFocused()).toBe(true);
+      expect(document.activeElement).toBe(statusButton());
 
-      await menu.open();
-      expect(items().map((item) => item.getAttribute('aria-checked'))).toEqual([
-        'false',
-        'false',
-        'true',
-      ]);
+      await openStatusMenu();
+      expect(marks()).toEqual(['false', 'false', 'true']);
     });
 
     it('sends nothing when the current status is chosen', async () => {
       await open(chair);
-      const menu = await statusMenu();
-      await menu.open();
-      await menu.clickItem({ text: /Needs review/ });
+      await chooseStatus('Needs review');
 
-      expect(await menu.isOpen()).toBe(false);
+      expect(statuses()).toHaveLength(0);
       expect(setStatus).not.toHaveBeenCalled();
       expect(success).not.toHaveBeenCalled();
     });
@@ -299,17 +283,14 @@ describe('SyllabusDetail', () => {
       const failure = apiFailure(500, { code: 'internal-error', message: 'It broke.' });
       setStatus.mockRejectedValueOnce(failure);
       await open(chair);
-      const menu = await statusMenu();
-      await menu.open();
-      await menu.clickItem({ text: /Approved/ });
+      await chooseStatus('Approved');
 
       expect(apiError).toHaveBeenCalledExactlyOnceWith(failure);
       expect(success).not.toHaveBeenCalled();
       expect(detail('Status')).toEqual(['Needs review']);
-      expect(await menu.isFocused()).toBe(true);
+      expect(document.activeElement).toBe(statusButton());
 
-      await menu.open();
-      await menu.clickItem({ text: /Approved/ });
+      await chooseStatus('Approved');
       expect(detail('Status')).toEqual(['Approved']);
     });
 
@@ -318,14 +299,14 @@ describe('SyllabusDetail', () => {
       // A double-click, then another status, before the menu has closed.
       const answer = await startSaving(2, 2, 1);
 
-      const trigger = page().querySelector<HTMLElement>('app-status-menu button');
+      const trigger = statusButton();
       expect(setStatus).toHaveBeenCalledExactlyOnceWith('x1', 'approved');
       expect(trigger?.getAttribute('aria-disabled')).toBe('true');
       expect(document.activeElement).toBe(trigger);
       expect(detail('Status')).toEqual(['Needs review']);
       trigger?.click();
       await harness.fixture.whenStable();
-      expect(items()).toHaveLength(0);
+      expect(statuses()).toHaveLength(0);
 
       await answer(syllabusWith({ status: 'approved' }));
       await vi.waitFor(() => expect(detail('Status')).toEqual(['Approved']));
@@ -369,10 +350,11 @@ describe('SyllabusDetail', () => {
     it.each(['/syllabi', '/my-files'])('confirms, deletes and returns to %s', async (area) => {
       await open(administrator, `${area}/x1`);
       const dialog = await openDeleteDialog();
-      expect(dialog.textContent).toContain(
+      expect(textOf(dialog)).toContain(
         'Web Fundamentals: Day section will be deleted, along with its comments and past versions.',
       );
-      button(dialog, 'Delete')?.click();
+      expect(deleteSyllabus).not.toHaveBeenCalled();
+      press(dialog, 'Delete');
 
       await vi.waitFor(() => expect(currentUrl()).toBe(area));
       expect(deleteSyllabus).toHaveBeenCalledExactlyOnceWith('x1');
@@ -381,9 +363,9 @@ describe('SyllabusDetail', () => {
 
     it('does nothing when cancelled', async () => {
       await open(author, '/my-files/x1');
-      button(await openDeleteDialog(), 'Cancel')?.click();
+      press(await openDeleteDialog(), 'Cancel');
 
-      await vi.waitFor(() => expect(document.querySelector('mat-dialog-container')).toBeNull());
+      await vi.waitFor(() => expect(findDialog()).toBeNull());
       expect(deleteSyllabus).not.toHaveBeenCalled();
       expect(currentUrl()).toBe('/my-files/x1');
     });
@@ -392,7 +374,7 @@ describe('SyllabusDetail', () => {
       const refusal = apiFailure(403, { code: 'forbidden', message: 'Not allowed.' });
       deleteSyllabus.mockRejectedValue(refusal);
       await open(author, '/my-files/x1');
-      button(await openDeleteDialog(), 'Delete')?.click();
+      press(await openDeleteDialog(), 'Delete');
 
       await vi.waitFor(() => expect(apiError).toHaveBeenCalledExactlyOnceWith(refusal));
       expect(success).not.toHaveBeenCalled();
@@ -412,14 +394,14 @@ describe('SyllabusDetail', () => {
       expect(page().querySelector('[role=alert]')?.textContent).toContain(message);
       expect(heading()).toBe('Syllabus');
       expect(page().querySelector('dl, section')).toBeNull();
-      expect(actions()).toEqual([]);
+      expect(actions()).toEqual(['My files']);
     });
 
     it('loads again after a failure', async () => {
       get.mockRejectedValueOnce(apiFailure(500, { code: 'internal-error', message: 'It broke.' }));
       await open(author, '/my-files/x1');
 
-      button(page(), 'Try again')?.click();
+      press(page(), 'Try again');
       await harness.fixture.whenStable();
 
       expect(heading()).toBe('Web Fundamentals: Day section');

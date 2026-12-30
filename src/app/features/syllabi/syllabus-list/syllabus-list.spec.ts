@@ -2,6 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { Router } from '@angular/router';
 import { Role, Subject } from '../../../core/models';
 import { apiFailure, FormPage } from '../../../shared/forms/testing';
+import { findButton, press } from '../../../shared/testing';
 import { syllabusWith, userWith } from '../testing';
 import { ListApi, openList, pageOf, SCHOOL_YEARS, SUBJECTS } from './testing';
 
@@ -35,10 +36,6 @@ describe('SyllabusList', () => {
 
   const texts = (selector: string) =>
     [...page.element.querySelectorAll(selector)].map(({ textContent }) => textContent.trim());
-  const button = (name: string) =>
-    [...page.element.querySelectorAll('button')].find(({ textContent }) =>
-      textContent.includes(name),
-    );
 
   it('lists the newest updates first, each title linking to its page', async () => {
     await open();
@@ -100,7 +97,7 @@ describe('SyllabusList', () => {
 
     await vi.waitFor(() => expect(schoolYears).toHaveBeenCalledOnce());
     expect(subjects).toHaveBeenCalledOnce();
-    expect(page.element.querySelector('app-load-state [role=progressbar]')).not.toBeNull();
+    expect(page.element.querySelector('app-load-state [aria-label=Loading]')).not.toBeNull();
     expect(page.element.querySelector('table')).toBeNull();
     expect(list).not.toHaveBeenCalled();
 
@@ -115,11 +112,9 @@ describe('SyllabusList', () => {
       search: 'web',
       filters: { status: 'approved', schoolYearId: 'y2', subjectId: 's1' },
     });
-    expect(texts('app-data-table .filter .mat-mdc-select-value')).toEqual([
-      'Approved',
-      'SY 2025-2026',
-      'WEB-101: Web Fundamentals',
-    ]);
+    expect(await page.value('Status')).toBe('Approved');
+    expect(await page.value('School year')).toBe('SY 2025-2026');
+    expect(await page.value('Subject')).toBe('WEB-101: Web Fundamentals');
   });
 
   it('says why the options could not be loaded and tries again', async () => {
@@ -132,7 +127,7 @@ describe('SyllabusList', () => {
     expect(page.element.querySelector('table')).toBeNull();
     expect(list).not.toHaveBeenCalled();
 
-    button('Try again')?.click();
+    press(page.element, 'Try again');
     await page.settle();
 
     expect(texts('[role=alert]').join('')).toBe('');
@@ -156,7 +151,7 @@ describe('SyllabusList', () => {
     await page.settle();
     expect(page.element.querySelector('a[href="/syllabi/new"]')?.textContent).toBe('Add syllabus');
 
-    button('Export')?.click();
+    press(page.element, 'Export CSV');
     await vi.waitFor(() => expect(files).toHaveLength(1));
 
     expect((await files[0].text()).trim().split('\r\n')[1]).toBe(
@@ -170,7 +165,7 @@ describe('SyllabusList', () => {
 
     expect(texts('td')).toHaveLength(6);
     expect(page.element.querySelector('a[href="/syllabi/new"]')).toBeNull();
-    expect(button('Export')).toBeUndefined();
+    expect(findButton(page.element, 'Export CSV')).toBeUndefined();
   });
 
   it('says so when there are no syllabi', async () => {
@@ -178,6 +173,6 @@ describe('SyllabusList', () => {
     await open();
     await page.settle();
 
-    expect(texts('.empty')).toEqual(['No syllabi yet.']);
+    expect(texts('[role=status] p')).toEqual(['No syllabi yet.']);
   });
 });
