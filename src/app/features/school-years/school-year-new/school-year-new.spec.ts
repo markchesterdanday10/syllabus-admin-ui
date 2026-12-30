@@ -26,7 +26,7 @@ describe('SchoolYearNew', () => {
     await page.type('End date', endDate);
   }
 
-  const titleText = () => page.element.querySelector('form > p')?.textContent.trim();
+  const titleText = () => page.element.querySelector('p[aria-live]')?.textContent.trim();
 
   it('asks for both dates and focuses the first one', async () => {
     await page.submit();
