@@ -98,6 +98,37 @@ test('open sidebar on a phone', async ({ page }) => {
   await expectNoViolations(page);
 });
 
+test('theme follows the system until one is chosen', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await page.goto('/login');
+  await expectHeading(page, 'Welcome');
+  await expect(page.locator('html')).toContainClass('dark');
+  await changeSystemTheme(page, 'light');
+
+  await page.getByRole('button', { name: 'Theme: System' }).click();
+  await page.getByRole('menuitemradio', { name: 'Dark' }).click();
+  await expect(page.locator('html')).toContainClass('dark');
+  await page.reload();
+  await expect(page.getByRole('button', { name: 'Theme: Dark' })).toBeVisible();
+  await expect(page.locator('html')).toContainClass('dark');
+});
+
+test('theme shows before the app starts, even when storage is blocked', async ({ page }) => {
+  await page.route('**/main.js', (route) => route.abort());
+  await page.addInitScript(() => {
+    Object.defineProperty(window, 'localStorage', {
+      get: () => {
+        throw new DOMException('Blocked', 'SecurityError');
+      },
+    });
+  });
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await page.goto('/login');
+
+  await expect(page.locator('app-root')).toBeEmpty();
+  await expect(page.locator('html')).toContainClass('dark');
+});
+
 /** Scans the page in light and dark and at the narrowest width that has to work. */
 async function expectAccessible(page: Page, [, heading, loaded]: PageRow): Promise<void> {
   await expectHeading(page, heading);
@@ -107,7 +138,7 @@ async function expectAccessible(page: Page, [, heading, loaded]: PageRow): Promi
   await expect(page.locator('mat-progress-spinner, mat-progress-bar')).toHaveCount(0);
 
   for (const colorScheme of ['light', 'dark'] as const) {
-    await page.emulateMedia({ colorScheme });
+    await changeSystemTheme(page, colorScheme);
     await expectNoViolations(page);
   }
 
@@ -119,6 +150,15 @@ async function expectAccessible(page: Page, [, heading, loaded]: PageRow): Promi
     ),
   );
   expect(scrollsSideways, 'scrolls sideways at 320px').toBe(false);
+}
+
+/** The page follows a moment later, and a scan should not start before that. */
+async function changeSystemTheme(page: Page, colorScheme: 'light' | 'dark'): Promise<void> {
+  await page.emulateMedia({ colorScheme });
+  const root = page.locator('html');
+  await (colorScheme === 'dark'
+    ? expect(root).toContainClass('dark')
+    : expect(root).not.toContainClass('dark'));
 }
 
 async function expectNoViolations(page: Page, { overlay = false } = {}): Promise<void> {
