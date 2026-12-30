@@ -6,6 +6,7 @@ import { User } from '../../core/models';
 import { testUser } from '../../layout/test-user';
 import { formatDate } from '../../shared/format';
 import { FormPage, openFormPage } from '../../shared/forms/testing';
+import { nameOf, press } from '../../shared/testing';
 import { Account } from './account';
 
 describe('Account', () => {
@@ -26,10 +27,8 @@ describe('Account', () => {
 
   const texts = (selector: string) =>
     [...page.element.querySelectorAll(selector)].map((e) => e.textContent.trim());
-  const press = (text: string) =>
-    [...page.element.querySelectorAll('button')]
-      .find((button) => button.textContent.trim() === text)
-      ?.click();
+  /** Without the hidden usernames for password managers, which need no label. */
+  const labels = () => page.labels().filter(Boolean);
   const person = () => texts('.person p');
 
   it('shows who is signed in, with the role as text', () => {
@@ -40,7 +39,7 @@ describe('Account', () => {
       `Joined ${formatDate('2026-01-01T00:00:00.000Z')}`,
     ]);
     expect(texts('h2')).toEqual(['Profile', 'Email', 'Password', 'Delete account']);
-    expect(texts('mat-label')).not.toContain('Role');
+    expect(labels()).not.toContain('Role');
   });
 
   it('shows a name that looks like HTML as it was typed', async () => {
@@ -51,13 +50,11 @@ describe('Account', () => {
   });
 
   it('gives every field and button its own name', () => {
-    const labels = texts('mat-label');
-    const buttons = [...page.element.querySelectorAll('button')].map(
-      (button) => button.getAttribute('aria-label') ?? button.textContent.trim(),
-    );
+    // A select can be a button too, but its name is its label.
+    const buttons = [...page.element.querySelectorAll('button:not([role=combobox])')].map(nameOf);
 
-    expect(labels).toHaveLength(9);
-    expect(new Set(labels).size).toBe(labels.length);
+    expect(labels()).toHaveLength(9);
+    expect(new Set(labels()).size).toBe(9);
     expect(new Set(buttons).size).toBe(buttons.length);
   });
 
@@ -66,7 +63,7 @@ describe('Account', () => {
     await page.type('New password', 'unfinished');
     await page.type('New email', 'new@example.com');
     await page.type('Password to change email', 'password123');
-    press('Change email');
+    press(page.element, 'Change email');
 
     const http = TestBed.inject(HttpTestingController);
     const call = await vi.waitFor(() => http.expectOne('/api/account/email'));
@@ -83,7 +80,7 @@ describe('Account', () => {
 
   it('shows a saved name at the top', async () => {
     await page.type('Full name', 'Juan Reyes');
-    press('Save profile');
+    press(page.element, 'Save profile');
 
     const http = TestBed.inject(HttpTestingController);
     const call = await vi.waitFor(() => http.expectOne('/api/account'));
