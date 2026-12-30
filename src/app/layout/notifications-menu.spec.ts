@@ -1,10 +1,9 @@
-import { TestbedHarnessEnvironment } from '@angular/cdk/testing/testbed';
 import { Component } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { MatMenuHarness } from '@angular/material/menu/testing';
 import { Router, provideRouter } from '@angular/router';
 import { AppNotification } from '../core/models';
 import { NotifyService } from '../core/notify/notify.service';
+import { chooseMenuItem, findMenu, menuItems, nameOf } from '../shared/testing';
 import { NotificationsMenu } from './notifications-menu';
 import { NotificationsService } from './notifications.service';
 import { notificationWith } from './test-notification';
@@ -21,7 +20,6 @@ describe('NotificationsMenu', () => {
   const notify = { apiError: vi.fn() };
   const read = notificationWith({ id: 'n2', syllabusId: 'x2', read: true });
   let fixture: ComponentFixture<NotificationsMenu>;
-  let menu: MatMenuHarness;
 
   beforeEach(() => {
     vi.resetAllMocks();
@@ -41,7 +39,6 @@ describe('NotificationsMenu', () => {
     // As in the app, where the header appears after the first navigation.
     await TestBed.inject(Router).navigateByUrl('/first');
     fixture = TestBed.createComponent(NotificationsMenu);
-    menu = await TestbedHarnessEnvironment.loader(fixture).getHarness(MatMenuHarness);
     await fixture.whenStable();
   }
 
@@ -51,10 +48,17 @@ describe('NotificationsMenu', () => {
   }
 
   const button = () => (fixture.nativeElement as HTMLElement).querySelector('button');
-  const badge = () => button()?.querySelector('.badge')?.textContent;
-  const panel = () => document.querySelector('[role=menu]');
-  const items = async () =>
-    Promise.all((await menu.getItems()).map(async (item) => (await item.getText()).trim()));
+  /** The count for sighted users. The icon is hidden from screen readers too, but has no number. */
+  const badge = () =>
+    [...(button()?.querySelectorAll('[aria-hidden=true]') ?? [])]
+      .map((hidden) => hidden.textContent.trim())
+      .find((text) => /\d/.test(text));
+  const links = () => [...(findMenu()?.querySelectorAll('a') ?? [])];
+
+  async function openMenu(): Promise<void> {
+    button()?.click();
+    await fixture.whenStable();
+  }
 
   it('counts the unread ones on the button', async () => {
     await open();
@@ -80,27 +84,26 @@ describe('NotificationsMenu', () => {
 
   it('lists them with a link to the syllabus', async () => {
     await open();
-    await menu.open();
+    await openMenu();
 
-    expect(panel()?.getAttribute('aria-label')).toBe('Notifications');
-    const links = [...(panel()?.querySelectorAll('a') ?? [])];
-    expect(links.map((link) => link.getAttribute('href'))).toEqual([
+    expect(findMenu()?.getAttribute('aria-label')).toBe('Notifications');
+    expect(links().map((link) => link.getAttribute('href'))).toEqual([
       '/my-files/x1',
       '/my-files/x2',
     ]);
-    expect(links.map((link) => link.querySelector('.unread') !== null)).toEqual([true, false]);
-    expect(links[0].textContent).toContain('Syllabus status: Approved');
-    expect(links[0].textContent).toContain('changed the status of "Web Fundamentals"');
+    expect(links().map((link) => nameOf(link).startsWith('Unread'))).toEqual([true, false]);
+    expect(links()[0].textContent).toContain('Syllabus status: Approved');
+    expect(links()[0].textContent).toContain('changed the status of "Web Fundamentals"');
   });
 
   it('marks the one that is opened as read', async () => {
     let confirm: () => void = () => undefined;
     service.markRead.mockReturnValue(new Promise((resolve) => (confirm = resolve)));
     await open();
-    await menu.open();
+    await openMenu();
     service.list.mockClear();
 
-    await menu.clickItem({ text: /Unread/ });
+    links()[0].click();
     await vi.waitFor(() => expect(TestBed.inject(Router).url).toBe('/my-files/x1'));
 
     expect(service.markRead).toHaveBeenCalledExactlyOnceWith('n1');
@@ -114,13 +117,13 @@ describe('NotificationsMenu', () => {
 
   it('drops an answer that was on its way when one is marked', async () => {
     await open();
-    await menu.open();
+    await openMenu();
     let answer: (list: AppNotification[]) => void = () => undefined;
     service.list.mockReturnValueOnce(new Promise((resolve) => (answer = resolve)));
     document.dispatchEvent(new Event('visibilitychange'));
     service.list.mockResolvedValue([{ ...notificationWith(), read: true }, read]);
 
-    await menu.clickItem({ text: /Mark all as read/ });
+    chooseMenuItem('Mark all as read');
     await fixture.whenStable();
     answer([notificationWith(), read]);
     await fixture.whenStable();
@@ -130,8 +133,8 @@ describe('NotificationsMenu', () => {
 
   it('only opens one that was read before', async () => {
     await open();
-    await menu.open();
-    panel()?.querySelectorAll('a')[1].click();
+    await openMenu();
+    links()[1].click();
     await vi.waitFor(() => expect(TestBed.inject(Router).url).toBe('/my-files/x2'));
 
     expect(service.markRead).not.toHaveBeenCalled();
@@ -139,25 +142,26 @@ describe('NotificationsMenu', () => {
 
   it('marks all as read', async () => {
     await open();
-    await menu.open();
+    await openMenu();
     service.list.mockResolvedValue([{ ...notificationWith(), read: true }, read]);
 
-    await menu.clickItem({ text: /Mark all as read/ });
+    chooseMenuItem('Mark all as read');
     await fixture.whenStable();
 
     expect(service.markAllRead).toHaveBeenCalledOnce();
     expect(badge()).toBeUndefined();
-    await menu.open();
-    expect((await items()).some((text) => text.includes('Mark all as read'))).toBe(false);
+    await openMenu();
+    expect(menuItems().map(nameOf)).not.toContain('Mark all as read');
+    expect(links()).toHaveLength(2);
   });
 
   it('reports a change that fails, and shows what the server has', async () => {
     const error = new Error('offline');
     service.markAllRead.mockRejectedValue(error);
     await open();
-    await menu.open();
+    await openMenu();
 
-    await menu.clickItem({ text: /Mark all as read/ });
+    chooseMenuItem('Mark all as read');
     await vi.waitFor(() => expect(notify.apiError).toHaveBeenCalledExactlyOnceWith(error));
     await fixture.whenStable();
 
@@ -175,25 +179,25 @@ describe('NotificationsMenu', () => {
     expect(service.list).toHaveBeenCalledTimes(1);
     document.dispatchEvent(new Event('visibilitychange'));
     expect(service.list).toHaveBeenCalledTimes(2);
-    await menu.open();
+    await openMenu();
     expect(service.list).toHaveBeenCalledTimes(3);
   });
 
   it('says so when there are none, also as the name of the menu', async () => {
     service.list.mockResolvedValue([]);
     await open();
-    await menu.open();
+    await openMenu();
 
-    expect(await items()).toEqual(['No notifications yet.']);
-    expect(panel()?.getAttribute('aria-label')).toBe('No notifications yet.');
+    expect(menuItems().map(nameOf)).toEqual(['No notifications yet.']);
+    expect(findMenu()?.getAttribute('aria-label')).toBe('No notifications yet.');
   });
 
   it('only mentions a failure to load in the menu', async () => {
     service.list.mockRejectedValue(new Error('offline'));
     await open();
-    await menu.open();
+    await openMenu();
 
-    expect(await items()).toEqual(['Notifications could not be loaded.']);
+    expect(menuItems().map(nameOf)).toEqual(['Notifications could not be loaded.']);
     expect(notify.apiError).not.toHaveBeenCalled();
   });
 

@@ -1,12 +1,15 @@
-import { HarnessLoader } from '@angular/cdk/testing';
-import { TestbedHarnessEnvironment } from '@angular/cdk/testing/testbed';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { MatButtonHarness } from '@angular/material/button/testing';
-import { MatDialogHarness } from '@angular/material/dialog/testing';
-import { MatMenuHarness } from '@angular/material/menu/testing';
 import { Router, provideRouter } from '@angular/router';
 import { AuthService } from '../core/auth/auth.service';
 import { NotifyService } from '../core/notify/notify.service';
+import {
+  chooseMenuItem,
+  findDialog,
+  findMenu,
+  openDialog,
+  press,
+  pressEscape,
+} from '../shared/testing';
 import { testUser } from './test-user';
 import { UserMenu } from './user-menu';
 
@@ -14,8 +17,6 @@ describe('UserMenu', () => {
   const auth = { logout: vi.fn<() => Promise<void>>() };
   const notify = { apiError: vi.fn() };
   let fixture: ComponentFixture<UserMenu>;
-  let page: HarnessLoader;
-  let menu: MatMenuHarness;
   let navigate: ReturnType<typeof vi.spyOn>;
 
   // The first load can outlast a test's own waiting time on a busy machine.
@@ -34,51 +35,73 @@ describe('UserMenu', () => {
     navigate = vi.spyOn(TestBed.inject(Router), 'navigateByUrl').mockResolvedValue(true);
     fixture = TestBed.createComponent(UserMenu);
     fixture.componentRef.setInput('user', testUser());
-    page = TestbedHarnessEnvironment.documentRootLoader(fixture);
-    menu = await TestbedHarnessEnvironment.loader(fixture).getHarness(MatMenuHarness);
+    await fixture.whenStable();
   });
 
   const trigger = () => (fixture.nativeElement as HTMLElement).querySelector('button');
+  const icon = () => trigger()?.querySelector('app-avatar [aria-hidden=true]') ?? null;
 
-  /** Picks "Log out" and waits for the lazily loaded dialog. */
-  async function chooseLogOut(): Promise<MatDialogHarness> {
-    await menu.open();
-    await menu.clickItem({ text: /Log out/ });
-    return vi.waitFor(() => page.getHarness(MatDialogHarness));
+  async function openMenu(): Promise<void> {
+    trigger()?.focus();
+    trigger()?.click();
+    await fixture.whenStable();
   }
 
-  const dialogButton = (text: string) => page.getHarness(MatButtonHarness.with({ text }));
+  /** Picks "Log out" and waits for the lazily loaded dialog. */
+  async function chooseLogOut(): Promise<HTMLElement> {
+    await openMenu();
+    chooseMenuItem('Log out');
+    return vi.waitFor(openDialog);
+  }
+
+  async function answer(name: string): Promise<void> {
+    press(openDialog(), name);
+    await vi.waitFor(() => expect(findDialog()).toBeNull());
+    await fixture.whenStable();
+  }
 
   it('shows the initials', () => {
     expect(trigger()?.textContent.trim()).toBe('JC');
     expect(trigger()?.getAttribute('aria-label')).toBe('JC Account menu');
+    expect(icon()).toBeNull();
   });
 
   it('shows an icon when the name has no initials', async () => {
     fixture.componentRef.setInput('user', testUser({ name: ' ' }));
     await fixture.whenStable();
 
-    expect(trigger()?.querySelector('mat-icon')).not.toBeNull();
+    expect(icon()).not.toBeNull();
     expect(trigger()?.getAttribute('aria-label')).toBe('Account menu');
   });
 
   it('shows who is signed in and names the menu after them', async () => {
-    await menu.open();
+    await openMenu();
 
-    const panel = document.querySelector('[role="menu"]');
-    const details = document.getElementById(panel?.getAttribute('aria-labelledby') ?? '');
+    const menu = findMenu();
+    const details = document.getElementById(menu?.getAttribute('aria-labelledby') ?? '');
     expect(details?.textContent).toContain('Juan Dela Cruz, MSIT');
     expect(details?.textContent).toContain('juan@example.com');
     expect(details?.textContent).toContain('Administrator');
-    expect(panel?.querySelector('a')?.getAttribute('href')).toBe('/account');
+    expect(menu?.querySelector('a')?.getAttribute('href')).toBe('/account');
+  });
+
+  it('closes on Escape and returns focus to its button', async () => {
+    await openMenu();
+    expect(findMenu()?.contains(document.activeElement)).toBe(true);
+
+    pressEscape();
+    await fixture.whenStable();
+
+    expect(findMenu()).toBeNull();
+    expect(document.activeElement).toBe(trigger());
   });
 
   it('logs out after confirming, then opens the login page', async () => {
     const dialog = await chooseLogOut();
-    expect(await dialog.getTitleText()).toBe('Log out?');
+    expect(dialog.querySelector('h2')?.textContent).toBe('Log out?');
     expect(auth.logout).not.toHaveBeenCalled();
 
-    await (await dialogButton('Log out')).click();
+    await answer('Log out');
 
     await vi.waitFor(() => expect(navigate).toHaveBeenCalledExactlyOnceWith('/login'));
     expect(auth.logout).toHaveBeenCalledOnce();
@@ -88,9 +111,8 @@ describe('UserMenu', () => {
   it('does nothing when cancelled', async () => {
     await chooseLogOut();
 
-    await (await dialogButton('Cancel')).click();
+    await answer('Cancel');
 
-    expect(await page.getAllHarnesses(MatDialogHarness)).toHaveLength(0);
     expect(auth.logout).not.toHaveBeenCalled();
     expect(navigate).not.toHaveBeenCalled();
   });
@@ -100,10 +122,9 @@ describe('UserMenu', () => {
     auth.logout.mockRejectedValue(error);
     await chooseLogOut();
 
-    await (await dialogButton('Log out')).click();
+    await answer('Log out');
 
     await vi.waitFor(() => expect(notify.apiError).toHaveBeenCalledExactlyOnceWith(error));
-    expect(await page.getAllHarnesses(MatDialogHarness)).toHaveLength(0);
     expect(navigate).not.toHaveBeenCalled();
   });
 });
