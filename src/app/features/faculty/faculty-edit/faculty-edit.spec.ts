@@ -98,7 +98,7 @@ describe('FacultyEdit', () => {
     ['Full name', '   ', 'Enter the full name.'],
     ['Full name', 'x'.repeat(121), 'Use at most 120 characters.'],
   ])('checks %s (%#)', async (label, text, message) => {
-    await page.paste(label, text);
+    await page.type(label, text);
     await page.submit();
 
     expect(await page.errors(label)).toEqual([message]);

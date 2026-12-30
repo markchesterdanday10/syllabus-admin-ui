@@ -1,16 +1,18 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, Type } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { TestbedHarnessEnvironment } from '@angular/cdk/testing/testbed';
-import { MatFormFieldHarness } from '@angular/material/form-field/testing';
-import { MatInputHarness } from '@angular/material/input/testing';
-import { MatSelectHarness } from '@angular/material/select/testing';
 import { provideRouter } from '@angular/router';
 import { AuthService } from '../../core/auth/auth.service';
 import { ApiErrorBody } from '../../core/models';
 import { NotifyService } from '../../core/notify/notify.service';
+import { textOf } from '../testing';
 
 // Test support for pages with a form. Only imported by specs.
+
+const CONTROLS = 'input, textarea, [role=combobox]';
+
+// `mat-error` can go once no form uses Material.
+const ERRORS = 'mat-error, [role=alert]';
 
 @Component({ selector: 'app-any-page', template: '' })
 class AnyPage {}
@@ -42,11 +44,7 @@ export function apiFailure(status: number, error: ApiErrorBody): HttpErrorRespon
 
 /** Drives a page the way a user does, finding fields by their label. */
 export class FormPage<T> {
-  private readonly loader: ReturnType<typeof TestbedHarnessEnvironment.loader>;
-
-  constructor(private readonly fixture: ComponentFixture<T>) {
-    this.loader = TestbedHarnessEnvironment.loader(fixture);
-  }
+  constructor(private readonly fixture: ComponentFixture<T>) {}
 
   get element(): HTMLElement {
     return this.fixture.nativeElement as HTMLElement;
@@ -64,31 +62,51 @@ export class FormPage<T> {
     return this.fixture.whenStable().then(() => undefined);
   }
 
+  /** The labels of all fields, without the marker of required ones. */
+  labels(): string[] {
+    return this.controls().map((control) => labelsOf(control)[0]);
+  }
+
+  /** Replaces what is in a text field. */
   async type(label: string, text: string): Promise<void> {
-    await (await this.input(label)).setValue(text);
+    await this.settle();
+    const field = this.field(label);
+    if (!isTextField(field)) {
+      throw new Error(`"${label}" is not a text field.`);
+    }
+    field.focus();
+    field.value = text;
+    field.dispatchEvent(new Event('input', { bubbles: true }));
+    await this.settle();
   }
 
-  /** Fills a field at once. `type` sends every key, which is too slow for long text. */
-  async paste(label: string, text: string): Promise<void> {
-    const input = await (await this.input(label)).host();
-    await input.setInputValue(text);
-    await input.dispatchEvent('input');
-  }
-
+  /** The text of a field, or the chosen option of a select. */
   async value(label: string): Promise<string> {
-    return (await this.input(label)).getValue();
+    await this.settle();
+    const field = this.field(label);
+    return isTextField(field) ? field.value : textOf(field);
   }
 
   async leave(label: string): Promise<void> {
-    const input = await this.input(label);
-    await input.focus();
-    await input.blur();
+    await this.settle();
+    const field = this.field(label);
+    field.focus();
+    field.blur();
+    await this.settle();
+  }
+
+  /** What a select offers. Leaves it open. */
+  async options(label: string): Promise<string[]> {
+    return (await this.open(label)).map(textOf);
   }
 
   async choose(label: string, option: string): Promise<void> {
-    const select = await (await this.field(label)).getControl(MatSelectHarness);
-    await select?.open();
-    await select?.clickOptions({ text: option });
+    const choice = (await this.open(label)).find((candidate) => textOf(candidate) === option);
+    if (!choice) {
+      throw new Error(`"${label}" does not offer "${option}".`);
+    }
+    choice.click();
+    await this.settle();
   }
 
   async submit(): Promise<void> {
@@ -98,24 +116,60 @@ export class FormPage<T> {
     await this.settle();
   }
 
+  /** The errors a screen reader reads out with a field. */
   async errors(label: string): Promise<string[]> {
-    return (await this.field(label)).getTextErrors();
+    await this.settle();
+    return referenced(this.field(label), 'aria-describedby')
+      .filter((element) => element.matches(ERRORS))
+      .map(textOf);
   }
 
   async isFocused(label: string): Promise<boolean> {
-    const control = await (await this.field(label)).getControl();
-    return (await control?.host())?.isFocused() ?? false;
+    await this.settle();
+    return this.field(label) === document.activeElement;
   }
 
-  private field(label: string): Promise<MatFormFieldHarness> {
-    return this.loader.getHarness(MatFormFieldHarness.with({ floatingLabelText: label }));
+  /** Opens a select. Its options are in an overlay, outside the page. */
+  private async open(label: string): Promise<HTMLElement[]> {
+    await this.settle();
+    const field = this.field(label);
+    // Material listens on the element inside. From there, the click also reaches the field itself.
+    ((field.firstElementChild as HTMLElement | null) ?? field).click();
+    await this.settle();
+    return [...document.querySelectorAll<HTMLElement>('[role=option]')];
   }
 
-  private async input(label: string): Promise<MatInputHarness> {
-    const input = await (await this.field(label)).getControl(MatInputHarness);
-    if (!input) {
-      throw new Error(`"${label}" is not a text field.`);
+  private field(label: string): HTMLElement {
+    const field = this.controls().find((control) => labelsOf(control).includes(label));
+    if (!field) {
+      throw new Error(`There is no field "${label}". Found: ${this.labels().join(', ')}.`);
     }
-    return input;
+    return field;
   }
+
+  private controls(): HTMLElement[] {
+    return [...this.element.querySelectorAll<HTMLElement>(CONTROLS)];
+  }
+}
+
+function isTextField(element: HTMLElement): element is HTMLInputElement | HTMLTextAreaElement {
+  return element instanceof HTMLInputElement || element instanceof HTMLTextAreaElement;
+}
+
+/** What names a control. The label of a Material select is followed by its value. */
+function labelsOf(control: HTMLElement): string[] {
+  const label = control.getAttribute('aria-label');
+  const labels = (control as Partial<HTMLInputElement>).labels ?? [];
+  return [
+    ...(label === null ? [] : [label]),
+    ...[...referenced(control, 'aria-labelledby'), ...labels].map(textOf),
+  ];
+}
+
+/** The elements that an attribute lists by id. */
+function referenced(element: HTMLElement, attribute: string): HTMLElement[] {
+  return (element.getAttribute(attribute) ?? '')
+    .split(/\s+/)
+    .map((id) => document.getElementById(id))
+    .filter((found) => found !== null);
 }
