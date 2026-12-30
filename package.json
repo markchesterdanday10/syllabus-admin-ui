@@ -7,11 +7,12 @@
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
+    "test:scripts": "vitest run --dir scripts",
     "e2e": "playwright test",
     "lint": "eslint .",
-    "format": "prettier --write \"{src,libs,e2e}/**/*.{ts,html,css,scss}\" playwright.config.ts",
-    "format:check": "prettier --check \"{src,libs,e2e}/**/*.{ts,html,css,scss}\" playwright.config.ts",
-    "type-check": "ngc -p tsconfig.app.json --noEmit && tsc -p e2e"
+    "format": "prettier --write \"{src,libs,e2e,scripts}/**/*.{ts,html,css,scss}\" playwright.config.ts",
+    "format:check": "prettier --check \"{src,libs,e2e,scripts}/**/*.{ts,html,css,scss}\" playwright.config.ts",
+    "type-check": "ngc -p tsconfig.app.json --noEmit && tsc -p e2e && tsc -p scripts"
   },
   "private": true,
   "packageManager": "pnpm@12.29.0",

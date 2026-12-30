@@ -28,6 +28,7 @@ These accounts exist only in the mock.
 | `pnpm start`        | Development server with the mock API            |
 | `pnpm build`        | Production build in `dist/`, without the mocks  |
 | `pnpm test`         | Unit tests (Vitest)                             |
+| `pnpm test:scripts` | Tests of `scripts/`                             |
 | `pnpm e2e`          | Browser tests (Playwright), see below           |
 | `pnpm lint`         | ESLint, including template accessibility checks |
 | `pnpm type-check`   | Type check without building                     |
@@ -58,6 +59,7 @@ the app on port 4200, or starts it. To run some of the tests, add part of their 
 - `libs/ui/`: spartan components, copied here by its CLI
 - `src/environments/`: settings per build
 - `e2e/`: browser tests
+- `scripts/`: what writes `CHANGELOG.md` after a merge
 - `docs/openapi.yaml`: the API contract that the mock follows and the backend will implement
 - `public-dev/`: files served in development only
 
