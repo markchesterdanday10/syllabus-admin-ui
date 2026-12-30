@@ -30,6 +30,7 @@ import type { ClassValue } from 'cn';
       [id]="buttonId()"
       [class]="_computedClass()"
       [aria-invalid]="ariaInvalidInput()"
+      [attr.aria-required]="ariaRequired() || null"
       [attr.data-size]="size()"
       data-slot="select-trigger"
     >
@@ -67,6 +68,12 @@ export class HlmSelectTrigger {
   public readonly ariaInvalidInput = input<boolean | undefined, BooleanInput>(undefined, {
     transform: (v: BooleanInput) => (v === '' || v === undefined ? undefined : booleanAttribute(v)),
     alias: 'aria-invalid',
+  });
+
+  /** Ours. The button is what screen readers read, and a form tells only a native control that it is required. */
+  public readonly ariaRequired = input<boolean, BooleanInput>(false, {
+    transform: booleanAttribute,
+    alias: 'aria-required',
   });
 
   /** Ours, see `HlmSelect`. */

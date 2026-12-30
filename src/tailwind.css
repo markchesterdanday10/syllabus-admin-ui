@@ -128,7 +128,7 @@
 }
 
 /* The star of a required field. The field itself tells screen readers, so for them the star is empty. */
-[data-slot='field']:has(:required) > [data-slot='field-label'] {
+[data-slot='field']:has(:required, [aria-required='true']) > [data-slot='field-label'] {
   column-gap: --spacing(0.5);
 
   &::after {
