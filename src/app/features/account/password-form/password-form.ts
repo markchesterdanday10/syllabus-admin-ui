@@ -14,12 +14,12 @@ import { submitAndEmpty } from '../submit-and-empty';
 const EMPTY = { currentPassword: '', newPassword: '', confirmPassword: '' };
 
 @Component({
+  host: { class: 'mt-8 block border-t' },
   imports: [FormField, PasswordField, SubmitButton],
   selector: 'app-password-form',
-  styleUrl: '../account-section.scss',
   template: `
-    <h2>Password</h2>
-    <form novalidate (submit)="submit($event)">
+    <h2 class="mt-8 mb-3 text-base font-semibold">Password</h2>
+    <form class="mt-4 flex flex-col gap-4" novalidate (submit)="submit($event)">
       <!-- Tells password managers which saved password to update. -->
       <input hidden readonly autocomplete="username" [value]="email()" />
 
@@ -42,7 +42,9 @@ const EMPTY = { currentPassword: '', newPassword: '', confirmPassword: '' };
         [formField]="form.confirmPassword"
       />
 
-      <app-submit-button [pending]="form().submitting()">Change password</app-submit-button>
+      <app-submit-button class="self-start" [pending]="form().submitting()">
+        Change password
+      </app-submit-button>
     </form>
   `,
 })
