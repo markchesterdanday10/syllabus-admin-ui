@@ -3,7 +3,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { Router, provideRouter } from '@angular/router';
 import { AppNotification } from '../core/models';
 import { NotifyService } from '../core/notify/notify.service';
-import { chooseMenuItem, findMenu, menuItems, nameOf } from '../shared/testing';
+import { chooseMenuItem, findMenu, menuItems, nameOf, pressEscape } from '../shared/testing';
 import { NotificationsMenu } from './notifications-menu';
 import { NotificationsService } from './notifications.service';
 import { notificationWith } from './test-notification';
@@ -131,6 +131,20 @@ describe('NotificationsMenu', () => {
     expect(badge()).toBeUndefined();
   });
 
+  it('opens one with the space bar, which a link does not do by itself', async () => {
+    await open();
+    await openMenu();
+
+    links()[0].focus();
+    links()[0].dispatchEvent(
+      new KeyboardEvent('keydown', { key: ' ', keyCode: 32, bubbles: true, cancelable: true }),
+    );
+    await vi.waitFor(() => expect(TestBed.inject(Router).url).toBe('/my-files/x1'));
+
+    expect(findMenu()).toBeNull();
+    expect(service.markRead).toHaveBeenCalledExactlyOnceWith('n1');
+  });
+
   it('only opens one that was read before', async () => {
     await open();
     await openMenu();
@@ -190,6 +204,36 @@ describe('NotificationsMenu', () => {
 
     expect(menuItems().map(nameOf)).toEqual(['No notifications yet.']);
     expect(findMenu()?.getAttribute('aria-label')).toBe('No notifications yet.');
+  });
+
+  it('closes on Escape when there are none', async () => {
+    service.list.mockResolvedValue([]);
+    await open();
+    await openMenu();
+    expect(document.activeElement).toBe(menuItems()[0]);
+    // jsdom focuses a disabled button, but browsers do not.
+    expect(menuItems()[0].matches(':disabled')).toBe(false);
+
+    pressEscape();
+    await fixture.whenStable();
+
+    expect(findMenu()).toBeNull();
+    expect(document.activeElement).toBe(button());
+  });
+
+  it('stays open and keeps the focus when the first list arrives', async () => {
+    let answer: (list: AppNotification[]) => void = () => undefined;
+    service.list.mockReturnValue(new Promise((resolve) => (answer = resolve)));
+    await open();
+    await openMenu();
+    expect(menuItems().map(nameOf)).toEqual(['Loading notifications.']);
+
+    answer([notificationWith(), read]);
+    await vi.waitFor(() => expect(links()).toHaveLength(2));
+    // Long enough for a menu that is wrongly closing to be gone.
+    await new Promise((resolve) => setTimeout(resolve, 20));
+
+    expect(document.activeElement).toBe(menuItems()[0]);
   });
 
   it('only mentions a failure to load in the menu', async () => {

@@ -1,9 +1,19 @@
-import { Component, DOCUMENT, computed, inject, signal } from '@angular/core';
+import { CdkMenu } from '@angular/cdk/menu';
+import {
+  Component,
+  DOCUMENT,
+  afterRenderEffect,
+  computed,
+  inject,
+  signal,
+  viewChild,
+} from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { MatButtonModule } from '@angular/material/button';
-import { MatIconModule } from '@angular/material/icon';
-import { MatMenuModule } from '@angular/material/menu';
 import { NavigationEnd, Router, RouterLink } from '@angular/router';
+import { NgIcon, provideIcons } from '@ng-icons/core';
+import { lucideBell, lucideCheckCheck } from '@ng-icons/lucide';
+import { HlmButton } from '@spartan-ng/helm/button';
+import { HlmDropdownMenuImports } from '@spartan-ng/helm/dropdown-menu';
 import { distinctUntilChanged, filter, fromEvent, map, merge } from 'rxjs';
 import { AppNotification } from '../core/models';
 import { NotifyService } from '../core/notify/notify.service';
@@ -15,105 +25,78 @@ import { NotificationsService } from './notifications.service';
  * session of someone who walked away alive.
  */
 @Component({
-  imports: [MatButtonModule, MatIconModule, MatMenuModule, RouterLink],
+  imports: [HlmButton, HlmDropdownMenuImports, NgIcon, RouterLink],
+  providers: [provideIcons({ lucideBell, lucideCheckCheck })],
   selector: 'app-notifications-menu',
-  styles: `
-    .trigger {
-      position: relative;
-      overflow: visible;
-    }
-
-    .badge {
-      position: absolute;
-      inset-block-start: -2px;
-      inset-inline-end: -2px;
-      min-width: 18px;
-      padding-inline: 4px;
-      border-radius: 9px;
-      background: var(--mat-sys-error);
-      color: var(--mat-sys-on-error);
-      font: var(--mat-sys-label-small);
-      line-height: 18px;
-      text-align: center;
-    }
-
-    /* Low enough for the menu to fit below its button. */
-    .list {
-      max-height: min(420px, 60dvh);
-      overflow: auto;
-    }
-
-    .notification {
-      display: grid;
-      gap: 2px;
-      padding-block: var(--app-space-sm);
-      font: var(--mat-sys-body-small);
-      overflow-wrap: anywhere;
-    }
-
-    .title {
-      font: var(--mat-sys-title-small);
-    }
-
-    .unread {
-      color: var(--mat-sys-primary);
-      font: var(--mat-sys-label-medium);
-    }
-
-    .date {
-      color: var(--mat-sys-on-surface-variant);
-    }
-  `,
   template: `
     <button
-      matIconButton
-      class="trigger"
+      hlmBtn
+      variant="ghost"
+      size="icon-lg"
+      class="relative"
       type="button"
+      align="end"
       [attr.aria-label]="label()"
-      [matMenuTriggerFor]="menu"
-      (menuOpened)="load()"
+      [hlmDropdownMenuTrigger]="menu"
+      (hlmDropdownMenuOpened)="load()"
     >
-      <mat-icon>notifications</mat-icon>
+      <ng-icon name="lucideBell" />
       @if (unread()) {
-        <span class="badge" aria-hidden="true">{{ unread() > 99 ? '99+' : unread() }}</span>
+        <span
+          class="bg-destructive text-background absolute -end-1 -top-1 min-w-4 rounded-full px-1 text-[0.625rem]/4 font-semibold"
+          aria-hidden="true"
+          >{{ unread() > 99 ? '99+' : unread() }}</span
+        >
       }
     </button>
-    <!-- Arrow keys skip a disabled item, so its message is also the menu's name. -->
-    <mat-menu #menu="matMenu" xPosition="before" [aria-label]="emptyMessage() ?? 'Notifications'">
-      @if (emptyMessage(); as message) {
-        <button mat-menu-item type="button" disabled>{{ message }}</button>
-      }
-      @if (unread()) {
-        <button mat-menu-item type="button" (click)="markAllRead()">
-          <mat-icon>done_all</mat-icon>
-          <span>Mark all as read</span>
-        </button>
-      }
-      <div class="list">
-        @for (notification of notifications(); track notification.id) {
-          <a
-            mat-menu-item
-            [routerLink]="['/my-files', notification.syllabusId]"
-            (click)="markRead(notification)"
+    <ng-template #menu>
+      <hlm-dropdown-menu class="w-64 sm:w-72" [attr.aria-label]="emptyMessage() ?? 'Notifications'">
+        @if (emptyMessage(); as message) {
+          <!-- Not a button: a disabled one cannot take the focus, and Escape would not close the menu. -->
+          <div
+            hlmDropdownMenuItem
+            disabled
+            class="text-muted-foreground focus:text-accent-foreground data-disabled:opacity-100"
           >
-            <span class="notification">
-              @if (!notification.read) {
-                <span class="unread">Unread</span>
-              }
-              <span class="title">{{ notification.title }}</span>
-              <span>{{ notification.message }}</span>
-              <span class="date">{{ formatDateTime(notification.createdAt) }}</span>
-            </span>
-          </a>
+            {{ message }}
+          </div>
         }
-      </div>
-    </mat-menu>
+        @if (unread()) {
+          <button hlmDropdownMenuItem type="button" (triggered)="markAllRead()">
+            <ng-icon name="lucideCheckCheck" />
+            Mark all as read
+          </button>
+          <hlm-dropdown-menu-separator />
+        }
+        <!-- Low enough for the menu to fit below its button. -->
+        <div class="max-h-[min(26rem,60dvh)] overflow-y-auto">
+          @for (notification of notifications(); track notification.id) {
+            <a
+              hlmDropdownMenuItem
+              class="flex-col items-start gap-0.5 py-1.5 wrap-anywhere"
+              [routerLink]="['/my-files', notification.syllabusId]"
+              (click)="markRead(notification)"
+            >
+              @if (!notification.read) {
+                <span class="text-primary font-medium">Unread</span>
+              }
+              <span class="font-medium">{{ notification.title }}</span>
+              <span>{{ notification.message }}</span>
+              <span class="text-muted-foreground">{{
+                formatDateTime(notification.createdAt)
+              }}</span>
+            </a>
+          }
+        </div>
+      </hlm-dropdown-menu>
+    </ng-template>
   `,
 })
 export class NotificationsMenu {
   private readonly document = inject(DOCUMENT);
   private readonly notify = inject(NotifyService);
   private readonly service = inject(NotificationsService);
+  private readonly menu = viewChild(CdkMenu);
   /** Changes that the server has not confirmed yet. */
   private saving = 0;
   private latestLoad = 0;
@@ -152,6 +135,10 @@ export class NotificationsMenu {
       .subscribe(() => void this.load());
     // The navigation that opened the first page has already ended.
     void this.load();
+    afterRenderEffect(() => {
+      this.notifications();
+      this.keepFocusInMenu();
+    });
   }
 
   /** A failure is only shown in the menu, because the user did not ask for this. */
@@ -185,6 +172,14 @@ export class NotificationsMenu {
       () => true,
       () => this.service.markAllRead(),
     );
+  }
+
+  /** An answer can remove the item that has the focus, and a menu without the focus closes. */
+  private keepFocusInMenu(): void {
+    const menu = this.menu();
+    if (menu && !menu.nativeElement.contains(this.document.activeElement)) {
+      menu.focusFirstItem();
+    }
   }
 
   /** Shows the change at once. Loading again afterwards corrects it if it failed. */
