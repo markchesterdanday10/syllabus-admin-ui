@@ -143,11 +143,12 @@
   }
 }
 
-/* Spartan fades most changes. Not for people who asked for less motion. */
+/* Spartan fades most changes, and slides in what opens. Not for people who asked for less motion. */
 @media (prefers-reduced-motion: reduce) {
   *,
   ::before,
   ::after {
+    animation-duration: 0s;
     transition-duration: 0s;
   }
 }
