@@ -1,7 +1,8 @@
 import { Component, computed, inject, input } from '@angular/core';
-import { MatIconModule } from '@angular/material/icon';
-import { MatMenuModule } from '@angular/material/menu';
 import { Router, RouterLink } from '@angular/router';
+import { NgIcon, provideIcons } from '@ng-icons/core';
+import { lucideCircleUser, lucideLogOut } from '@ng-icons/lucide';
+import { HlmDropdownMenuImports } from '@spartan-ng/helm/dropdown-menu';
 import { AuthService } from '../core/auth/auth.service';
 import { ROLE_LABELS, User } from '../core/models';
 import { Avatar } from '../shared/avatar/avatar';
@@ -9,60 +10,41 @@ import { initials } from '../shared/avatar/initials';
 import { ConfirmService } from '../shared/confirm-dialog/confirm.service';
 
 @Component({
-  imports: [Avatar, MatIconModule, MatMenuModule, RouterLink],
+  imports: [Avatar, HlmDropdownMenuImports, NgIcon, RouterLink],
+  providers: [provideIcons({ lucideCircleUser, lucideLogOut })],
   selector: 'app-user-menu',
-  styles: `
-    .trigger {
-      padding: 0;
-      border: 0;
-      border-radius: 50%;
-      background: none;
-      cursor: pointer;
-
-      &:hover {
-        box-shadow: 0 0 0 4px var(--mat-sys-surface-container-highest);
-      }
-
-      &:focus-visible {
-        outline: 2px solid var(--mat-sys-primary);
-        outline-offset: 2px;
-      }
-    }
-
-    .details {
-      padding: var(--app-space-sm) var(--app-space-md) var(--app-space-md);
-      border-block-end: 1px solid var(--mat-sys-outline-variant);
-      margin-block-end: var(--app-space-sm);
-      color: var(--mat-sys-on-surface-variant);
-      font: var(--mat-sys-body-small);
-      overflow-wrap: anywhere;
-    }
-
-    .name {
-      color: var(--mat-sys-on-surface);
-      font: var(--mat-sys-title-small);
-    }
-  `,
   template: `
-    <button class="trigger" type="button" [attr.aria-label]="label()" [matMenuTriggerFor]="menu">
+    <button
+      class="hover:ring-muted cursor-pointer rounded-full hover:ring-4"
+      type="button"
+      align="end"
+      [attr.aria-label]="label()"
+      [hlmDropdownMenuTrigger]="menu"
+    >
       <app-avatar [name]="user().name" />
     </button>
-    <!-- Arrow keys skip the details, so they are also the menu's name and read when it opens. -->
-    <mat-menu #menu="matMenu" xPosition="before" aria-labelledby="user-menu-details">
-      <div class="details" id="user-menu-details">
-        <div class="name">{{ user().name }}</div>
-        <div>{{ user().email }}</div>
-        <div>{{ roleLabel() }}</div>
-      </div>
-      <a mat-menu-item routerLink="/account">
-        <mat-icon>account_circle</mat-icon>
-        <span>Account</span>
-      </a>
-      <button mat-menu-item type="button" (click)="logOut()">
-        <mat-icon>logout</mat-icon>
-        <span>Log out</span>
-      </button>
-    </mat-menu>
+    <ng-template #menu>
+      <!-- Arrow keys skip the details, so they are also the menu's name and read when it opens. -->
+      <hlm-dropdown-menu class="w-56" aria-labelledby="user-menu-details">
+        <div
+          class="text-muted-foreground px-2 py-1.5 text-xs/relaxed wrap-anywhere"
+          id="user-menu-details"
+        >
+          <div class="text-foreground text-sm font-medium">{{ user().name }}</div>
+          <div>{{ user().email }}</div>
+          <div>{{ roleLabel() }}</div>
+        </div>
+        <hlm-dropdown-menu-separator />
+        <a hlmDropdownMenuItem routerLink="/account">
+          <ng-icon name="lucideCircleUser" />
+          Account
+        </a>
+        <button hlmDropdownMenuItem type="button" (triggered)="logOut()">
+          <ng-icon name="lucideLogOut" />
+          Log out
+        </button>
+      </hlm-dropdown-menu>
+    </ng-template>
   `,
 })
 export class UserMenu {
