@@ -1,0 +1,13 @@
+/*
+ * Tailwind has its own file because it does not support Sass. Everything in here is in a cascade
+ * layer, so the styles in styles.scss and in components win over it.
+ */
+@import 'tailwindcss' source('./app');
+
+@layer base {
+  /* Tailwind removes the underline, but color alone does not mark a link inside a text. Links that
+     look like something else, such as a button, have a class. */
+  a:not([class]) {
+    text-decoration: underline;
+  }
+}
