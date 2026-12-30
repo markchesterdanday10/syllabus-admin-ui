@@ -163,6 +163,24 @@ describe('SyllabusComments', () => {
     expect(addComment).not.toHaveBeenCalled();
   });
 
+  it('names the limit of the text, unless there is an error', async () => {
+    const limit = 'Up to 2000 characters';
+    await open();
+    const description = () =>
+      (textarea().getAttribute('aria-describedby') ?? '')
+        .split(' ')
+        .map((id) => document.getElementById(id)?.textContent.trim());
+    expect(description()).toEqual([limit]);
+
+    await page.submit();
+    expect(description()).toEqual(['Enter a comment.']);
+    expect(page.element.textContent).not.toContain(limit);
+
+    await page.type(LABEL, 'My text');
+    await page.submit();
+    expect(description()).toEqual([limit]);
+  });
+
   it('posts 2000 characters, not counting spaces around them', async () => {
     await open();
     await page.type(LABEL, ` ${'x'.repeat(2000)} `);
