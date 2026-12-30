@@ -12,7 +12,8 @@
     "lint": "eslint .",
     "format": "prettier --write \"{src,libs,e2e,scripts}/**/*.{ts,html,css}\" playwright.config.ts",
     "format:check": "prettier --check \"{src,libs,e2e,scripts}/**/*.{ts,html,css}\" playwright.config.ts",
-    "type-check": "ngc -p tsconfig.app.json --noEmit && tsc -p e2e && tsc -p scripts"
+    "type-check": "ngc -p tsconfig.app.json --noEmit && tsc -p e2e && tsc -p scripts",
+    "prepare": "husky"
   },
   "private": true,
   "packageManager": "pnpm@12.29.0",
@@ -47,6 +48,7 @@
     "angular-eslint": "^22.9.0",
     "eslint": "^10.17.0",
     "eslint-config-prettier": "^10.2.0",
+    "husky": "^9.1.7",
     "jsdom": "^28.0.0",
     "msw": "^3.0.13",
     "postcss": "^8.5.35",
