@@ -18,8 +18,12 @@
   --font-sans: 'Open Sans', sans-serif;
   --radius: 0.625rem;
 
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
+  /* Follows the operating system. ThemeService sets an inline value when the user picks a theme. */
+  color-scheme: light dark;
+  /* These two hold both modes. The build puts this block in index.html but not the one for dark mode,
+     so the page would be white until the rest has loaded. */
+  --background: light-dark(oklch(1 0 0), oklch(0.145 0 0));
+  --foreground: light-dark(oklch(0.145 0 0), oklch(0.985 0 0));
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.145 0 0);
   --popover: oklch(1 0 0);
@@ -57,8 +61,6 @@
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
   --card: oklch(0.205 0 0);
   --card-foreground: oklch(0.985 0 0);
   --popover: oklch(0.205 0 0);
@@ -91,6 +93,10 @@
 @layer base {
   * {
     @apply border-border outline-ring;
+  }
+
+  body {
+    @apply bg-background text-foreground text-sm;
   }
 
   /* Tailwind removes the underline, but color alone does not mark a link inside a text. Links that
