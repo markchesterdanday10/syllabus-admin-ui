@@ -9,7 +9,8 @@ import { textOf } from '../testing';
 
 // Test support for pages with a form. Only imported by specs.
 
-const CONTROLS = 'input, textarea, [role=combobox]';
+// The forms for a password have a hidden username for password managers, which needs no label.
+const CONTROLS = 'input:not([hidden]), textarea, [role=combobox]';
 
 // `mat-error` can go once no form uses Material.
 const ERRORS = 'mat-error, [role=alert]';
