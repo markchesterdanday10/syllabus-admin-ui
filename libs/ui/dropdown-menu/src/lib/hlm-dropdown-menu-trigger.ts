@@ -9,6 +9,9 @@ import {
 } from '@spartan-ng/brain/core';
 import { injectHlmDropdownMenuConfig } from './hlm-dropdown-menu-token';
 
+/** Ours. Tried when a menu does not fit, which would otherwise be pushed against the edge of the screen. */
+const OTHER_ALIGN: Record<MenuAlign, MenuAlign> = { start: 'end', center: 'center', end: 'start' };
+
 @Directive({
   selector: '[hlmDropdownMenuTrigger]',
   exportAs: 'hlmDropdownMenuTrigger',
@@ -32,7 +35,10 @@ export class HlmDropdownMenuTrigger {
   public readonly align = input<MenuAlign>(this._config.align);
   public readonly side = input<MenuSide>(this._config.side);
 
-  private readonly _menuPosition = computed(() => createMenuPosition(this.align(), this.side()));
+  private readonly _menuPosition = computed(() => [
+    ...createMenuPosition(this.align(), this.side()),
+    ...createMenuPosition(OTHER_ALIGN[this.align()], this.side()),
+  ]);
 
   constructor() {
     // CDK sets transform-origin on the menu content from the resolved position; the content reads it to
