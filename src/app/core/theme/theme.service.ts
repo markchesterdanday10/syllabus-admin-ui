@@ -9,23 +9,38 @@ export const THEME_STORAGE_KEY = 'theme-preference';
 @Service()
 export class ThemeService {
   private readonly document = inject(DOCUMENT);
+  // Optional because jsdom, which runs the specs, does not have it.
+  private readonly systemDark = this.document.defaultView?.matchMedia?.(
+    '(prefers-color-scheme: dark)',
+  );
   private readonly preferenceState = signal(this.readStored());
 
   readonly preference = this.preferenceState.asReadonly();
 
   constructor() {
-    this.apply(this.preference());
+    this.apply();
+    this.systemDark?.addEventListener('change', () => this.apply());
   }
 
   setPreference(preference: ThemePreference): void {
     this.preferenceState.set(preference);
-    this.apply(preference);
+    this.apply();
     this.store(preference);
   }
 
-  /** With no inline value, the stylesheet's `light dark` follows the operating system. */
-  private apply(preference: ThemePreference): void {
-    this.document.documentElement.style.colorScheme = preference === 'system' ? '' : preference;
+  /**
+   * Material reads `color-scheme`, which follows the operating system when there is no inline value.
+   * Spartan reads the `dark` class, which cannot do that by itself.
+   */
+  private apply(): void {
+    const root = this.document.documentElement;
+    const preference = this.preference();
+    const followsSystem = preference === 'system';
+    root.style.colorScheme = followsSystem ? '' : preference;
+    root.classList.toggle(
+      'dark',
+      followsSystem ? !!this.systemDark?.matches : preference === 'dark',
+    );
   }
 
   // Even reading the `localStorage` property can throw when the browser blocks site data.
