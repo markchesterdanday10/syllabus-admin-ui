@@ -1,30 +1,23 @@
 import { Component, computed, input } from '@angular/core';
-import { MatIconModule } from '@angular/material/icon';
+import { NgIcon, provideIcons } from '@ng-icons/core';
+import { lucideUser } from '@ng-icons/lucide';
 import { initials } from './initials';
 
 /** Stands in for a person's picture. Hidden from screen readers, so put the name next to it. */
 @Component({
-  host: { 'aria-hidden': 'true' },
-  imports: [MatIconModule],
+  host: {
+    'aria-hidden': 'true',
+    class:
+      'grid size-8 flex-none place-items-center rounded-full bg-primary/10 text-xs font-medium text-primary dark:bg-primary/20',
+  },
+  imports: [NgIcon],
+  providers: [provideIcons({ lucideUser })],
   selector: 'app-avatar',
-  styles: `
-    :host {
-      display: grid;
-      flex: none;
-      place-items: center;
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      background: var(--mat-sys-primary-container);
-      color: var(--mat-sys-on-primary-container);
-      font: var(--mat-sys-label-large);
-    }
-  `,
   template: `
     @if (letters(); as letters) {
       {{ letters }}
     } @else {
-      <mat-icon>person</mat-icon>
+      <ng-icon name="lucideUser" class="text-base" />
     }
   `,
 })
