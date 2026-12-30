@@ -1,0 +1,13 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    // Node runs these files directly by removing their types.
+    "erasableSyntaxOnly": true,
+    "allowImportingTsExtensions": true,
+    "noEmit": true,
+    "lib": ["ES2024"],
+    "types": ["node"]
+  },
+  "include": ["**/*.ts"],
+  "references": []
+}

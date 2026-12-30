@@ -46,6 +46,9 @@ jobs:
       - name: Test
         run: pnpm test --watch=false
 
+      - name: Test the scripts
+        run: pnpm test:scripts
+
       - name: Build
         run: pnpm build
 
