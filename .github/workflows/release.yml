@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: write
+  pull-requests: read
 
 # Two runs at the same time could pick the same number.
 concurrency:
@@ -18,6 +19,10 @@ jobs:
     name: Tag and release
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    # Holds the key that may push to master. Only workflows on master can read it.
+    environment:
+      name: release
+      deployment: false
 
     steps:
       # The newest commit of master, not the one that started the run: GitHub does not let a workflow
@@ -27,14 +32,13 @@ jobs:
         with:
           ref: master
           fetch-depth: 0
-          persist-credentials: false
+          # Lets the changelog step push to master, which the merge rule refuses to anyone else.
+          ssh-key: ${{ secrets.RELEASE_DEPLOY_KEY }}
 
       - name: Work out the next version
         id: version
         shell: bash
         run: |
-          echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
-
           latest=$(git tag --list --sort=-v:refname | grep -m1 -E '^v[0-9]+\.[0-9]+\.[0-9]+$' || true)
           if [[ -z "$latest" ]]; then
             echo "No version yet, so this is the first one: v0.1.0"
@@ -47,6 +51,7 @@ jobs:
             exit 0
           fi
 
+          echo "latest=$latest" >> "$GITHUB_OUTPUT"
           subjects=$(git log --format=%s "$latest..HEAD")
           messages=$(git log --format=%B "$latest..HEAD")
           IFS=. read -r major minor patch <<< "${latest#v}"
@@ -68,10 +73,39 @@ jobs:
           echo "$latest -> $next"
           echo "next=$next" >> "$GITHUB_OUTPUT"
 
+      - name: Set up Node.js
+        if: steps.version.outputs.next != ''
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      # The tag goes on the commit made here, so that each version contains its own entry.
+      - name: Add the version to the changelog
+        id: changelog
+        if: steps.version.outputs.next != ''
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LATEST: ${{ steps.version.outputs.latest }}
+          NEXT: ${{ steps.version.outputs.next }}
+        run: |
+          node scripts/changelog/changelog.ts "$NEXT" "$LATEST"
+          git add CHANGELOG.md
+
+          # An earlier run that failed after its push has already added this version.
+          if ! git diff --cached --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            # The script knows this message, and leaves the commit out of the next version.
+            git commit --message "docs(changelog): add $NEXT" --message '[skip ci]'
+            git push origin HEAD:master
+          fi
+          echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
       - name: Create the tag and the release
         if: steps.version.outputs.next != ''
         env:
           GH_TOKEN: ${{ github.token }}
           NEXT: ${{ steps.version.outputs.next }}
-          COMMIT: ${{ steps.version.outputs.commit }}
+          COMMIT: ${{ steps.changelog.outputs.commit }}
         run: gh release create "$NEXT" --target "$COMMIT" --title "$NEXT" --generate-notes
