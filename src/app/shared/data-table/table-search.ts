@@ -10,38 +10,33 @@ import {
   untracked,
   viewChild,
 } from '@angular/core';
-import { MatFormFieldModule } from '@angular/material/form-field';
-import { MatIconModule } from '@angular/material/icon';
-import { MatInputModule } from '@angular/material/input';
+import { NgIcon, provideIcons } from '@ng-icons/core';
+import { lucideSearch } from '@ng-icons/lucide';
+import { HlmInputGroupImports } from '@spartan-ng/helm/input-group';
+import { HlmLabel } from '@spartan-ng/helm/label';
 
 const SEARCH_DELAY_MS = 300;
 
 /** Search box that reports what was typed after a short pause. */
 @Component({
-  imports: [MatFormFieldModule, MatIconModule, MatInputModule],
+  host: { class: 'grid gap-2' },
+  imports: [HlmInputGroupImports, HlmLabel, NgIcon],
+  providers: [provideIcons({ lucideSearch })],
   selector: 'app-table-search',
-  styles: `
-    :host {
-      display: block;
-    }
-
-    mat-form-field {
-      width: 100%;
-    }
-  `,
   template: `
-    <mat-form-field>
-      <mat-label>{{ label() }}</mat-label>
-      <mat-icon matPrefix>search</mat-icon>
+    <label hlmLabel for="table-search">{{ label() }}</label>
+    <div hlmInputGroup>
       <input
         #box
-        matInput
+        hlmInputGroupInput
+        id="table-search"
         type="search"
         autocomplete="off"
         [value]="text()"
         (input)="type(box.value)"
       />
-    </mat-form-field>
+      <div hlmInputGroupAddon><ng-icon name="lucideSearch" /></div>
+    </div>
   `,
 })
 export class TableSearch {
