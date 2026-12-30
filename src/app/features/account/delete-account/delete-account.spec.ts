@@ -1,13 +1,9 @@
-import { HarnessLoader } from '@angular/cdk/testing';
-import { TestbedHarnessEnvironment } from '@angular/cdk/testing/testbed';
 import { Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { MatButtonHarness } from '@angular/material/button/testing';
-import { MatDialog } from '@angular/material/dialog';
-import { MatDialogHarness } from '@angular/material/dialog/testing';
 import { Router, provideRouter } from '@angular/router';
 import { NotifyService } from '../../../core/notify/notify.service';
 import { FormPage, apiFailure } from '../../../shared/forms/testing';
+import { findDialog, openDialog, press, textOf } from '../../../shared/testing';
 import { AccountService } from '../account.service';
 import { DeleteAccount } from './delete-account';
 
@@ -21,7 +17,6 @@ describe('DeleteAccount', () => {
   const apiError = vi.fn();
   const success = vi.fn();
   let page: FormPage<DeleteAccount>;
-  let root: HarnessLoader;
 
   // The first load can outlast a test's own waiting time on a busy machine.
   beforeAll(() => import('../../../shared/confirm-dialog/confirm-dialog'), 30_000);
@@ -39,23 +34,18 @@ describe('DeleteAccount', () => {
     const fixture = TestBed.createComponent(DeleteAccount);
     fixture.componentRef.setInput('email', 'juan@example.com');
     page = new FormPage(fixture);
-    root = TestbedHarnessEnvironment.documentRootLoader(fixture);
   });
 
-  afterEach(() => TestBed.inject(MatDialog).closeAll());
-
   /** Submits the password and waits for the lazily loaded dialog. */
-  async function submitPassword(): Promise<MatDialogHarness> {
+  async function submitPassword(): Promise<HTMLElement> {
     await page.type(PASSWORD, 'password123');
     page.submitButton.click();
-    return vi.waitFor(() => root.getHarness(MatDialogHarness));
+    return vi.waitFor(openDialog);
   }
 
   async function answer(text: string): Promise<void> {
-    await (
-      await root.getHarness(MatButtonHarness.with({ ancestor: 'mat-dialog-container', text }))
-    ).click();
-    await vi.waitFor(async () => expect(await root.getAllHarnesses(MatDialogHarness)).toEqual([]));
+    press(openDialog(), text);
+    await vi.waitFor(() => expect(findDialog()).toBeNull());
     await page.settle();
   }
 
@@ -64,14 +54,14 @@ describe('DeleteAccount', () => {
 
     expect(await page.errors(PASSWORD)).toEqual(['Enter your current password.']);
     expect(await page.isFocused(PASSWORD)).toBe(true);
-    expect(await root.getAllHarnesses(MatDialogHarness)).toEqual([]);
+    expect(findDialog()).toBeNull();
   });
 
   it('deletes the account after confirming and opens the login page', async () => {
     const dialog = await submitPassword();
-    expect(await dialog.getTitleText()).toBe('Delete your account?');
-    expect(await dialog.getContentText()).toContain('Your syllabi and comments are kept.');
-    expect(await dialog.getContentText()).toContain('This cannot be undone.');
+    expect(dialog.querySelector('h2')?.textContent).toBe('Delete your account?');
+    expect(textOf(dialog)).toContain('Your syllabi and comments are kept.');
+    expect(textOf(dialog)).toContain('This cannot be undone.');
     expect(deleteAccount).not.toHaveBeenCalled();
 
     await answer('Delete');
