@@ -4,7 +4,7 @@ import { Router, provideRouter } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { Page } from '../../core/models';
 import { FormPage, apiFailure } from '../forms/testing';
-import { findButton, nameOf, press, textOf } from '../testing';
+import { findButton, press, textOf } from '../testing';
 import { DataTable } from './data-table';
 import { TableCell } from './table-cell';
 import { TableConfig, TableQuery } from './table.model';
@@ -70,9 +70,6 @@ class OtherPage {}
 
 const SEARCH = 'Search subjects';
 const PAGE_SIZE = 'Items per page:';
-
-/** The sort buttons of Material are no `<button>`. */
-const SORT_BUTTONS = 'th button, th [role=button]';
 
 /** Generous, because a search waits for a pause and the machine may be busy. */
 const WAIT = { timeout: 10_000 };
@@ -146,9 +143,7 @@ describe('DataTable', () => {
   }
 
   async function sortBy(column: string): Promise<void> {
-    const buttons = [...element().querySelectorAll<HTMLElement>(SORT_BUTTONS)];
-    const button = buttons.find((candidate) => nameOf(candidate) === column);
-    (button ?? expect.fail(`"${column}" cannot be sorted`)).click();
+    press(element().querySelector('thead') ?? expect.fail('no header'), column);
     await app.fixture.whenStable();
   }
 
@@ -220,6 +215,14 @@ describe('DataTable', () => {
 
     await fields.choose('Role', 'All');
     expect(url()).not.toContain('role');
+  });
+
+  it('starts ascending when another column was sorted descending', async () => {
+    await open('/subjects?sort=units&direction=desc');
+
+    await sortBy('Name');
+
+    expect(lastQuery()).toMatchObject({ sort: 'name', direction: 'asc' });
   });
 
   it('moves between pages, and not past the first or last one', async () => {
