@@ -104,6 +104,16 @@ describe('auth handlers', () => {
     );
   });
 
+  it('refuses an email that is too long to be real', async () => {
+    const email = `${'x'.repeat(250)}@example.com`;
+    await expectError(
+      call('POST', '/auth/signup', { ...NEW_ACCOUNT, email }),
+      422,
+      'validation-failed',
+      ['email'],
+    );
+  });
+
   it('reports every duplicate signup value in one 409', async () => {
     await expectError(
       call('POST', '/auth/signup', {

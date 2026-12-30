@@ -1466,6 +1466,7 @@ components:
         email:
           type: string
           format: email
+          maxLength: 254
         password:
           type: string
           format: password
@@ -1486,6 +1487,7 @@ components:
         email:
           type: string
           format: email
+          maxLength: 254
         department:
           $ref: '#/components/schemas/Department'
         password:
@@ -1506,6 +1508,7 @@ components:
         email:
           type: string
           format: email
+          maxLength: 254
     ResetPasswordRequest:
       type: object
       required: [token, password]
@@ -1550,6 +1553,7 @@ components:
         email:
           type: string
           format: email
+          maxLength: 254
         currentPassword:
           type: string
           format: password

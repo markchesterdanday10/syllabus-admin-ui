@@ -7,6 +7,7 @@ type Parsers<T> = { [K in keyof T]-?: Parser<Exclude<T[K], undefined>> };
 const MIN_PASSWORD_LENGTH = 8;
 const MAX_PASSWORD_LENGTH = 128;
 const MAX_CREDIT_UNITS = 12;
+const MAX_EMAIL_LENGTH = 254;
 
 export const LIMITS = {
   title: 200,
@@ -67,7 +68,7 @@ export const text =
 
 export const email: Parser<string> = (raw) => {
   const value = typeof raw === 'string' ? raw.trim().toLowerCase() : '';
-  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)
+  return value.length <= MAX_EMAIL_LENGTH && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)
     ? { value }
     : { error: 'Enter a valid email address.' };
 };
