@@ -20,6 +20,7 @@ For AI assistants. Holds only what the code does not make obvious. Not repeated 
 - Seed data is made up. Never commit real records. The backend's `src/testing/seed.ts` holds the same records: change both together.
 - Syllabus status will later follow from criteria instead of being set by hand. Until then, keep the manual status as it is.
 - The backend uses MongoDB for now, and a mix of databases later. Its plans and login limits are in its own `MEMORY.md`.
+- Every merge into `master` gets a version tag, worked out from its commit messages. The backend does the same with its own numbers. `RELEASE.md` explains how.
 
 ## Who can do what (the API must enforce it too)
 
