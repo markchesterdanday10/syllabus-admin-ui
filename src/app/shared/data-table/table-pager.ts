@@ -9,6 +9,7 @@ import {
 import { HlmButton } from '@spartan-ng/helm/button';
 import { HlmLabel } from '@spartan-ng/helm/label';
 import { HlmSelectImports } from '@spartan-ng/helm/select';
+import { HlmTooltip } from '@spartan-ng/helm/tooltip';
 
 const PAGE_SIZES = [10, 25, 50];
 
@@ -18,7 +19,7 @@ const PAGE_SIZES = [10, 25, 50];
     class: 'flex flex-wrap items-center justify-end gap-x-4 gap-y-2 text-xs/relaxed',
     role: 'group',
   },
-  imports: [HlmButton, HlmLabel, HlmSelectImports, NgIcon],
+  imports: [HlmButton, HlmLabel, HlmSelectImports, HlmTooltip, NgIcon],
   providers: [
     provideIcons({
       lucideChevronLeft,
@@ -51,6 +52,7 @@ const PAGE_SIZES = [10, 25, 50];
           variant="ghost"
           size="icon"
           type="button"
+          [hlmTooltip]="step.label"
           [attr.aria-label]="step.label"
           [attr.aria-disabled]="step.page === page() || null"
           (click)="goTo(step.page)"
