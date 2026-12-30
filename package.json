@@ -37,6 +37,7 @@
     "@axe-core/playwright": "^4.14.1",
     "@eslint/js": "^10.0.1",
     "@playwright/test": "^1.66.1",
+    "@spartan-ng/cli": "1.11.3",
     "@tailwindcss/postcss": "^4.3.5",
     "@types/node": "^24.19.5",
     "angular-eslint": "^22.9.0",
