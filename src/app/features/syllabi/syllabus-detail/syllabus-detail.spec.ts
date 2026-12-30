@@ -7,7 +7,15 @@ import { Syllabus, SyllabusStatus, User } from '../../../core/models';
 import { NotifyService } from '../../../core/notify/notify.service';
 import { formatDateTime } from '../../../shared/format';
 import { apiFailure } from '../../../shared/forms/testing';
-import { findButton, findDialog, nameOf, openDialog, press, textOf } from '../../../shared/testing';
+import {
+  chooseMenuItem,
+  findButton,
+  findDialog,
+  nameOf,
+  openDialog,
+  press,
+  textOf,
+} from '../../../shared/testing';
 import { SyllabiService } from '../syllabi.service';
 import { syllabusWith, userWith } from '../testing';
 import { SyllabusDetail } from './syllabus-detail';
@@ -110,11 +118,7 @@ describe('SyllabusDetail', () => {
 
   async function chooseStatus(name: string): Promise<void> {
     await openStatusMenu();
-    const status = statuses().find((item) => textOf(item) === name);
-    if (!status) {
-      throw new Error(`The menu does not offer "${name}".`);
-    }
-    status.click();
+    chooseMenuItem(name);
     await harness.fixture.whenStable();
   }
 
