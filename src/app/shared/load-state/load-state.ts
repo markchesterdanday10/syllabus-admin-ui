@@ -1,55 +1,28 @@
 import { Component, ElementRef, computed, inject, input, output } from '@angular/core';
-import { MatButtonModule } from '@angular/material/button';
-import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { HlmButton } from '@spartan-ng/helm/button';
+import { HlmSpinner } from '@spartan-ng/helm/spinner';
 import { toApiError } from '../../core/http/api-error';
 
 /** Shows that something is loading, or why it could not be loaded. Otherwise it is empty. */
 @Component({
-  host: { tabindex: '-1' },
-  imports: [MatButtonModule, MatProgressSpinnerModule],
+  // Focused from code only, to keep the user's place after "Try again", so it shows no outline.
+  host: { class: 'block outline-none', tabindex: '-1' },
+  imports: [HlmButton, HlmSpinner],
   selector: 'app-load-state',
-  styles: `
-    :host {
-      display: block;
-      /* Focused from code only, to keep the user's place after "Try again". */
-      outline: none;
-    }
-
-    mat-progress-spinner {
-      margin: var(--app-space-lg) auto;
-      /* Quick loads do not flash the spinner. */
-      animation: appear 0s 250ms backwards;
-    }
-
-    @keyframes appear {
-      from {
-        visibility: hidden;
-      }
-    }
-
-    .error {
-      padding: var(--app-space-lg) var(--app-space-md);
-      text-align: center;
-    }
-
-    p {
-      margin: 0;
-    }
-
-    button {
-      margin-block-start: var(--app-space-md);
-    }
-  `,
   template: `
     @if (loading()) {
-      <mat-progress-spinner mode="indeterminate" diameter="40" aria-label="Loading" />
+      <div class="appear-late flex justify-center py-6">
+        <hlm-spinner class="text-2xl text-muted-foreground" aria-label="Loading" />
+      </div>
     }
     <div role="alert">
       @if (failure(); as failure) {
-        <div class="error">
-          <p>{{ failure.message }}</p>
+        <div class="px-4 py-6 text-center">
+          <p class="wrap-anywhere">{{ failure.message }}</p>
           @if (canRetry()) {
-            <button matButton="outlined" type="button" (click)="tryAgain()">Try again</button>
+            <button hlmBtn class="mt-4" variant="outline" type="button" (click)="tryAgain()">
+              Try again
+            </button>
           }
         </div>
       }
