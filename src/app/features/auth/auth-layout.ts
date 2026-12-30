@@ -3,12 +3,10 @@ import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { HlmCardImports } from '@spartan-ng/helm/card';
 import { ThemeMenu } from '../../shared/theme-menu/theme-menu';
-import { FORM_FIELD_DEFAULTS } from '../../shared/forms/form-field-defaults';
 
 @Component({
   host: { class: 'flex min-h-dvh flex-col' },
   imports: [HlmCardImports, NgOptimizedImage, RouterOutlet, ThemeMenu],
-  providers: [FORM_FIELD_DEFAULTS],
   selector: 'app-auth-layout',
   template: `
     <header class="flex justify-end p-2"><app-theme-menu /></header>
