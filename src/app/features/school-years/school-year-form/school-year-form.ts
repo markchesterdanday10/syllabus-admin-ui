@@ -1,38 +1,21 @@
 import { Component, computed, inject, input, linkedSignal, untracked } from '@angular/core';
 import { FormField, SchemaPath, form, required, validate } from '@angular/forms/signals';
-import { MatFormFieldModule } from '@angular/material/form-field';
-import { MatInputModule } from '@angular/material/input';
-import { MatSelectModule } from '@angular/material/select';
 import { Router } from '@angular/router';
+import { HlmFieldImports } from '@spartan-ng/helm/field';
+import { HlmInput } from '@spartan-ng/helm/input';
 import { toApiError } from '../../../core/http/api-error';
 import { SCHOOL_YEAR_STATUSES, SaveSchoolYearRequest, SchoolYear } from '../../../core/models';
 import { NotifyService } from '../../../core/notify/notify.service';
 import { FormActions } from '../../../shared/forms/form-actions';
 import { submitForm } from '../../../shared/forms/submit-form';
+import { SelectField } from '../../../shared/select-field/select-field';
 import { SCHOOL_YEAR_STATUS_LABELS } from '../school-year-status';
 import { SchoolYearsService } from '../school-years.service';
 
 /** Adds a school year, or edits the one it is given. */
 @Component({
-  imports: [FormActions, FormField, MatFormFieldModule, MatInputModule, MatSelectModule],
+  imports: [FormActions, FormField, HlmFieldImports, HlmInput, SelectField],
   selector: 'app-school-year-form',
-  styles: `
-    form {
-      display: flex;
-      flex-direction: column;
-      gap: var(--app-space-md);
-      max-width: 640px;
-    }
-
-    p {
-      margin: 0;
-    }
-
-    /* Material hides the button that opens the calendar. */
-    input::-webkit-calendar-picker-indicator {
-      display: block;
-    }
-  `,
   templateUrl: './school-year-form.html',
 })
 export class SchoolYearForm {
@@ -42,8 +25,10 @@ export class SchoolYearForm {
 
   readonly schoolYear = input<SchoolYear>();
 
-  protected readonly statuses = SCHOOL_YEAR_STATUSES;
-  protected readonly statusLabels = SCHOOL_YEAR_STATUS_LABELS;
+  protected readonly statusOptions = SCHOOL_YEAR_STATUSES.map((value) => ({
+    value,
+    label: SCHOOL_YEAR_STATUS_LABELS[value],
+  }));
   /** Signal forms reports a half-filled date without a message. */
   protected readonly incompleteDate = 'Enter the whole date.';
 
