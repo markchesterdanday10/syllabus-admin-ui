@@ -1,67 +1,62 @@
 import { Component, computed, inject, input, linkedSignal, untracked } from '@angular/core';
 import { FormField, form } from '@angular/forms/signals';
-import { MatFormFieldModule } from '@angular/material/form-field';
-import { MatInputModule } from '@angular/material/input';
-import { MatSelectModule } from '@angular/material/select';
+import { HlmFieldImports } from '@spartan-ng/helm/field';
+import { HlmInput } from '@spartan-ng/helm/input';
 import { DEPARTMENTS, DEPARTMENT_LABELS, User } from '../../../core/models';
 import { NotifyService } from '../../../core/notify/notify.service';
+import { DetailList } from '../../../shared/detail-list/detail-list';
 import { requiredText } from '../../../shared/forms/rules';
 import { SubmitButton } from '../../../shared/forms/submit-button';
 import { submitForm } from '../../../shared/forms/submit-form';
+import { SelectField } from '../../../shared/select-field/select-field';
 import { AccountService } from '../account.service';
 
 @Component({
-  imports: [FormField, MatFormFieldModule, MatInputModule, MatSelectModule, SubmitButton],
+  host: { class: 'mt-8 block border-t' },
+  imports: [DetailList, FormField, HlmFieldImports, HlmInput, SelectField, SubmitButton],
   selector: 'app-profile-form',
-  styleUrl: '../account-section.scss',
-  styles: `
-    dt,
-    .note {
-      color: var(--mat-sys-on-surface-variant);
-    }
-
-    dt {
-      font: var(--mat-sys-label-large);
-    }
-
-    dd:not(.note) {
-      font: var(--mat-sys-body-large);
-    }
-  `,
   template: `
-    <h2>Profile</h2>
-    <form novalidate (submit)="submit($event)">
-      <mat-form-field>
-        <mat-label>Employee ID</mat-label>
-        <input matInput autocomplete="off" spellcheck="false" [formField]="form.employeeId" />
-        <mat-error>{{ form.employeeId().errors()[0]?.message }}</mat-error>
-      </mat-form-field>
+    <h2 class="mt-8 mb-3 text-base font-semibold">Profile</h2>
+    <form class="mt-4 flex flex-col gap-4" novalidate (submit)="submit($event)">
+      <div hlmField>
+        <label hlmFieldLabel for="profile-employeeId">Employee ID</label>
+        <input
+          hlmInput
+          id="profile-employeeId"
+          autocomplete="off"
+          spellcheck="false"
+          [formField]="form.employeeId"
+        />
+        <hlm-field-error>{{ form.employeeId().errors()[0]?.message }}</hlm-field-error>
+      </div>
 
-      <mat-form-field>
-        <mat-label>Full name</mat-label>
-        <input matInput autocomplete="name" [formField]="form.name" />
-        <mat-error>{{ form.name().errors()[0]?.message }}</mat-error>
-      </mat-form-field>
+      <div hlmField>
+        <label hlmFieldLabel for="profile-name">Full name</label>
+        <input hlmInput id="profile-name" autocomplete="name" [formField]="form.name" />
+        <hlm-field-error>{{ form.name().errors()[0]?.message }}</hlm-field-error>
+      </div>
 
       @if (canChangeDepartment()) {
-        <mat-form-field>
-          <mat-label>Department</mat-label>
-          <mat-select [formField]="form.department">
-            @for (department of departments; track department) {
-              <mat-option [value]="department">{{ departmentLabels[department] }}</mat-option>
-            }
-          </mat-select>
-          <mat-error>{{ form.department().errors()[0]?.message }}</mat-error>
-        </mat-form-field>
+        <app-select-field
+          label="Department"
+          [options]="departmentOptions"
+          [formField]="form.department"
+        />
       } @else {
-        <dl>
-          <dt>Department</dt>
-          <dd>{{ departmentLabels[user().department] }}</dd>
-          <dd class="note">Only an administrator can change your department.</dd>
+        <dl appDetailList>
+          <div class="col-span-full">
+            <dt>Department</dt>
+            <dd>{{ departmentLabels[user().department] }}</dd>
+            <dd class="text-xs/relaxed text-muted-foreground">
+              Only an administrator can change your department.
+            </dd>
+          </div>
         </dl>
       }
 
-      <app-submit-button [pending]="form().submitting()">Save profile</app-submit-button>
+      <app-submit-button class="self-start" [pending]="form().submitting()">
+        Save profile
+      </app-submit-button>
     </form>
   `,
 })
@@ -71,8 +66,11 @@ export class ProfileForm {
 
   readonly user = input.required<User>();
 
-  protected readonly departments = DEPARTMENTS;
   protected readonly departmentLabels = DEPARTMENT_LABELS;
+  protected readonly departmentOptions = DEPARTMENTS.map((value) => ({
+    value,
+    label: DEPARTMENT_LABELS[value],
+  }));
   /** The department decides which users an area chair can see. */
   protected readonly canChangeDepartment = computed(() => this.user().role !== 'area-chair');
 
