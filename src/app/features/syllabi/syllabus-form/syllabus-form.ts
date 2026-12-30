@@ -1,48 +1,22 @@
 import { Component, computed, inject, input, linkedSignal, untracked } from '@angular/core';
 import { FormField, form, required } from '@angular/forms/signals';
-import { MatFormFieldModule } from '@angular/material/form-field';
-import { MatInputModule } from '@angular/material/input';
-import { MatSelectModule } from '@angular/material/select';
 import { Router } from '@angular/router';
+import { HlmFieldImports } from '@spartan-ng/helm/field';
+import { HlmInput } from '@spartan-ng/helm/input';
+import { HlmTextarea } from '@spartan-ng/helm/textarea';
 import { SaveSyllabusRequest, SchoolYear, Subject, Syllabus } from '../../../core/models';
 import { NotifyService } from '../../../core/notify/notify.service';
 import { FormActions } from '../../../shared/forms/form-actions';
 import { requiredText } from '../../../shared/forms/rules';
 import { submitForm } from '../../../shared/forms/submit-form';
+import { SelectField, SelectOption } from '../../../shared/select-field/select-field';
 import { SyllabiService } from '../syllabi.service';
 
 /** Adds a syllabus, or edits the one it is given. */
 @Component({
-  imports: [FormActions, FormField, MatFormFieldModule, MatInputModule, MatSelectModule],
+  host: { class: 'block' },
+  imports: [FormActions, FormField, HlmFieldImports, HlmInput, HlmTextarea, SelectField],
   selector: 'app-syllabus-form',
-  styles: `
-    form {
-      display: flex;
-      flex-direction: column;
-      gap: var(--app-space-md);
-      max-width: 640px;
-    }
-
-    mat-option {
-      overflow-wrap: anywhere;
-    }
-
-    .file {
-      padding: var(--app-space-md);
-      border: 1px solid var(--mat-sys-outline-variant);
-      border-radius: var(--mat-sys-corner-extra-small);
-      overflow-wrap: anywhere;
-    }
-
-    h2 {
-      margin: 0 0 var(--app-space-sm);
-      font: var(--mat-sys-title-small);
-    }
-
-    p {
-      margin: 0;
-    }
-  `,
   templateUrl: './syllabus-form.html',
 })
 export class SyllabusForm {
@@ -57,10 +31,21 @@ export class SyllabusForm {
   readonly schoolYears = input.required<SchoolYear[]>();
   readonly syllabus = input<Syllabus>();
 
+  protected readonly subjectOptions = computed(() =>
+    this.subjects().map(({ id, courseCode, title }): SelectOption => ({
+      value: id,
+      label: `${courseCode}: ${title}`,
+    })),
+  );
   /** A syllabus may keep its school year after that has closed. */
-  protected readonly offeredSchoolYears = computed(() => {
+  protected readonly schoolYearOptions = computed(() => {
     const currentId = this.syllabus()?.schoolYear.id;
-    return this.schoolYears().filter(({ id, status }) => status === 'open' || id === currentId);
+    return this.schoolYears()
+      .filter(({ id, status }) => status === 'open' || id === currentId)
+      .map(({ id, title, status }): SelectOption => ({
+        value: id,
+        label: status === 'closed' ? `${title} (closed)` : title,
+      }));
   });
 
   protected readonly cancelLink = computed(() => {

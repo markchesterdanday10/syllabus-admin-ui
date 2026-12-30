@@ -14,12 +14,6 @@ import { SyllabusForm } from '../syllabus-form/syllabus-form';
 @Component({
   imports: [HlmButton, LoadState, PageHeader, RouterLink, SyllabusForm],
   selector: 'app-syllabus-edit',
-  styles: `
-    p {
-      max-width: 640px;
-      margin: 0 0 var(--app-space-lg);
-    }
-  `,
   template: `
     <app-page-header heading="Edit syllabus" [backLink]="syllabusLink()" backLabel="Syllabus" />
     <app-load-state
@@ -30,7 +24,7 @@ import { SyllabusForm } from '../syllabus-form/syllabus-form';
     @if (loaded.hasValue()) {
       @let syllabus = loaded.value().syllabus;
       @if (mayEdit(syllabus)) {
-        <p>
+        <p class="max-w-160">
           Saving sends the syllabus back to “{{ statusAfterSaving }}” and keeps the current version
           under past versions.
         </p>
@@ -41,7 +35,7 @@ import { SyllabusForm } from '../syllabus-form/syllabus-form';
           [syllabus]="syllabus"
         />
       } @else {
-        <p>Only the author or an administrator can edit this syllabus.</p>
+        <p class="mb-4">Only the author or an administrator can edit this syllabus.</p>
         <a hlmBtn variant="outline" [routerLink]="syllabusLink()">Open the syllabus</a>
       }
     }
