@@ -1,6 +1,8 @@
-// Self-hosted fonts from Fontsource. The faces are declared here instead of importing the packages'
-// CSS so that only the subsets the app needs are included. Open Sans is a variable font: one file
-// covers every weight.
+/*
+ * Self-hosted fonts from Fontsource. The faces are declared here instead of importing the packages'
+ * CSS so that only the subsets the app needs are included. Open Sans is a variable font: one file
+ * covers every weight.
+ */
 
 @font-face {
   font-family: 'Open Sans';
@@ -13,7 +15,7 @@
     U+0323, U+2000-206F, U+20AC, U+2122, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
-// Only downloaded when a page contains one of these characters, for example in a person's name.
+/* Only downloaded when a page contains one of these characters, for example in a person's name. */
 @font-face {
   font-family: 'Open Sans';
   font-style: normal;
