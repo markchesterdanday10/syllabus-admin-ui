@@ -33,6 +33,8 @@ describe('ProfileForm', () => {
   });
 
   it('saves the changes', async () => {
+    await page.settle();
+    expect(page.labels()).toEqual(['Employee ID', 'Full name', 'Department']);
     expect(await page.value('Employee ID')).toBe('2020-0001');
     expect(await page.value('Full name')).toBe('Juan Dela Cruz, MSIT');
 
@@ -53,7 +55,7 @@ describe('ProfileForm', () => {
     user.set(testUser({ role: 'area-chair' }));
     await page.settle();
 
-    expect(page.element.querySelector('mat-select')).toBeNull();
+    expect(page.labels()).toEqual(['Employee ID', 'Full name']);
     expect(page.element.querySelector('dl')?.textContent).toContain(
       'Web and Mobile Application Development',
     );
