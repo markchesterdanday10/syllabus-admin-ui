@@ -7,6 +7,7 @@ import { Page, Role, Syllabus, User } from '../../../core/models';
 import { testUser } from '../../../layout/test-user';
 import { TableQuery } from '../../../shared/data-table/table.model';
 import { FormPage, apiFailure, openFormPage } from '../../../shared/forms/testing';
+import { findButton, openDialog, press, textOf } from '../../../shared/testing';
 import { SyllabiService } from '../../syllabi/syllabi.service';
 import { syllabusWith } from '../../syllabi/testing';
 import { SubjectsService } from '../subjects.service';
@@ -54,18 +55,12 @@ describe('SubjectDetail', () => {
     await page.settle();
   }
 
-  const button = (root: Element, name: string) =>
-    [...root.querySelectorAll('button')].find(({ textContent }) => textContent.trim() === name);
-
   async function confirmDelete(): Promise<void> {
-    button(page.element, 'Delete')?.click();
-    const dialog = await vi.waitFor(() => {
-      const element = document.querySelector('mat-dialog-container');
-      expect(element).not.toBeNull();
-      return element as Element;
-    });
-    expect(dialog.textContent).toContain('WEB-101, Web Fundamentals, will be deleted.');
-    button(dialog, 'Delete')?.click();
+    press(page.element, 'Delete');
+    const dialog = await vi.waitFor(openDialog);
+    expect(textOf(dialog)).toContain('WEB-101, Web Fundamentals, will be deleted.');
+    expect(deleteSubject).not.toHaveBeenCalled();
+    press(dialog, 'Delete');
   }
 
   it('shows the subject, keeping the line breaks of the description', async () => {
@@ -107,7 +102,7 @@ describe('SubjectDetail', () => {
     listSyllabi.mockResolvedValue(pageOf());
     await open();
 
-    expect(page.element.querySelector('.empty')?.textContent).toBe(
+    expect(page.element.querySelector('[role=status] p')?.textContent).toBe(
       'No syllabi for this subject yet.',
     );
   });
@@ -157,7 +152,7 @@ describe('SubjectDetail', () => {
 
     expect(page.element.querySelector('h1')?.textContent).toBe('Web Fundamentals');
     expect(page.element.querySelector('a[href$="/edit"]')).toBeNull();
-    expect(button(page.element, 'Delete')).toBeUndefined();
+    expect(findButton(page.element, 'Delete')).toBeUndefined();
   });
 
   it('deletes after confirming and returns to the list', async () => {
@@ -201,7 +196,7 @@ describe('SubjectDetail', () => {
     get.mockRejectedValueOnce(apiFailure(500, { code: 'internal-error', message: 'It broke.' }));
     await open();
 
-    button(page.element, 'Try again')?.click();
+    press(page.element, 'Try again');
     await page.settle();
 
     expect(page.element.querySelector('h1')?.textContent).toBe('Web Fundamentals');

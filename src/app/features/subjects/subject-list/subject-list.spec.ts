@@ -4,6 +4,7 @@ import { Page, Role, Subject, User } from '../../../core/models';
 import { testUser } from '../../../layout/test-user';
 import { FormPage, openFormPage } from '../../../shared/forms/testing';
 import { TableQuery } from '../../../shared/data-table/table.model';
+import { findButton } from '../../../shared/testing';
 import { SubjectsService } from '../subjects.service';
 import { subjectWith } from '../testing';
 import { SubjectList } from './subject-list';
@@ -25,11 +26,6 @@ describe('SubjectList', () => {
     page = openFormPage(SubjectList, { user: signal<User | null>(testUser({ role })) }, {});
     await page.settle();
   }
-
-  const button = (name: string) =>
-    [...page.element.querySelectorAll('button')].find(({ textContent }) =>
-      textContent.includes(name),
-    );
 
   it('lists the subjects by course code, each linking to its page', async () => {
     await open('administrator');
@@ -54,7 +50,7 @@ describe('SubjectList', () => {
     await open('administrator');
 
     expect(page.element.querySelector('a[href="/subjects/new"]')?.textContent).toBe('Add subject');
-    expect(button('Export')).toBeDefined();
+    expect(findButton(page.element, 'Export CSV')).toBeDefined();
   });
 
   it('has no add and export for area chairs', async () => {
@@ -62,6 +58,6 @@ describe('SubjectList', () => {
 
     expect(page.element.querySelector('td a')?.getAttribute('href')).toBe('/subjects/s1');
     expect(page.element.querySelector('a[href="/subjects/new"]')).toBeNull();
-    expect(button('Export')).toBeUndefined();
+    expect(findButton(page.element, 'Export CSV')).toBeUndefined();
   });
 });
