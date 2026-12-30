@@ -9,14 +9,17 @@ describe('Avatar', () => {
     return fixture.nativeElement as HTMLElement;
   }
 
+  const icon = (avatar: HTMLElement) => avatar.querySelector('[aria-hidden=true]');
+
   it('shows the initials, for sighted users only', async () => {
     const avatar = await render('Juan Dela Cruz, MSIT');
 
     expect(avatar.textContent.trim()).toBe('JC');
     expect(avatar.getAttribute('aria-hidden')).toBe('true');
+    expect(icon(avatar)).toBeNull();
   });
 
   it('shows an icon when the name has no initials', async () => {
-    expect((await render(' ')).querySelector('mat-icon')).not.toBeNull();
+    expect(icon(await render(' '))).not.toBeNull();
   });
 });
