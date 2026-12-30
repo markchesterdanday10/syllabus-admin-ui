@@ -1,6 +1,6 @@
 import { Component, computed, inject, input, resource } from '@angular/core';
-import { MatButtonModule } from '@angular/material/button';
 import { Router, RouterLink } from '@angular/router';
+import { HlmButton } from '@spartan-ng/helm/button';
 import { AuthService } from '../../../core/auth/auth.service';
 import { Subject, Syllabus } from '../../../core/models';
 import { NotifyService } from '../../../core/notify/notify.service';
@@ -16,7 +16,7 @@ import { syllabusColumns } from '../../syllabi/syllabus-list/syllabus-columns';
 import { SubjectsService } from '../subjects.service';
 
 @Component({
-  imports: [DataTable, LoadState, MatButtonModule, PageHeader, RouterLink, StatusChip, TableCell],
+  imports: [DataTable, HlmButton, LoadState, PageHeader, RouterLink, StatusChip, TableCell],
   selector: 'app-subject-detail',
   styles: `
     dl {
@@ -53,8 +53,8 @@ import { SubjectsService } from '../subjects.service';
       backLabel="Subjects"
     >
       @if (isAdmin() && loaded(); as subject) {
-        <a matButton="outlined" [routerLink]="['/subjects', subject.id, 'edit']">Edit</a>
-        <button matButton="outlined" type="button" (click)="delete(subject)">Delete</button>
+        <a hlmBtn variant="outline" [routerLink]="['/subjects', subject.id, 'edit']">Edit</a>
+        <button hlmBtn variant="outline" type="button" (click)="delete(subject)">Delete</button>
       }
     </app-page-header>
     <app-load-state

@@ -1,6 +1,6 @@
 import { Component, computed, inject, input, resource } from '@angular/core';
-import { MatButtonModule } from '@angular/material/button';
 import { Router, RouterLink } from '@angular/router';
+import { HlmButton } from '@spartan-ng/helm/button';
 import { REVIEWER_ROLES } from '../../../core/auth/access';
 import { AuthService } from '../../../core/auth/auth.service';
 import { DEPARTMENT_LABELS, Syllabus } from '../../../core/models';
@@ -20,8 +20,8 @@ import { StatusMenu } from './status-menu';
 
 @Component({
   imports: [
+    HlmButton,
     LoadState,
-    MatButtonModule,
     PageHeader,
     RouterLink,
     StatusChip,

@@ -1,6 +1,6 @@
 import { Component, computed, inject } from '@angular/core';
-import { MatButtonModule } from '@angular/material/button';
 import { RouterLink } from '@angular/router';
+import { HlmButton } from '@spartan-ng/helm/button';
 import { AuthService } from '../../../core/auth/auth.service';
 import { Subject } from '../../../core/models';
 import { DataTable } from '../../../shared/data-table/data-table';
@@ -9,12 +9,12 @@ import { PageHeader } from '../../../shared/page-header/page-header';
 import { SubjectsService } from '../subjects.service';
 
 @Component({
-  imports: [DataTable, MatButtonModule, PageHeader, RouterLink],
+  imports: [DataTable, HlmButton, PageHeader, RouterLink],
   selector: 'app-subject-list',
   template: `
     <app-page-header heading="Subjects">
       @if (isAdmin()) {
-        <a matButton="filled" routerLink="/subjects/new">Add subject</a>
+        <a hlmBtn routerLink="/subjects/new">Add subject</a>
       }
     </app-page-header>
     <app-data-table

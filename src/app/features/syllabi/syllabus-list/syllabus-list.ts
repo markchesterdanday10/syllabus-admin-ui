@@ -1,6 +1,6 @@
 import { Component, computed, inject, input } from '@angular/core';
-import { MatButtonModule } from '@angular/material/button';
 import { RouterLink } from '@angular/router';
+import { HlmButton } from '@spartan-ng/helm/button';
 import { AuthService } from '../../../core/auth/auth.service';
 import { TableQuery } from '../../../shared/data-table/table.model';
 import { PageHeader } from '../../../shared/page-header/page-header';
@@ -8,12 +8,12 @@ import { SyllabiService } from '../syllabi.service';
 import { SyllabusTable } from './syllabus-table';
 
 @Component({
-  imports: [MatButtonModule, PageHeader, RouterLink, SyllabusTable],
+  imports: [HlmButton, PageHeader, RouterLink, SyllabusTable],
   selector: 'app-syllabus-list',
   template: `
     <app-page-header heading="Syllabi">
       @if (isAdmin()) {
-        <a matButton="filled" [routerLink]="[areaPath(), 'new']">Add syllabus</a>
+        <a hlmBtn [routerLink]="[areaPath(), 'new']">Add syllabus</a>
       }
     </app-page-header>
     <app-syllabus-table

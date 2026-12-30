@@ -1,6 +1,6 @@
 import { Component, computed, inject } from '@angular/core';
-import { MatButtonModule } from '@angular/material/button';
 import { RouterLink } from '@angular/router';
+import { HlmButton } from '@spartan-ng/helm/button';
 import { AuthService } from '../../../core/auth/auth.service';
 import { SCHOOL_YEAR_STATUSES, SchoolYear } from '../../../core/models';
 import { DataTable } from '../../../shared/data-table/data-table';
@@ -10,12 +10,12 @@ import { SCHOOL_YEAR_STATUS_LABELS } from '../school-year-status';
 import { SchoolYearsService } from '../school-years.service';
 
 @Component({
-  imports: [DataTable, MatButtonModule, PageHeader, RouterLink],
+  imports: [DataTable, HlmButton, PageHeader, RouterLink],
   selector: 'app-school-year-list',
   template: `
     <app-page-header heading="School years">
       @if (isAdmin()) {
-        <a matButton="filled" routerLink="/school-years/new">Add school year</a>
+        <a hlmBtn routerLink="/school-years/new">Add school year</a>
       }
     </app-page-header>
     <app-data-table

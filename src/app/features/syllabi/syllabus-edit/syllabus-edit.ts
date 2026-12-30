@@ -1,6 +1,6 @@
 import { Component, computed, inject, input, resource } from '@angular/core';
-import { MatButtonModule } from '@angular/material/button';
 import { RouterLink } from '@angular/router';
+import { HlmButton } from '@spartan-ng/helm/button';
 import { AuthService } from '../../../core/auth/auth.service';
 import { SYLLABUS_STATUS_LABELS, Syllabus } from '../../../core/models';
 import { LoadState } from '../../../shared/load-state/load-state';
@@ -12,7 +12,7 @@ import { canEditSyllabus } from '../syllabus-access';
 import { SyllabusForm } from '../syllabus-form/syllabus-form';
 
 @Component({
-  imports: [LoadState, MatButtonModule, PageHeader, RouterLink, SyllabusForm],
+  imports: [HlmButton, LoadState, PageHeader, RouterLink, SyllabusForm],
   selector: 'app-syllabus-edit',
   styles: `
     p {
@@ -42,7 +42,7 @@ import { SyllabusForm } from '../syllabus-form/syllabus-form';
         />
       } @else {
         <p>Only the author or an administrator can edit this syllabus.</p>
-        <a matButton="outlined" [routerLink]="syllabusLink()">Open the syllabus</a>
+        <a hlmBtn variant="outline" [routerLink]="syllabusLink()">Open the syllabus</a>
       }
     }
   `,

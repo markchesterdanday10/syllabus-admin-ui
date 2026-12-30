@@ -1,6 +1,6 @@
 import { Component, computed, inject, input, resource } from '@angular/core';
-import { MatButtonModule } from '@angular/material/button';
 import { RouterLink } from '@angular/router';
+import { HlmButton } from '@spartan-ng/helm/button';
 import { AuthService } from '../../../core/auth/auth.service';
 import { DEPARTMENT_LABELS, ROLE_LABELS, Syllabus } from '../../../core/models';
 import { Avatar } from '../../../shared/avatar/avatar';
@@ -15,16 +15,7 @@ import { syllabusColumns } from '../../syllabi/syllabus-list/syllabus-columns';
 import { FacultyService } from '../faculty.service';
 
 @Component({
-  imports: [
-    Avatar,
-    DataTable,
-    LoadState,
-    MatButtonModule,
-    PageHeader,
-    RouterLink,
-    StatusChip,
-    TableCell,
-  ],
+  imports: [Avatar, DataTable, HlmButton, LoadState, PageHeader, RouterLink, StatusChip, TableCell],
   selector: 'app-faculty-detail',
   styles: `
     .person {
@@ -72,7 +63,7 @@ import { FacultyService } from '../faculty.service';
       backLabel="Faculty"
     >
       @if (isAdmin() && loaded(); as person) {
-        <a matButton="outlined" [routerLink]="['/faculty', person.id, 'edit']">Edit</a>
+        <a hlmBtn variant="outline" [routerLink]="['/faculty', person.id, 'edit']">Edit</a>
       }
     </app-page-header>
     <app-load-state
