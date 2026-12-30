@@ -1,7 +1,6 @@
 /*
- * Tailwind and the spartan theme. They have their own file because Tailwind does not support Sass.
- * Tailwind's classes are in cascade layers, so the styles in styles.scss and in components win over
- * them.
+ * Tailwind and the spartan theme. Tailwind's classes are in cascade layers, so styles in components win
+ * over them.
  */
 
 /* Named first, so that Tailwind's color classes win over the color that icons give themselves. */
