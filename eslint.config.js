@@ -31,6 +31,16 @@ module.exports = defineConfig([
     },
   },
   {
+    // Copied from spartan. It stays as it comes, so that updates are easy to compare.
+    files: ['libs/ui/**/*.ts'],
+    rules: {
+      '@angular-eslint/component-selector': 'off',
+      '@angular-eslint/directive-selector': 'off',
+      '@angular-eslint/no-input-rename': 'off',
+      '@typescript-eslint/consistent-type-definitions': 'off',
+    },
+  },
+  {
     files: ['**/*.html'],
     extends: [angular.configs.templateRecommended, angular.configs.templateAccessibility],
   },

@@ -9,8 +9,8 @@
     "test": "ng test",
     "e2e": "playwright test",
     "lint": "eslint .",
-    "format": "prettier --write \"{src,e2e}/**/*.{ts,html,scss}\" playwright.config.ts",
-    "format:check": "prettier --check \"{src,e2e}/**/*.{ts,html,scss}\" playwright.config.ts",
+    "format": "prettier --write \"{src,libs,e2e}/**/*.{ts,html,css,scss}\" playwright.config.ts",
+    "format:check": "prettier --check \"{src,libs,e2e}/**/*.{ts,html,css,scss}\" playwright.config.ts",
     "type-check": "ngc -p tsconfig.app.json --noEmit && tsc -p e2e"
   },
   "private": true,
