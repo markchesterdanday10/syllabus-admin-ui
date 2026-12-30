@@ -26,12 +26,11 @@ import { PasswordField } from '../../../shared/password-field/password-field';
 @Component({
   imports: [FormField, HlmButton, PasswordField, RouterLink, SubmitButton],
   selector: 'app-reset-password',
-  styleUrl: '../auth-page.scss',
   template: `
     @if (usableToken()) {
-      <h1>Set a new password</h1>
+      <h1 class="text-xl font-semibold tracking-tight">Set a new password</h1>
 
-      <form novalidate (submit)="submit($event)">
+      <form class="mt-6 flex flex-col gap-4" novalidate (submit)="submit($event)">
         <app-password-field
           label="New password"
           autocomplete="new-password"
@@ -48,14 +47,17 @@ import { PasswordField } from '../../../shared/password-field/password-field';
         <app-submit-button [pending]="form().submitting()">Save password</app-submit-button>
       </form>
     } @else {
-      <h1 #linkProblem tabindex="-1">This link does not work</h1>
-      <p>The password reset link is incomplete or has expired. Request a new one to continue.</p>
-      <p class="action">
-        <a hlmBtn routerLink="/forgot-password">Request a new link</a>
+      <div class="text-xl font-semibold tracking-tight">
+        <!-- No outline, because it is only focused to announce the page. -->
+        <h1 #linkProblem class="outline-none" tabindex="-1">This link does not work</h1>
+      </div>
+      <p class="text-muted-foreground mt-1">
+        The password reset link is incomplete or has expired. Request a new one to continue.
       </p>
+      <a hlmBtn class="mt-6 w-full" routerLink="/forgot-password">Request a new link</a>
     }
 
-    <p><a routerLink="/login">Back to log in</a></p>
+    <p class="mt-6"><a routerLink="/login">Back to log in</a></p>
   `,
 })
 export class ResetPassword {
