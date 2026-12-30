@@ -11,45 +11,18 @@ import { ProfileForm } from './profile-form/profile-form';
 
 /** The signed-in user's own account. */
 @Component({
+  host: { class: 'block max-w-160' },
   imports: [Avatar, DeleteAccount, EmailForm, PageHeader, PasswordForm, ProfileForm],
   selector: 'app-account',
-  styles: `
-    :host {
-      display: block;
-      max-width: 640px;
-    }
-
-    .person {
-      display: flex;
-      align-items: center;
-      gap: var(--app-space-md);
-      margin-block-end: var(--app-space-lg);
-    }
-
-    .text {
-      min-width: 0;
-      overflow-wrap: anywhere;
-    }
-
-    p {
-      margin: 0;
-      color: var(--mat-sys-on-surface-variant);
-    }
-
-    .name {
-      color: var(--mat-sys-on-surface);
-      font: var(--mat-sys-title-medium);
-    }
-  `,
   template: `
     <app-page-header heading="Account" />
     @if (user(); as user) {
-      <div class="person">
+      <div class="person flex items-center gap-4">
         <app-avatar [name]="user.name" />
-        <div class="text">
-          <p class="name">{{ user.name }}</p>
-          <p>{{ roleLabel() }}</p>
-          <p>
+        <div class="min-w-0 wrap-anywhere">
+          <p class="text-base font-medium">{{ user.name }}</p>
+          <p class="text-muted-foreground">{{ roleLabel() }}</p>
+          <p class="text-muted-foreground">
             Joined <time [attr.datetime]="user.createdAt">{{ formatDate(user.createdAt) }}</time>
           </p>
         </div>
