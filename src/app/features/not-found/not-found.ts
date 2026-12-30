@@ -1,29 +1,15 @@
 import { Component } from '@angular/core';
-import { MatButtonModule } from '@angular/material/button';
 import { RouterLink } from '@angular/router';
+import { HlmButton } from '@spartan-ng/helm/button';
 
 @Component({
-  imports: [MatButtonModule, RouterLink],
+  imports: [HlmButton, RouterLink],
   selector: 'app-not-found',
-  styles: `
-    main {
-      padding: var(--app-space-lg);
-    }
-
-    h1 {
-      margin: 0 0 var(--app-space-sm);
-      font: var(--mat-sys-headline-small);
-    }
-
-    p {
-      margin: 0 0 var(--app-space-lg);
-    }
-  `,
   template: `
-    <main>
-      <h1>Page not found</h1>
-      <p>The address may be mistyped, or the page may have moved.</p>
-      <a matButton="filled" routerLink="/">Go to home</a>
+    <main class="flex min-h-dvh flex-col items-center justify-center p-6 text-center">
+      <h1 class="text-2xl font-semibold tracking-tight">Page not found</h1>
+      <p class="mt-2 mb-6">The address may be mistyped, or the page may have moved.</p>
+      <a hlmBtn routerLink="/">Go to home</a>
     </main>
   `,
 })
