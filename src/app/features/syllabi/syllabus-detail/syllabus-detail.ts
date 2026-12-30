@@ -6,6 +6,7 @@ import { AuthService } from '../../../core/auth/auth.service';
 import { DEPARTMENT_LABELS, Syllabus } from '../../../core/models';
 import { NotifyService } from '../../../core/notify/notify.service';
 import { ConfirmService } from '../../../shared/confirm-dialog/confirm.service';
+import { DetailList } from '../../../shared/detail-list/detail-list';
 import { formatDateTime } from '../../../shared/format';
 import { LoadState } from '../../../shared/load-state/load-state';
 import { PageHeader } from '../../../shared/page-header/page-header';
@@ -20,6 +21,7 @@ import { StatusMenu } from './status-menu';
 
 @Component({
   imports: [
+    DetailList,
     HlmButton,
     LoadState,
     PageHeader,
@@ -30,7 +32,6 @@ import { StatusMenu } from './status-menu';
     SyllabusVersions,
   ],
   selector: 'app-syllabus-detail',
-  styleUrl: './syllabus-detail.scss',
   templateUrl: './syllabus-detail.html',
 })
 export class SyllabusDetail {
