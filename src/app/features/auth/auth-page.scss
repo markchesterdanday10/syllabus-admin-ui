@@ -1,4 +1,4 @@
-// Shared by the pages inside AuthLayout.
+// Shared by the pages inside AuthLayout that still use Material.
 
 :host {
   display: block;
@@ -27,7 +27,7 @@ form {
   margin-top: var(--app-space-lg);
 }
 
-a:not([matButton]) {
+a:not([class]) {
   color: var(--mat-sys-primary);
 }
 
