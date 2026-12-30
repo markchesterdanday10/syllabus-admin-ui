@@ -139,3 +139,12 @@
     visibility: hidden;
   }
 }
+
+/* Spartan fades most changes. Not for people who asked for less motion. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    transition-duration: 0s;
+  }
+}
