@@ -26,6 +26,7 @@ describe('App', () => {
         import('./layout/shell'),
         import('./features/auth/login/login'),
         import('./features/account/account'),
+        import('./features/dashboard/dashboard'),
         import('./features/faculty/faculty.routes'),
         import('./features/faculty/faculty-detail/faculty-detail'),
         import('./features/faculty/faculty-list/faculty-list'),
@@ -38,7 +39,6 @@ describe('App', () => {
         import('./features/syllabi/my-files/my-files'),
         import('./features/syllabi/syllabus-edit/syllabus-edit'),
         import('./features/syllabi/syllabus-new/syllabus-new'),
-        import('./features/placeholder/placeholder'),
       ]),
     30_000,
   );

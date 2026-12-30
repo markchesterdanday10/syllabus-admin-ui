@@ -1,18 +1,8 @@
 import { inject } from '@angular/core';
-import { Route, Routes } from '@angular/router';
+import { Routes } from '@angular/router';
 import { homePath, REVIEWER_ROLES } from './core/auth/access';
 import { roleGuard, signedInGuard, signedOutGuard } from './core/auth/auth.guards';
 import { AuthService } from './core/auth/auth.service';
-
-/** A page that is not built yet. */
-function placeholder(path: string, title: string): Route {
-  return {
-    path,
-    title,
-    data: { heading: title },
-    loadComponent: () => import('./features/placeholder/placeholder').then((m) => m.Placeholder),
-  };
-}
 
 /** Redirects are resolved before guards run, so this has to wait for the session itself. */
 async function redirectHome(): Promise<string> {
@@ -37,7 +27,11 @@ export const routes: Routes = [
         path: '',
         canActivate: [roleGuard(REVIEWER_ROLES)],
         children: [
-          placeholder('dashboard', 'Dashboard'),
+          {
+            path: 'dashboard',
+            title: 'Dashboard',
+            loadComponent: () => import('./features/dashboard/dashboard').then((m) => m.Dashboard),
+          },
           {
             path: 'syllabi',
             loadChildren: () =>
