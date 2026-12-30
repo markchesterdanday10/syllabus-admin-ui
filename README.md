@@ -28,10 +28,23 @@ These accounts exist only in the mock.
 | `pnpm start`        | Development server with the mock API            |
 | `pnpm build`        | Production build in `dist/`, without the mocks  |
 | `pnpm test`         | Unit tests (Vitest)                             |
+| `pnpm e2e`          | Browser tests (Playwright), see below           |
 | `pnpm lint`         | ESLint, including template accessibility checks |
 | `pnpm type-check`   | Type check without building                     |
-| `pnpm format`       | Format `src/` with Prettier                     |
+| `pnpm format`       | Format the code with Prettier                   |
 | `pnpm format:check` | Check formatting without changing files         |
+
+## Browser tests
+
+Install the test browser once, and again after Playwright is updated:
+
+```bash
+pnpm exec playwright install chromium --only-shell
+```
+
+`pnpm e2e` then runs the main tasks of each role and scans the pages with axe, on the mock API. It uses
+the app on port 4200, or starts it. To run some of the tests, add part of their name:
+`pnpm e2e -g "admin: /dashboard"`.
 
 ## Layout
 
@@ -42,6 +55,7 @@ These accounts exist only in the mock.
 - `src/mocks/`: the mock API, development only
 - `src/styles/`: Material theme and design tokens
 - `src/environments/`: settings per build
+- `e2e/`: browser tests
 - `docs/openapi.yaml`: the API contract that the mock follows and the backend will implement
 - `public-dev/`: files served in development only
 
