@@ -1,8 +1,9 @@
 import { Component, computed, inject, input, linkedSignal, untracked } from '@angular/core';
 import { FormField, SchemaPath, form, required, validate } from '@angular/forms/signals';
-import { MatFormFieldModule } from '@angular/material/form-field';
-import { MatInputModule } from '@angular/material/input';
 import { Router } from '@angular/router';
+import { HlmFieldImports } from '@spartan-ng/helm/field';
+import { HlmInput } from '@spartan-ng/helm/input';
+import { HlmTextarea } from '@spartan-ng/helm/textarea';
 import { Subject } from '../../../core/models';
 import { NotifyService } from '../../../core/notify/notify.service';
 import { FormActions } from '../../../shared/forms/form-actions';
@@ -12,16 +13,8 @@ import { SubjectsService } from '../subjects.service';
 
 /** Adds a subject, or edits the one it is given. */
 @Component({
-  imports: [FormActions, FormField, MatFormFieldModule, MatInputModule],
+  imports: [FormActions, FormField, HlmFieldImports, HlmInput, HlmTextarea],
   selector: 'app-subject-form',
-  styles: `
-    form {
-      display: flex;
-      flex-direction: column;
-      gap: var(--app-space-md);
-      max-width: 640px;
-    }
-  `,
   templateUrl: './subject-form.html',
 })
 export class SubjectForm {
@@ -52,6 +45,11 @@ export class SubjectForm {
     },
     { name: 'subject' },
   );
+  /** The hint makes room for the error. */
+  protected readonly showsUnitsError = computed(() => {
+    const field = this.form.creditUnits();
+    return field.touched() && field.invalid();
+  });
 
   protected async submit(event: Event): Promise<void> {
     event.preventDefault();
