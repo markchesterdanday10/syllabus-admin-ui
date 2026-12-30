@@ -7,8 +7,8 @@ For AI assistants. Holds only what the code does not make obvious. Not repeated 
 ## Status (2026-12-30)
 
 - Rebuild of a React + Firebase admin panel. Frontend first, on a mock API; the Express backend comes later in its own repo.
-- Done: 1 foundation, 2 shell and login, 3 shared pieces, 4 subjects and school years, 5 syllabi and My files, 6 faculty and account, 7 dashboard and notifications.
-- Next: 8 Playwright per role and AXE in CI.
+- Done: 1 foundation, 2 shell and login, 3 shared pieces, 4 subjects and school years, 5 syllabi and My files, 6 faculty and account, 7 dashboard and notifications, 8 browser tests per role and AXE in CI.
+- The frontend roadmap is complete.
 - Separate later sessions: file upload, preview and download, and avatars (people show as initials). Backend and migration of the old data.
 
 ## Decisions
@@ -44,6 +44,7 @@ For AI assistants. Holds only what the code does not make obvious. Not repeated 
 - **Forms:** signal forms with `submitForm` (puts API `fieldErrors` on their fields), `rules.ts`, `FormActions`, `PasswordField`.
 - **Pages:** `PageHeader` (the only h1), `LoadState`, `ConfirmService`, `NotifyService`, `Avatar`, `StatusChip`, `format.ts`.
 - **Charts:** `ChartCard` in `features/dashboard/` shows counts as bars and as a table. Never ship a chart without its table, because the canvas is hidden from screen readers.
+- **Browser tests:** `e2e/fixtures.ts` (`openAs`, `field`, `choose`, `expectMessage`). Add every new page to the list in `e2e/accessibility.spec.ts`.
 - **Specs:** `shared/forms/testing.ts` (`openFormPage`, `apiFailure`), `layout/test-user.ts`, `features/syllabi/testing.ts`, `mocks/testing.ts`, `stubCanvas` for charts.
 
 ## Traps
@@ -66,6 +67,6 @@ For AI assistants. Holds only what the code does not make obvious. Not repeated 
 - Plan first, then build. Atomic commits: each one builds and passes its tests. Messages like `feat(faculty): add faculty list`, without attribution or co-author lines.
 - Branch from `master` and open a pull request. Commit, push or merge only when the owner asks.
 - UI text is plain English in sentence case. Comments only say why.
-- **Before a pull request:** `pnpm lint`, `pnpm format:check`, `pnpm type-check`, `pnpm build`, `pnpm test --watch=false`. CI runs all but `format:check` and `type-check`.
+- **Before a pull request:** `pnpm lint`, `pnpm format:check`, `pnpm type-check`, `pnpm build`, `pnpm test --watch=false`, `pnpm e2e`. CI runs all but `format:check` and `type-check`.
 - **One spec:** `pnpm ng test --watch=false --include='src/app/features/faculty/**/*.spec.ts'`
-- UI changes are also checked in a browser: every role, light and dark, 320px wide, AXE clean.
+- UI changes are also looked at in a browser. `pnpm e2e` covers roles, light and dark, 320px and AXE, but not whether it looks right.
