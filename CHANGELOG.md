@@ -3,6 +3,17 @@
 Every merge into `master`, newest first. The release workflow writes this file, and `RELEASE.md`
 explains how. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.2.2](https://github.com/markchesterdanday10/syllabus-admin-ui/compare/v0.2.1...v0.2.2) - 2026-12-30
+
+**Merged [#13](https://github.com/markchesterdanday10/syllabus-admin-ui/pull/13):** ci: record every merge into master in the changelog\
+Branch `ci/changelog` · Commit [`9f07383`](https://github.com/markchesterdanday10/syllabus-admin-ui/commit/9f07383f8189017aa7e90a1fe4592ff61bddd63eb8c941fb54d9bde7f593a36b) · Author [@markchesterdanday10](https://github.com/markchesterdanday10)
+
+### Changed
+
+- add a script that describes a version for the changelog ([`b38c900`](https://github.com/markchesterdanday10/syllabus-admin-ui/commit/b38c9003176919eedad38a6ad1a1e29eeb5fe9b638744d09ee0837f54ef2ff16))
+- add a changelog of the versions so far ([`054ec30`](https://github.com/markchesterdanday10/syllabus-admin-ui/commit/054ec30dcc10777c48fe52302cb35226638bcce562cf99488e9757eeb3b9170e))
+- record every merge into master in the changelog ([`9f07383`](https://github.com/markchesterdanday10/syllabus-admin-ui/commit/9f07383f8189017aa7e90a1fe4592ff61bddd63eb8c941fb54d9bde7f593a36b))
+
 ## [0.2.1](https://github.com/markchesterdanday10/syllabus-admin-ui/compare/v0.2.0...v0.2.1) - 2026-12-30
 
 **Merged [#12](https://github.com/markchesterdanday10/syllabus-admin-ui/pull/12):** conf(spartan-ui): Added spartan config, CLAUDE and mcp server\
