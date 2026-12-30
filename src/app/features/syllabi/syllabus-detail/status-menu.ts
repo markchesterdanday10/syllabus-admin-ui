@@ -1,8 +1,9 @@
 import { Component, DestroyRef, inject, input, output, signal } from '@angular/core';
-import { MatButtonModule } from '@angular/material/button';
-import { MatIconModule } from '@angular/material/icon';
-import { MatMenuModule } from '@angular/material/menu';
-import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { NgIcon, provideIcons } from '@ng-icons/core';
+import { lucideChevronDown } from '@ng-icons/lucide';
+import { HlmButton } from '@spartan-ng/helm/button';
+import { HlmDropdownMenuImports } from '@spartan-ng/helm/dropdown-menu';
+import { HlmSpinner } from '@spartan-ng/helm/spinner';
 import {
   SYLLABUS_STATUSES,
   SYLLABUS_STATUS_LABELS,
@@ -14,45 +15,42 @@ import { SyllabiService } from '../syllabi.service';
 
 /** For reviewers. Choosing a status saves it at once. */
 @Component({
-  imports: [MatButtonModule, MatIconModule, MatMenuModule, MatProgressSpinnerModule],
+  imports: [HlmButton, HlmDropdownMenuImports, HlmSpinner, NgIcon],
+  providers: [provideIcons({ lucideChevronDown })],
   selector: 'app-status-menu',
   template: `
-    <!-- While saving it stays focusable, and the menu does not open. -->
+    <!-- While saving it stays focusable. It has no menu then, because a menu ignores aria-disabled. -->
     <button
-      matButton="outlined"
+      hlmBtn
+      variant="outline"
       type="button"
-      disabledInteractive
-      [disabled]="saving()"
-      [showProgress]="saving()"
-      [matMenuTriggerFor]="menu"
+      align="end"
+      [attr.aria-disabled]="saving() || null"
+      [hlmDropdownMenuTrigger]="saving() ? null : menu"
     >
       Set status
-      <mat-icon iconPositionEnd>arrow_drop_down</mat-icon>
       @if (saving()) {
-        <mat-progress-spinner
-          progressIndicator
-          mode="indeterminate"
-          diameter="20"
-          aria-label="Please wait"
-        />
+        <hlm-spinner aria-label="Please wait" data-icon="inline-end" />
+      } @else {
+        <ng-icon name="lucideChevronDown" data-icon="inline-end" />
       }
     </button>
-    <mat-menu #menu="matMenu" aria-label="Status">
-      @for (status of statuses; track status) {
-        <button
-          mat-menu-item
-          role="menuitemradio"
-          type="button"
-          [attr.aria-checked]="status === syllabus().status"
-          (click)="choose(status)"
-        >
-          <mat-icon>
-            {{ status === syllabus().status ? 'radio_button_checked' : 'radio_button_unchecked' }}
-          </mat-icon>
-          <span>{{ labels[status] }}</span>
-        </button>
-      }
-    </mat-menu>
+    <ng-template #menu>
+      <hlm-dropdown-menu aria-label="Status">
+        @for (status of statuses; track status) {
+          <button
+            hlmDropdownMenuRadio
+            type="button"
+            [checked]="status === syllabus().status"
+            [keepOpen]="false"
+            (triggered)="choose(status)"
+          >
+            {{ labels[status] }}
+            <hlm-dropdown-menu-radio-indicator />
+          </button>
+        }
+      </hlm-dropdown-menu>
+    </ng-template>
   `,
 })
 export class StatusMenu {
