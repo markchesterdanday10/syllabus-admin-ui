@@ -171,7 +171,7 @@ async function changeSystemTheme(page: Page, colorScheme: 'light' | 'dark'): Pro
 
 async function expectNoViolations(page: Page, { overlay = false } = {}): Promise<void> {
   const scan = new AxeBuilder({ page });
-  // Material puts menus and dialogs outside the landmarks. That is a best practice, not WCAG.
+  // Menus and dialogs open outside the landmarks. Staying inside is a best practice, not WCAG.
   const { violations } = await (overlay ? scan.disableRules('region') : scan).analyze();
   const summary = violations.map(({ id, nodes }) => ({ id, html: nodes.map(({ html }) => html) }));
   expect(summary).toEqual([]);
