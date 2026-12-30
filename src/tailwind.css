@@ -110,3 +110,14 @@
 :where([role^='menuitem']):focus-visible {
   outline-offset: -2px;
 }
+
+/* Invisible for a moment, so that something that loads quickly does not flash a spinner. */
+@utility appear-late {
+  animation: appear-late 0s 250ms backwards;
+}
+
+@keyframes appear-late {
+  from {
+    visibility: hidden;
+  }
+}
