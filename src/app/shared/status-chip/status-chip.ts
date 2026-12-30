@@ -3,19 +3,11 @@ import { SYLLABUS_STATUS_LABELS, SyllabusStatus } from '../../core/models';
 
 @Component({
   host: {
+    class: 'inline-flex rounded-full px-2 py-0.5 text-xs font-medium whitespace-nowrap',
     '[style.background]': 'token("background")',
     '[style.color]': 'token("text")',
   },
   selector: 'app-status-chip',
-  styles: `
-    :host {
-      display: inline-block;
-      padding: 2px var(--app-space-sm);
-      border-radius: var(--mat-sys-corner-extra-small);
-      font: var(--mat-sys-label-medium);
-      white-space: nowrap;
-    }
-  `,
   template: `{{ label() }}`,
 })
 export class StatusChip {
