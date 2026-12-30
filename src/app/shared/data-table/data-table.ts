@@ -14,7 +14,6 @@ import {
 } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { MatButtonModule } from '@angular/material/button';
-import { MatPaginatorModule, PageEvent } from '@angular/material/paginator';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { NgIcon, provideIcons } from '@ng-icons/core';
@@ -25,6 +24,7 @@ import { LoadState } from '../load-state/load-state';
 import { TableCell } from './table-cell';
 import { TableExport } from './table-export';
 import { TableFilterSelect } from './table-filter';
+import { TablePager } from './table-pager';
 import { readUrl, toUrl } from './table-params';
 import { TableSearch } from './table-search';
 import { TableConfig, TableQuery } from './table.model';
@@ -52,13 +52,13 @@ interface Loaded<T> extends Page<T> {
     HlmButton,
     LoadState,
     MatButtonModule,
-    MatPaginatorModule,
     MatProgressBarModule,
     NgIcon,
     NgTemplateOutlet,
     RouterLink,
     TableExport,
     TableFilterSelect,
+    TablePager,
     TableSearch,
   ],
   providers: [provideIcons({ lucideArrowDown, lucideArrowUp, lucideArrowUpDown })],
@@ -146,7 +146,6 @@ export class DataTable<T> {
   protected readonly customCells = computed(
     () => new Map(this.cells().map((cell) => [cell.key(), cell.template])),
   );
-  protected readonly pageSizes = [10, 25, 50];
 
   constructor() {
     // Rows can disappear, for example when the only one on the last page is deleted.
@@ -185,10 +184,6 @@ export class DataTable<T> {
     this.change({ sort, direction: this.sorted(sort) === 'ascending' ? 'desc' : 'asc' });
   }
 
-  protected changePage({ pageIndex, pageSize }: PageEvent): void {
-    this.change(pageSize === this.query().pageSize ? { page: pageIndex + 1 } : { pageSize });
-  }
-
   protected clear(): void {
     // The button is about to disappear, which would drop the focus.
     const search = this.search();
@@ -201,7 +196,7 @@ export class DataTable<T> {
   }
 
   /** Goes back to page 1 unless a page is given. */
-  private change(changes: Partial<TableQuery>, { replaceUrl = false } = {}): void {
+  protected change(changes: Partial<TableQuery>, { replaceUrl = false } = {}): void {
     if (this.isLeaving()) {
       return;
     }

@@ -1,13 +1,5 @@
-@use '@angular/material' as mat;
-
 :host {
   display: block;
-
-  @include mat.paginator-overrides(
-    (
-      container-background-color: transparent,
-    )
-  );
 }
 
 .toolbar {
@@ -100,11 +92,6 @@ a {
     outline: 2px solid var(--mat-sys-primary);
     outline-offset: 2px;
   }
-}
-
-mat-paginator {
-  padding-block: 4px;
-  border-block-start: 1px solid var(--mat-sys-outline-variant);
 }
 
 .empty,

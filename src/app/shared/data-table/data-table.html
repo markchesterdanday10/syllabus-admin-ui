@@ -105,15 +105,16 @@
   }
 
   <!-- Announces the number of results, so it stays on the page once there are any to count. -->
-  @if (total() !== undefined) {
-    <mat-paginator
-      showFirstLastButtons
+  @let count = total();
+  @if (count !== undefined) {
+    <app-table-pager
+      class="border-t p-2"
       [attr.aria-label]="label() + ' pages'"
-      [length]="total()"
-      [pageIndex]="query().page - 1"
+      [page]="query().page"
       [pageSize]="query().pageSize"
-      [pageSizeOptions]="pageSizes"
-      (page)="changePage($event)"
+      [total]="count"
+      (pageChange)="change({ page: $event })"
+      (pageSizeChange)="change({ pageSize: $event })"
     />
   }
 </div>
