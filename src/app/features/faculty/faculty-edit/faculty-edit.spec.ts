@@ -1,15 +1,12 @@
-import { TestbedHarnessEnvironment } from '@angular/cdk/testing/testbed';
 import { signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { MatFormFieldHarness } from '@angular/material/form-field/testing';
-import { MatDialog } from '@angular/material/dialog';
-import { MatSelectHarness } from '@angular/material/select/testing';
 import { Router, provideRouter } from '@angular/router';
 import { AuthService } from '../../../core/auth/auth.service';
 import { Role, UpdateUserRequest, User } from '../../../core/models';
 import { NotifyService } from '../../../core/notify/notify.service';
 import { testUser } from '../../../layout/test-user';
 import { FormPage, apiFailure } from '../../../shared/forms/testing';
+import { findDialog, openDialog, press, textOf } from '../../../shared/testing';
 import { FacultyService } from '../faculty.service';
 import { FacultyEdit } from './faculty-edit';
 import { FacultyForm } from './faculty-form';
@@ -59,20 +56,13 @@ describe('FacultyEdit', () => {
 
   const currentUrl = () => TestBed.inject(Router).url;
 
-  async function chosen(label: string): Promise<string | undefined> {
-    const field = await TestbedHarnessEnvironment.loader(fixture).getHarness(
-      MatFormFieldHarness.with({ floatingLabelText: label }),
-    );
-    return (await field.getControl(MatSelectHarness))?.getValueText();
-  }
-
   it('starts with the saved values, and shows the email as text', async () => {
     expect(await page.value('Employee ID')).toBe('2020-0001');
     expect(await page.value('Full name')).toBe('Name of u2');
-    expect(await chosen('Department')).toBe('Web and Mobile Application Development');
-    expect(await chosen('Role')).toBe('Faculty');
+    expect(await page.value('Department')).toBe('Web and Mobile Application Development');
+    expect(await page.value('Role')).toBe('Faculty');
     expect(page.element.querySelector('dl')?.textContent).toContain('juan@example.com');
-    expect(page.element.querySelectorAll('input')).toHaveLength(2);
+    expect(page.labels()).toEqual(['Employee ID', 'Full name', 'Department', 'Role']);
   });
 
   it('saves the changes and opens the person', async () => {
@@ -171,28 +161,12 @@ describe('FacultyEdit', () => {
 
   describe('for the signed-in administrator', () => {
     beforeEach(() => fixture.componentRef.setInput('id', 'me'));
-    afterEach(() => TestBed.inject(MatDialog).closeAll());
-
-    const findDialog = () => document.querySelector('mat-dialog-container');
 
     /** Submits, and waits for the question. */
-    async function submitAndFindDialog(): Promise<Element> {
+    async function submitAndFindDialog(): Promise<HTMLElement> {
       await page.settle();
       page.submitButton.click();
-      return vi.waitFor(() => {
-        const dialog = findDialog();
-        if (!dialog) {
-          throw new Error('No dialog is open.');
-        }
-        return dialog;
-      });
-    }
-
-    function press(dialog: Element, label: string): void {
-      const buttons = [...dialog.querySelectorAll('button')];
-      const button = buttons.find(({ textContent }) => textContent.trim() === label);
-      expect(button, label).toBeDefined();
-      button?.click();
+      return vi.waitFor(openDialog);
     }
 
     it('saves other changes and opens their own page', async () => {
@@ -211,7 +185,7 @@ describe('FacultyEdit', () => {
       async (label, role, loss, url) => {
         await page.choose('Role', label);
         const dialog = await submitAndFindDialog();
-        expect(dialog.textContent).toContain(loss);
+        expect(textOf(dialog)).toContain(loss);
         expect(update).not.toHaveBeenCalled();
         press(dialog, 'Give up role');
 
@@ -230,7 +204,7 @@ describe('FacultyEdit', () => {
       await page.settle();
       expect(update).not.toHaveBeenCalled();
       expect(await page.value('Full name')).toBe('Typed');
-      expect(await chosen('Role')).toBe('Faculty');
+      expect(await page.value('Role')).toBe('Faculty');
     });
 
     it('shows a refused role on its field after the dialog has closed', async () => {

@@ -55,7 +55,7 @@ describe('FacultyDetail', () => {
 
     expect(get).toHaveBeenCalledExactlyOnceWith('u3');
     expect(texts('h1')).toEqual(['Sam Torres']);
-    expect(texts('.person app-avatar')).toEqual(['ST']);
+    expect(texts('app-avatar')).toEqual(['ST']);
     expect(texts('dt')).toEqual(['Employee ID', 'Email', 'Department', 'Role', 'Date joined']);
     expect(texts('dd')).toEqual([
       'E-3',
@@ -64,7 +64,7 @@ describe('FacultyDetail', () => {
       'Faculty',
       'Jan 1, 2026',
     ]);
-    expect(page().querySelector('a.back')?.getAttribute('href')).toBe('/faculty');
+    expect(page().querySelector('app-page-header a')?.getAttribute('href')).toBe('/faculty');
   });
 
   it('shows what the person typed as text', async () => {
@@ -103,7 +103,7 @@ describe('FacultyDetail', () => {
     listSyllabi.mockResolvedValue(pageOf());
     await open();
 
-    expect(texts('.empty')).toEqual(['No syllabi by this person yet.']);
+    expect(texts('[role=status] p')).toEqual(['No syllabi by this person yet.']);
   });
 
   it.each<[Role, string[]]>([

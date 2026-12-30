@@ -4,6 +4,7 @@ import { Page, Role, User } from '../../../core/models';
 import { testUser } from '../../../layout/test-user';
 import { TableQuery } from '../../../shared/data-table/table.model';
 import { FormPage, openFormPage } from '../../../shared/forms/testing';
+import { findButton } from '../../../shared/testing';
 import { FacultyService } from '../faculty.service';
 import { FacultyList } from './faculty-list';
 
@@ -24,7 +25,9 @@ describe('FacultyList', () => {
 
   const texts = (selector: string) =>
     [...page.element.querySelectorAll(selector)].map(({ textContent }) => textContent.trim());
-  const canExport = () => texts('button').some((name) => name.includes('Export'));
+  /** The labels between the search box and the page size. */
+  const filters = () => page.labels().slice(1, -1);
+  const canExport = () => findButton(page.element, 'Export CSV') !== undefined;
 
   it('lists people by name, each linking to their page', async () => {
     const joined = '2026-01-01T12:00:00.000Z';
@@ -60,7 +63,7 @@ describe('FacultyList', () => {
   it('sorts by everything but the email', async () => {
     await open('administrator');
 
-    expect(texts('th.mat-sort-header')).toEqual([
+    expect(texts('th[aria-sort]')).toEqual([
       'Name',
       'Employee ID',
       'Department',
@@ -71,7 +74,7 @@ describe('FacultyList', () => {
 
   it('lets administrators export, and filter by department and role', async () => {
     await open('administrator', testUser());
-    expect(texts('mat-form-field.filter mat-label')).toEqual(['Department', 'Role']);
+    expect(filters()).toEqual(['Department', 'Role']);
     expect(canExport()).toBe(true);
 
     await page.choose('Department', 'Business Analytics');
@@ -88,7 +91,7 @@ describe('FacultyList', () => {
   it('only lets area chairs filter by role', async () => {
     await open('area-chair', testUser());
 
-    expect(texts('mat-form-field.filter mat-label')).toEqual(['Role']);
+    expect(filters()).toEqual(['Role']);
     expect(canExport()).toBe(false);
   });
 });
