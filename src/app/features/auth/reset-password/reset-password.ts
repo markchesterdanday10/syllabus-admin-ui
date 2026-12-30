@@ -9,8 +9,8 @@ import {
   viewChild,
 } from '@angular/core';
 import { FormField, form } from '@angular/forms/signals';
-import { MatButtonModule } from '@angular/material/button';
 import { Router, RouterLink } from '@angular/router';
+import { HlmButton } from '@spartan-ng/helm/button';
 import { AuthService } from '../../../core/auth/auth.service';
 import { toApiError } from '../../../core/http/api-error';
 import { NotifyService } from '../../../core/notify/notify.service';
@@ -24,7 +24,7 @@ import { submitForm } from '../../../shared/forms/submit-form';
 import { PasswordField } from '../../../shared/password-field/password-field';
 
 @Component({
-  imports: [FormField, MatButtonModule, PasswordField, RouterLink, SubmitButton],
+  imports: [FormField, HlmButton, PasswordField, RouterLink, SubmitButton],
   selector: 'app-reset-password',
   styleUrl: '../auth-page.scss',
   template: `
@@ -51,7 +51,7 @@ import { PasswordField } from '../../../shared/password-field/password-field';
       <h1 #linkProblem tabindex="-1">This link does not work</h1>
       <p>The password reset link is incomplete or has expired. Request a new one to continue.</p>
       <p class="action">
-        <a matButton="filled" routerLink="/forgot-password">Request a new link</a>
+        <a hlmBtn routerLink="/forgot-password">Request a new link</a>
       </p>
     }
 
