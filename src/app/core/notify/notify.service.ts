@@ -1,19 +1,26 @@
-import { Service, inject } from '@angular/core';
-import { MatSnackBar } from '@angular/material/snack-bar';
+import { Service, signal } from '@angular/core';
 import { toApiError } from '../http/api-error';
 
-/** Short messages at the bottom of the screen. */
+export interface Message {
+  text: string;
+  isError: boolean;
+}
+
+/** Short messages at the bottom of the screen, one at a time. The `Messages` component shows them. */
 @Service()
 export class NotifyService {
-  private readonly snackBar = inject(MatSnackBar);
+  private readonly messageState = signal<Message | null>(null);
 
-  success(message: string): void {
-    this.snackBar.open(message, undefined, { duration: 5000 });
+  /** The latest one, also after it has left the screen. */
+  readonly message = this.messageState.asReadonly();
+
+  success(text: string): void {
+    this.messageState.set({ text, isError: false });
   }
 
   /** Stays until dismissed or replaced, and is announced to screen readers immediately. */
-  error(message: string): void {
-    this.snackBar.open(message, 'Dismiss', { politeness: 'assertive' });
+  error(text: string): void {
+    this.messageState.set({ text, isError: true });
   }
 
   /** For a failed API call. An ended session is skipped: the interceptor already reports it. */

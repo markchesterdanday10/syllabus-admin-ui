@@ -1,5 +1,5 @@
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
-import { TestBed } from '@angular/core/testing';
+import { DeferBlockBehavior, TestBed } from '@angular/core/testing';
 import { MatIconRegistry } from '@angular/material/icon';
 import { Router } from '@angular/router';
 import { App } from './app';
@@ -45,6 +45,8 @@ describe('App', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
+      // Leaves out the messages, which have their own spec.
+      deferBlockBehavior: DeferBlockBehavior.Manual,
       providers: [...appConfig.providers, provideHttpClientTesting()],
     });
   });
