@@ -9,6 +9,7 @@ For AI assistants. Holds only what the code does not make obvious. Not repeated 
 - Rebuild of a React + Firebase admin panel. It runs on a mock API while the Express backend is built in the `syllabus-admin-api` repo.
 - Done: 1 foundation, 2 shell and login, 3 shared pieces, 4 subjects and school years, 5 syllabi and My files, 6 faculty and account, 7 dashboard and notifications, 8 browser tests per role and AXE in CI.
 - The frontend roadmap is complete.
+- In progress on `feat/spartan-ui`: replacing Angular Material with spartan/ui. The foundation is done, but no page uses it yet.
 - Separate later sessions: file upload, preview and download, and avatars (people show as initials).
 
 ## Decisions
@@ -16,6 +17,7 @@ For AI assistants. Holds only what the code does not make obvious. Not repeated 
 - Signup is open to anyone and always creates a faculty account. To be revisited.
 - Login is an httpOnly cookie plus an XSRF token. Never keep anything sensitive in localStorage.
 - State is signals in services and components. No NgRx.
+- Spartan/ui replaces Angular Material: `mira` style, neutral greys with the app's blue, Lucide icons, Open Sans. Pages may look mixed until it is done.
 - `src/app/core/models/` is the source of truth for data shapes; `docs/openapi.yaml` and `src/mocks/` must match it. Change all three together.
 - Seed data is made up. Never commit real records. The backend's `src/testing/seed.ts` holds the same records: change both together.
 - Syllabus status will later follow from criteria instead of being set by hand. Until then, keep the manual status as it is.
@@ -49,8 +51,11 @@ For AI assistants. Holds only what the code does not make obvious. Not repeated 
 
 ## Traps
 
-- **Bundle:** the first download is about 491 kB and warns at 500 kB. Once any lazy page uses an Angular package file, all of it lands in the main chunk. Avoid `MatTableModule`, `DatePipe` and `formatDate`; keep `chart.js` inside the dashboard page.
+- **Bundle:** the first download is about 555 kB while Material and spartan are both in, and was 491 kB before. It warns at 500 kB. Once any lazy page uses an Angular package file, all of it lands in the main chunk. Avoid `MatTableModule`, `DatePipe` and `formatDate`; keep `chart.js` inside the dashboard page.
 - Reading `.value()` of a failed `resource()` throws. Check `hasValue()` first.
+- Spartan's components are copied into `libs/ui` and are ours to edit. Add only the ones in use with `pnpm ng g @spartan-ng/cli:ui <name>`, because Tailwind puts the classes of all of them in the first download.
+- Styles in components win over Tailwind classes, whatever their specificity. Remove the old styles of an element when it gets classes.
+- A text link must not have a class: `src/tailwind.css` underlines `a:not([class])` only.
 - `ConfirmService` reports a failed `action` itself. To show the error on a field, see `delete-account.ts`.
 - Services must not cache user data, or it survives logout.
 - `Router` redirects run before guards, so they must wait for `AuthService.loadSession()`.

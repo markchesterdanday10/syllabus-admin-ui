@@ -54,6 +54,8 @@ the app on port 4200, or starts it. To run some of the tests, add part of their 
 - `src/app/features/`: one lazy-loaded folder per feature
 - `src/mocks/`: the mock API, development only
 - `src/styles/`: Material theme and design tokens
+- `src/tailwind.css`: Tailwind and the spartan theme, which are replacing Material
+- `libs/ui/`: spartan components, copied here by its CLI
 - `src/environments/`: settings per build
 - `e2e/`: browser tests
 - `docs/openapi.yaml`: the API contract that the mock follows and the backend will implement
