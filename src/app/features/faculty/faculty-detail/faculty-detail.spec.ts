@@ -1,6 +1,5 @@
 import { signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { MATERIAL_ANIMATIONS } from '@angular/material/core';
 import { provideRouter, withComponentInputBinding } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { AuthService } from '../../../core/auth/auth.service';
@@ -38,7 +37,6 @@ describe('FacultyDetail', () => {
           [{ path: 'faculty/:id', component: FacultyDetail }],
           withComponentInputBinding(),
         ),
-        { provide: MATERIAL_ANIMATIONS, useValue: { animationsDisabled: true } },
         { provide: AuthService, useValue: { user: signal<User | null>(testUser({ role })) } },
         { provide: FacultyService, useValue: { get, listSyllabi } },
       ],

@@ -1,7 +1,6 @@
 import { TestbedHarnessEnvironment } from '@angular/cdk/testing/testbed';
 import { Component } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { MATERIAL_ANIMATIONS } from '@angular/material/core';
 import { MatMenuHarness } from '@angular/material/menu/testing';
 import { Router, provideRouter } from '@angular/router';
 import { AppNotification } from '../core/models';
@@ -35,7 +34,6 @@ describe('NotificationsMenu', () => {
     TestBed.configureTestingModule({
       providers: [
         provideRouter([{ path: '**', component: Page }]),
-        { provide: MATERIAL_ANIMATIONS, useValue: { animationsDisabled: true } },
         { provide: NotificationsService, useValue: service },
         { provide: NotifyService, useValue: notify },
       ],

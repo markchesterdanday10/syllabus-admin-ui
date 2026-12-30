@@ -4,7 +4,6 @@ import { TestbedHarnessEnvironment } from '@angular/cdk/testing/testbed';
 import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { MatButtonHarness } from '@angular/material/button/testing';
-import { MATERIAL_ANIMATIONS } from '@angular/material/core';
 import { MatSidenavHarness } from '@angular/material/sidenav/testing';
 import { provideRouter } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
@@ -35,7 +34,6 @@ describe('Shell', () => {
           { path: 'login', component: LoginPage },
           { path: '', component: Shell, children: [{ path: '**', component: Page }] },
         ]),
-        { provide: MATERIAL_ANIMATIONS, useValue: { animationsDisabled: true } },
         { provide: BreakpointObserver, useValue: { observe: () => wide } },
         { provide: AuthService, useValue: { user } },
         { provide: NotificationsService, useValue: { list: () => Promise.resolve([]) } },

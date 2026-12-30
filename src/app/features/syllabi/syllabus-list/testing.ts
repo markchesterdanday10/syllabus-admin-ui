@@ -1,6 +1,5 @@
 import { WritableSignal, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { MATERIAL_ANIMATIONS } from '@angular/material/core';
 import { provideRouter, withComponentInputBinding } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { AuthService } from '../../../core/auth/auth.service';
@@ -48,7 +47,6 @@ export async function openList(
         ],
         withComponentInputBinding(),
       ),
-      { provide: MATERIAL_ANIMATIONS, useValue: { animationsDisabled: true } },
       { provide: AuthService, useValue: { user: signedIn } },
       { provide: SyllabiService, useValue: { list: api.list } },
       { provide: SchoolYearsService, useValue: { listAll: api.schoolYears } },
