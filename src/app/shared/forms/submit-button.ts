@@ -1,37 +1,18 @@
 import { Component, input } from '@angular/core';
-import { MatButtonModule } from '@angular/material/button';
-import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { HlmButton } from '@spartan-ng/helm/button';
+import { HlmSpinner } from '@spartan-ng/helm/spinner';
 
 /** Full-width submit button. While pending it stays focusable, so keyboard users keep their place. */
 @Component({
-  imports: [MatButtonModule, MatProgressSpinnerModule],
+  host: { class: 'block' },
+  imports: [HlmButton, HlmSpinner],
   selector: 'app-submit-button',
-  styles: `
-    :host {
-      display: block;
-    }
-
-    button {
-      width: 100%;
-    }
-  `,
   template: `
-    <button
-      matButton="filled"
-      type="submit"
-      disabledInteractive
-      [disabled]="pending()"
-      [showProgress]="pending()"
-    >
-      <ng-content />
+    <button hlmBtn class="w-full" type="submit" [attr.aria-disabled]="pending() || null">
       @if (pending()) {
-        <mat-progress-spinner
-          progressIndicator
-          mode="indeterminate"
-          diameter="20"
-          aria-label="Please wait"
-        />
+        <hlm-spinner aria-label="Please wait" data-icon="inline-start" />
       }
+      <ng-content />
     </button>
   `,
 })
