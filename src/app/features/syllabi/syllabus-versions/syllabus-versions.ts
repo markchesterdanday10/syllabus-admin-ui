@@ -1,4 +1,5 @@
 import { Component, computed, inject, input, resource } from '@angular/core';
+import { DetailList } from '../../../shared/detail-list/detail-list';
 import { formatDate } from '../../../shared/format';
 import { LoadState } from '../../../shared/load-state/load-state';
 import { StatusChip } from '../../../shared/status-chip/status-chip';
@@ -6,76 +7,24 @@ import { SyllabiService } from '../syllabi.service';
 
 /** What a syllabus looked like before each edit, newest first. */
 @Component({
-  imports: [LoadState, StatusChip],
+  host: { class: 'block max-w-160' },
+  imports: [DetailList, LoadState, StatusChip],
   selector: 'app-syllabus-versions',
-  styles: `
-    :host {
-      display: block;
-    }
-
-    h2 {
-      margin: 0 0 var(--app-space-md);
-      font: var(--mat-sys-title-large);
-    }
-
-    details {
-      border-block-start: 1px solid var(--mat-sys-outline-variant);
-      overflow-wrap: anywhere;
-    }
-
-    summary {
-      padding-block: 12px;
-      border-radius: var(--mat-sys-corner-extra-small);
-      font: var(--mat-sys-title-small);
-      cursor: pointer;
-
-      &:focus-visible {
-        outline: 2px solid var(--mat-sys-primary);
-        outline-offset: -2px;
-      }
-    }
-
-    dl {
-      display: grid;
-      gap: var(--app-space-md);
-      margin: 0;
-      padding-block: var(--app-space-sm) var(--app-space-lg);
-    }
-
-    dt {
-      color: var(--mat-sys-on-surface-variant);
-      font: var(--mat-sys-label-large);
-    }
-
-    dd {
-      margin: 0;
-      font: var(--mat-sys-body-large);
-    }
-
-    .description {
-      white-space: pre-wrap;
-    }
-
-    .empty {
-      margin: 0;
-      color: var(--mat-sys-on-surface-variant);
-    }
-  `,
   template: `
-    <h2>Past versions</h2>
+    <h2 class="mt-8 mb-3 text-base font-semibold">Past versions</h2>
     <app-load-state
       [loading]="versions.isLoading()"
       [error]="versions.error()"
       (retry)="versions.reload()"
     />
     @for (version of loaded(); track version.id) {
-      <details>
-        <summary>
+      <details class="border-t">
+        <summary class="cursor-pointer py-3 font-medium wrap-anywhere">
           Version {{ version.version }}, replaced
           <time [attr.datetime]="version.replacedAt">{{ formatDate(version.replacedAt) }}</time> by
           {{ version.replacedBy.name }}
         </summary>
-        <dl>
+        <dl appDetailList class="pt-2 pb-6">
           <div>
             <dt>Title</dt>
             <dd>{{ version.title }}</dd>
@@ -98,15 +47,17 @@ import { SyllabiService } from '../syllabi.service';
               <dd>{{ file.name }}</dd>
             </div>
           }
-          <div>
+          <div class="col-span-full">
             <dt>Description</dt>
-            <dd class="description">{{ version.description }}</dd>
+            <dd class="whitespace-pre-wrap">{{ version.description }}</dd>
           </div>
         </dl>
       </details>
     } @empty {
       @if (loaded()) {
-        <p class="empty">No past versions. Each edit will keep the previous version here.</p>
+        <p class="text-muted-foreground">
+          No past versions. Each edit will keep the previous version here.
+        </p>
       }
     }
   `,
