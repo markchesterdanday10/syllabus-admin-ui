@@ -3,6 +3,20 @@
 Every merge into `master`, newest first. The release workflow writes this file, and `RELEASE.md`
 explains how. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.2.3](https://github.com/markchesterdanday10/syllabus-admin-ui/compare/v0.2.2...v0.2.3) - 2026-12-30
+
+**Merged [#14](https://github.com/markchesterdanday10/syllabus-admin-ui/pull/14):** fix(deps): fix all known vulnerabilities in packages\
+Branch `fix/dependabot-alerts` · Commit [`ed6ff74`](https://github.com/markchesterdanday10/syllabus-admin-ui/commit/ed6ff74cd255e0a2fed761d017f2193309b629c729a010564580e041b033e58c) · Author [@markchesterdanday10](https://github.com/markchesterdanday10)
+
+### Fixed
+
+- **deps:** update zod to fix a memory exhaustion bug ([`1562f4e`](https://github.com/markchesterdanday10/syllabus-admin-ui/commit/1562f4e8de928fa98fcb27030b8efaba5212365150c338cc4296703b313f03ae))
+- **deps:** update domutils to fix slow handling of nested documents ([`c4e46b2`](https://github.com/markchesterdanday10/syllabus-admin-ui/commit/c4e46b2caa97f82a17968cd1bd897b83515303f79962df56389cc9bdbfe1440c))
+- **deps:** update css-what to fix unsafe selector output ([`84c8fb4`](https://github.com/markchesterdanday10/syllabus-admin-ui/commit/84c8fb41d5cf06bcaf9fcb23ddbe4bc85a3e03916506ce42dc77ad84394fb3af))
+- **deps:** update the minimatch of ts-morph to fix a denial of service ([`8b524e8`](https://github.com/markchesterdanday10/syllabus-admin-ui/commit/8b524e89f873b449c92d387181c877ffbdc90d3190112cabccdd4dee5ba82759))
+- **deps:** update the minimatch of nx to fix a denial of service ([`624865d`](https://github.com/markchesterdanday10/syllabus-admin-ui/commit/624865dfbdd0d5bc6e385478321845ee64e47c95387e90adacb15579ce17732e))
+- **deps:** update semver to fix slow parsing of ranges ([`ed6ff74`](https://github.com/markchesterdanday10/syllabus-admin-ui/commit/ed6ff74cd255e0a2fed761d017f2193309b629c729a010564580e041b033e58c))
+
 ## [0.2.2](https://github.com/markchesterdanday10/syllabus-admin-ui/compare/v0.2.1...v0.2.2) - 2026-12-30
 
 **Merged [#13](https://github.com/markchesterdanday10/syllabus-admin-ui/pull/13):** ci: record every merge into master in the changelog\
