@@ -362,6 +362,7 @@ describe('DataTable', () => {
     await open('/subjects');
 
     expect(emptyText()).toBe('No subjects yet.');
+    expect(range()).toBe('0 of 0');
     expect(findButton(element(), 'Clear search and filters')).toBeUndefined();
     expect(findButton(element(), 'Export CSV')?.getAttribute('aria-disabled')).toBe('true');
   });
