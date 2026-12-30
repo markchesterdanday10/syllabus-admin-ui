@@ -29,8 +29,8 @@ export class ThemeService {
   }
 
   /**
-   * Material reads `color-scheme`, which follows the operating system when there is no inline value.
-   * Spartan reads the `dark` class, which cannot do that by itself.
+   * The browser's own controls and `light-dark()` read `color-scheme`, which follows the operating
+   * system when there is no inline value. Spartan reads the `dark` class, which cannot do that by itself.
    */
   private apply(): void {
     const root = this.document.documentElement;

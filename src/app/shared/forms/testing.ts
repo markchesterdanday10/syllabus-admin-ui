@@ -12,9 +12,6 @@ import { textOf } from '../testing';
 // The forms for a password have a hidden username for password managers, which needs no label.
 const CONTROLS = 'input:not([hidden]), textarea, [role=combobox]';
 
-// `mat-error` can go once no form uses Material.
-const ERRORS = 'mat-error, [role=alert]';
-
 @Component({ selector: 'app-any-page', template: '' })
 class AnyPage {}
 
@@ -121,7 +118,7 @@ export class FormPage<T> {
   async errors(label: string): Promise<string[]> {
     await this.settle();
     return referenced(this.field(label), 'aria-describedby')
-      .filter((element) => element.matches(ERRORS))
+      .filter((element) => element.matches('[role=alert]'))
       .map(textOf);
   }
 

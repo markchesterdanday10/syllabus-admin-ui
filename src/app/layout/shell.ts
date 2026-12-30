@@ -23,7 +23,6 @@ import { AuthService } from '../core/auth/auth.service';
 import { User } from '../core/models';
 import { Header } from './header';
 import { Sidebar } from './sidebar';
-import { FORM_FIELD_DEFAULTS } from '../shared/forms/form-field-defaults';
 
 /** From this width the sidebar stays open beside the page. */
 export const WIDE_QUERY = '(min-width: 960px)';
@@ -31,7 +30,6 @@ export const WIDE_QUERY = '(min-width: 960px)';
 /** The frame around every signed-in page. */
 @Component({
   imports: [CdkScrollable, Header, HlmSheetImports, RouterOutlet, Sidebar],
-  providers: [FORM_FIELD_DEFAULTS],
   selector: 'app-shell',
   template: `
     @if (user(); as user) {
