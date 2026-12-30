@@ -5,7 +5,7 @@ import { TableFilter } from './table.model';
 
 /** A select above the table. Its value is empty when the filter is off. */
 @Component({
-  host: { class: 'grid gap-2' },
+  host: { class: 'grid min-w-0 grid-cols-1 gap-2' },
   imports: [HlmLabel, HlmSelectImports],
   selector: 'app-table-filter',
   template: `
