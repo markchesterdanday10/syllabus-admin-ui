@@ -35,6 +35,9 @@ These accounts exist only in the mock.
 | `pnpm format`       | Format the code with Prettier                   |
 | `pnpm format:check` | Check formatting without changing files         |
 
+A push first runs `format:check`, `lint` and `type-check`, and stops when one fails. CI runs the unit
+tests and the build on every pull request, and both must pass before it can be merged.
+
 ## Browser tests
 
 Install the test browser once, and again after Playwright is updated:
@@ -45,7 +48,7 @@ pnpm exec playwright install chromium --only-shell
 
 `pnpm e2e` then runs the main tasks of each role and scans the pages with axe, on the mock API. It uses
 the app on port 4200, or starts it. To run some of the tests, add part of their name:
-`pnpm e2e -g "admin: /dashboard"`.
+`pnpm e2e -g "admin: /dashboard"`. Neither a push nor CI runs them.
 
 ## Layout
 

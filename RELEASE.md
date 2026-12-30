@@ -57,9 +57,8 @@ Why it works this way:
 
 - **Short scripts instead of a release package:** the rules are few, and no outside code gets write
   access to the repository. `scripts/changelog/` only needs Node.js, so the workflow installs nothing.
-- **No second test run:** the rule on `master` only lets a branch in when "Lint, test and build" passed
-  on it while it was up to date. The rule does not ask for "Browser tests", so check those yourself
-  before merging.
+- **No second test run:** the rule on `master` only lets a branch in when "Test and build" passed on it
+  while it was up to date. CI does not run the browser tests, so run `pnpm e2e` yourself before merging.
 - **`contents: write` only in this workflow:** creating a tag needs it. The token that GitHub gives each
   run cannot push to `master`, so the changelog needs a key of its own, see below.
 - **Always the newest commit of `master`:** GitHub does not let a workflow tag a commit whose workflow
