@@ -8,18 +8,12 @@
       />
     }
     @for (filter of config().filters; track filter.key) {
-      <mat-form-field class="filter">
-        <mat-label>{{ filter.label }}</mat-label>
-        <mat-select
-          [value]="query().filters[filter.key] ?? ''"
-          (valueChange)="changeFilter(filter.key, $event)"
-        >
-          <mat-option value="">All</mat-option>
-          @for (option of filter.options; track option.value) {
-            <mat-option [value]="option.value">{{ option.label }}</mat-option>
-          }
-        </mat-select>
-      </mat-form-field>
+      <app-table-filter
+        class="filter"
+        [filter]="filter"
+        [value]="query().filters[filter.key] ?? ''"
+        (valueChange)="changeFilter(filter.key, $event)"
+      />
     }
     @if (exportName(); as exportName) {
       <app-table-export

@@ -14,16 +14,15 @@ import {
 } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { MatButtonModule } from '@angular/material/button';
-import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatPaginatorModule, PageEvent } from '@angular/material/paginator';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
-import { MatSelect, MatSelectModule } from '@angular/material/select';
 import { MatSortModule, Sort } from '@angular/material/sort';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { Page, SortDirection } from '../../core/models';
 import { LoadState } from '../load-state/load-state';
 import { TableCell } from './table-cell';
 import { TableExport } from './table-export';
+import { TableFilterSelect } from './table-filter';
 import { readUrl, toUrl } from './table-params';
 import { TableSearch } from './table-search';
 import { TableConfig, TableQuery } from './table.model';
@@ -43,14 +42,13 @@ interface Loaded<T> extends Page<T> {
   imports: [
     LoadState,
     MatButtonModule,
-    MatFormFieldModule,
     MatPaginatorModule,
     MatProgressBarModule,
-    MatSelectModule,
     MatSortModule,
     NgTemplateOutlet,
     RouterLink,
     TableExport,
+    TableFilterSelect,
     TableSearch,
   ],
   selector: 'app-data-table',
@@ -61,7 +59,7 @@ export class DataTable<T> {
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   private readonly search = viewChild(TableSearch);
-  private readonly firstFilter = viewChild(MatSelect);
+  private readonly firstFilter = viewChild(TableFilterSelect);
   private readonly cells = contentChildren(TableCell);
 
   /** Accessible name of the table, for example "Subjects". */
