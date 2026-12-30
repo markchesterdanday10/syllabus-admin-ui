@@ -3,6 +3,7 @@ import { Router, provideRouter } from '@angular/router';
 import { SchoolYear } from '../../../core/models';
 import { NotifyService } from '../../../core/notify/notify.service';
 import { FormPage, apiFailure } from '../../../shared/forms/testing';
+import { openDialog, press, textOf } from '../../../shared/testing';
 import { SchoolYearForm } from '../school-year-form/school-year-form';
 import { SchoolYearsService } from '../school-years.service';
 import { schoolYearWith } from '../testing';
@@ -40,25 +41,19 @@ describe('SchoolYearEdit', () => {
     page = new FormPage(fixture);
   });
 
-  const button = (root: Element, name: string) =>
-    [...root.querySelectorAll('button')].find(({ textContent }) => textContent.trim() === name);
-
   async function confirmDelete(): Promise<void> {
     await page.settle();
-    button(page.element, 'Delete')?.click();
-    const dialog = await vi.waitFor(() => {
-      const element = document.querySelector('mat-dialog-container');
-      expect(element).not.toBeNull();
-      return element as Element;
-    });
-    expect(dialog.textContent).toContain('SY 2026-2027 will be deleted.');
-    button(dialog, 'Delete')?.click();
+    press(page.element, 'Delete');
+    const dialog = await vi.waitFor(openDialog);
+    expect(textOf(dialog)).toContain('SY 2026-2027 will be deleted.');
+    expect(deleteSchoolYear).not.toHaveBeenCalled();
+    press(dialog, 'Delete');
   }
 
   it('starts with the saved values', async () => {
     expect(await page.value('Start date')).toBe('2026-08-01');
     expect(await page.value('End date')).toBe('2027-05-31');
-    expect(page.element.querySelector('mat-select')?.textContent).toContain('Closed');
+    expect(await page.value('Status')).toBe('Closed');
   });
 
   it('saves the changes and returns to the list', async () => {

@@ -4,6 +4,7 @@ import { Page, Role, SchoolYear, User } from '../../../core/models';
 import { testUser } from '../../../layout/test-user';
 import { FormPage, openFormPage } from '../../../shared/forms/testing';
 import { TableQuery } from '../../../shared/data-table/table.model';
+import { findButton } from '../../../shared/testing';
 import { SchoolYearsService } from '../school-years.service';
 import { schoolYearWith } from '../testing';
 import { SchoolYearList } from './school-year-list';
@@ -28,10 +29,6 @@ describe('SchoolYearList', () => {
 
   const cells = () =>
     [...page.element.querySelectorAll('td')].map(({ textContent }) => textContent.trim());
-  const button = (name: string) =>
-    [...page.element.querySelectorAll('button')].find(({ textContent }) =>
-      textContent.includes(name),
-    );
 
   it('lists the newest school years first', async () => {
     await open('administrator');
@@ -77,7 +74,7 @@ describe('SchoolYearList', () => {
 
     expect(page.element.querySelector('a[href="/school-years/new"]')).not.toBeNull();
     expect(page.element.querySelector('td a')?.getAttribute('href')).toBe('/school-years/y1/edit');
-    expect(button('Export')).toBeDefined();
+    expect(findButton(page.element, 'Export CSV')).toBeDefined();
   });
 
   it('is only for reading for area chairs', async () => {
@@ -85,6 +82,6 @@ describe('SchoolYearList', () => {
 
     expect(cells()).toContain('SY 2026-2027');
     expect(page.element.querySelectorAll('a')).toHaveLength(0);
-    expect(button('Export')).toBeUndefined();
+    expect(findButton(page.element, 'Export CSV')).toBeUndefined();
   });
 });
