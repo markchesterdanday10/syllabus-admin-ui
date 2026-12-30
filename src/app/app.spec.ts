@@ -1,6 +1,5 @@
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { DeferBlockBehavior, TestBed } from '@angular/core/testing';
-import { MatIconRegistry } from '@angular/material/icon';
 import { Router } from '@angular/router';
 import { App } from './app';
 import { appConfig } from './app.config';
@@ -128,11 +127,5 @@ describe('App', () => {
       'Page not found',
     );
     expect(document.title).toBe('Page not found | CICT Syllabus Admin');
-  });
-
-  it('uses the self-hosted icon font by default', () => {
-    expect(TestBed.inject(MatIconRegistry).getDefaultFontSetClass()).toContain(
-      'material-symbols-outlined',
-    );
   });
 });

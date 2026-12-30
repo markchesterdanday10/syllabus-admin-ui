@@ -23,29 +23,3 @@
     format('woff2');
   unicode-range: U+0100-0130, U+0132-0151, U+0154-02BB, U+02BD-02C5, U+02C7-02CC, U+1E00-1EFF;
 }
-
-// `block` keeps the icon's ligature name, such as "dark_mode", from showing while the font loads.
-@font-face {
-  font-family: 'Material Symbols Outlined';
-  font-style: normal;
-  font-weight: 400;
-  font-display: block;
-  src: url('@fontsource/material-symbols-outlined/files/material-symbols-outlined-icons-400-normal.woff2')
-    format('woff2');
-}
-
-// Material's default icon font class, registered in app.config.ts.
-.material-symbols-outlined {
-  font-family: 'Material Symbols Outlined';
-  font-size: 24px;
-  font-style: normal;
-  font-weight: 400;
-  line-height: 1;
-  letter-spacing: normal;
-  text-transform: none;
-  white-space: nowrap;
-  overflow-wrap: normal;
-  direction: ltr;
-  font-feature-settings: 'liga';
-  -webkit-font-smoothing: antialiased;
-}

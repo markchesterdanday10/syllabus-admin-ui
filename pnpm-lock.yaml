@@ -220,9 +220,6 @@ importers:
       '@fontsource-variable/open-sans':
         specifier: ^6.0.1
         version: 6.0.1
-      '@fontsource/material-symbols-outlined':
-        specifier: ^6.0.0
-        version: 6.0.0
       '@ng-icons/core':
         specifier: ^32.5.0
         version: 32.5.0(@angular/common@22.3.3(@angular/core@22.3.3(@angular/compiler@22.3.3)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.3(@angular/compiler@22.3.3)(rxjs@7.8.2))(rxjs@7.8.2)
@@ -1444,9 +1441,6 @@ packages:
 
   '@fontsource-variable/open-sans@6.0.1':
     resolution: {integrity: sha512-/460Wy3IsJn72DwYyDsS1hIJcY/AGMl9cen26JfbKZJ7R81rnK9V6ub6ebLcwGmjy6K+G6+ITfXeuGwlY+cnDQ==}
-
-  '@fontsource/material-symbols-outlined@6.0.0':
-    resolution: {integrity: sha512-ekMMsvf/EQ0ioze9+EmCcMG8L+sztFlHRWlWFlcfLMTNq/xcZlRkwNnjaWpnabDTcdQoxrXD6ggTOkBf5WDuEg==}
 
   '@harperfast/extended-iterable@1.0.5':
     resolution: {integrity: sha512-4ScXlphaKEa49RpHmqwATq9QI9aUTdWVYDlJkzxhsD7ShJP+pHCYLznMO9n/wREY8jPjRZ59wLJY6HM5yB5Gkw==}
@@ -6038,8 +6032,6 @@ snapshots:
   '@exodus/bytes@1.16.0': {}
 
   '@fontsource-variable/open-sans@6.0.1': {}
-
-  '@fontsource/material-symbols-outlined@6.0.0': {}
 
   '@harperfast/extended-iterable@1.0.5':
     optional: true
