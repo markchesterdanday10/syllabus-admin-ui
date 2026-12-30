@@ -26,6 +26,12 @@ export const notFound = (what: string) =>
 export const conflict = (message: string, fieldErrors?: Record<string, string>) =>
   new ApiError(409, { code: 'conflict', message, ...(fieldErrors && { fieldErrors }) });
 
+export const tooManyRequests = () =>
+  new ApiError(429, {
+    code: 'too-many-requests',
+    message: 'Too many attempts. Try again in 15 minutes.',
+  });
+
 export const validationFailed = (
   fieldErrors: Record<string, string>,
   message = 'Some values are not valid.',

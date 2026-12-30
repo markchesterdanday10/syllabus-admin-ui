@@ -260,6 +260,7 @@ export function createSeed(): Database {
     versions,
     comments,
     notifications,
+    failedLogins: {},
     passwordResetUserId: SEED_IDS.faculty,
   };
 }

@@ -7,7 +7,7 @@ import {
   SignupRequest,
 } from '../../app/core/models';
 import { db, newId, timestamp, UserRecord } from '../db';
-import { invalidCredentials, validationFailed } from '../errors';
+import { invalidCredentials, tooManyRequests, validationFailed } from '../errors';
 import { json, noContent, route } from '../route';
 import { toUser } from '../serializers';
 import { endSession, requireUser, startSession } from '../session';
@@ -28,16 +28,24 @@ import {
  */
 export const MOCK_RESET_TOKEN = 'mock-reset-token';
 
+const MAX_FAILED_LOGINS = 5;
+
 export const authHandlers = [
   route('post', '/auth/login', async ({ readBody }) => {
     const credentials = parseBody<LoginRequest>(await readBody(), {
       email,
       password: existingPassword,
     });
+    const failures = db.failedLogins[credentials.email] ?? 0;
+    if (failures >= MAX_FAILED_LOGINS) {
+      throw tooManyRequests();
+    }
     const user = db.users.find((candidate) => candidate.email === credentials.email);
     if (user?.password !== credentials.password) {
+      db.failedLogins[credentials.email] = failures + 1;
       throw invalidCredentials();
     }
+    db.failedLogins[credentials.email] = 0;
     startSession(user.id);
     return json<Session>({ user: toUser(user) });
   }),

@@ -21,6 +21,15 @@ info:
     Login and signup set an httpOnly session cookie, `sid`. The server also sets a readable
     `XSRF-TOKEN` cookie. Signed-in requests that change data must send its value in the
     `X-XSRF-TOKEN` header; a bad token is 403 `forbidden`.
+    A session ends after 2 hours without a request, and after 12 hours at most.
+
+    ## Limits
+    Too many attempts are 429 `too-many-requests`, checked after the request itself is valid.
+    - After 5 wrong passwords for one email within 15 minutes, signing in with it has to wait 15
+      minutes. An unknown email counts the same way. Where the signed-in user confirms their
+      password, the same limit applies separately.
+    - A password reset can be requested 3 times an hour for one email.
+    - Looser limits apply to each network address.
 
     ## Roles
     `administrator`, `area-chair` and `faculty`. Each operation lists the roles it permits.
@@ -85,6 +94,8 @@ paths:
           $ref: '#/components/responses/InvalidCredentials'
         '422':
           $ref: '#/components/responses/ValidationFailed'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
         '500':
           $ref: '#/components/responses/InternalError'
 
@@ -112,6 +123,8 @@ paths:
           $ref: '#/components/responses/Conflict'
         '422':
           $ref: '#/components/responses/ValidationFailed'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
         '500':
           $ref: '#/components/responses/InternalError'
 
@@ -176,6 +189,8 @@ paths:
           $ref: '#/components/responses/NoContent'
         '422':
           $ref: '#/components/responses/ValidationFailed'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
         '500':
           $ref: '#/components/responses/InternalError'
 
@@ -187,7 +202,7 @@ paths:
       description: |
         Permitted: public.
 
-        A bad or expired token is 422 with `fieldErrors.token`.
+        A bad or expired token is 422 with `fieldErrors.token`. Ends all of the user's sessions.
       security: []
       requestBody:
         required: true
@@ -267,6 +282,8 @@ paths:
           $ref: '#/components/responses/Conflict'
         '422':
           $ref: '#/components/responses/ValidationFailed'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
         '500':
           $ref: '#/components/responses/InternalError'
 
@@ -300,6 +317,8 @@ paths:
           $ref: '#/components/responses/Conflict'
         '422':
           $ref: '#/components/responses/ValidationFailed'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
         '500':
           $ref: '#/components/responses/InternalError'
 
@@ -311,7 +330,7 @@ paths:
       description: |
         Permitted: any signed-in user, own account only.
 
-        A wrong password is 422 with `fieldErrors.currentPassword`.
+        A wrong password is 422 with `fieldErrors.currentPassword`. Ends the user's other sessions.
       security:
         - sessionCookie: []
           xsrfToken: []
@@ -330,6 +349,8 @@ paths:
           $ref: '#/components/responses/Forbidden'
         '422':
           $ref: '#/components/responses/ValidationFailed'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
         '500':
           $ref: '#/components/responses/InternalError'
 
@@ -1305,6 +1326,22 @@ components:
             message: Check the highlighted fields.
             fieldErrors:
               title: Enter a title.
+    TooManyRequests:
+      description: >-
+        Too many attempts (`too-many-requests`). The message says how long to wait.
+      headers:
+        Retry-After:
+          description: Seconds to wait before the next attempt.
+          schema:
+            type: integer
+            minimum: 1
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ApiErrorBody'
+          example:
+            code: too-many-requests
+            message: Too many attempts. Try again in 15 minutes.
     InternalError:
       description: Unexpected server error (`internal-error`).
       content:
@@ -1326,6 +1363,7 @@ components:
         - forbidden
         - not-found
         - conflict
+        - too-many-requests
         - internal-error
     ApiErrorBody:
       type: object

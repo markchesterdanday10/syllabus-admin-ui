@@ -34,6 +34,20 @@ describe('auth handlers', () => {
     await expectError(login('nope', ''), 422, 'validation-failed', ['email', 'password']);
   });
 
+  it('refuses more attempts for one email after five wrong passwords in a row', async () => {
+    const fail = () => expectError(login('chair@example.com', 'wrong'), 401, 'invalid-credentials');
+    for (let attempt = 1; attempt <= 4; attempt++) {
+      await fail();
+    }
+    expect((await login('chair@example.com')).status).toBe(200);
+
+    for (let attempt = 1; attempt <= 5; attempt++) {
+      await fail();
+    }
+    await expectError(login('Chair@example.com'), 429, 'too-many-requests');
+    expect((await login('faculty@example.com')).status).toBe(200);
+  });
+
   it('signs out', async () => {
     signInAs('faculty');
     expect((await call('POST', '/auth/logout')).status).toBe(204);
