@@ -7,7 +7,7 @@ For AI assistants. Holds only what the code does not make obvious. Not repeated 
 ## Status (2026-12-31)
 
 - Rebuild of a React + Firebase admin panel. It runs on a mock API while the Express backend is built in the `syllabus-admin-api` repo.
-- Done: 1 foundation, 2 shell and login, 3 shared pieces, 4 subjects and school years, 5 syllabi and My files, 6 faculty and account, 7 dashboard and notifications, 8 browser tests per role and AXE in CI. That completes the roadmap. Spartan/ui then replaced Angular Material on every page.
+- Done: 1 foundation, 2 shell and login, 3 shared pieces, 4 subjects and school years, 5 syllabi and My files, 6 faculty and account, 7 dashboard and notifications, 8 browser tests per role and AXE. That completes the roadmap. Spartan/ui then replaced Angular Material on every page.
 - Separate later sessions: file upload, preview and download, and avatars (people show as initials).
 
 ## Decisions
@@ -74,6 +74,6 @@ For AI assistants. Holds only what the code does not make obvious. Not repeated 
 - Plan first, then build. Atomic commits: each one builds and passes its tests. Messages like `feat(faculty): add faculty list`, without attribution or co-author lines.
 - Branch from `master` and open a pull request. Commit, push or merge only when the owner asks.
 - UI text is plain English in sentence case. Comments only say why.
-- **Before a pull request:** `pnpm lint`, `pnpm format:check`, `pnpm type-check`, `pnpm build`, `pnpm test --watch=false`, `pnpm test:scripts`, `pnpm e2e`. CI runs all but `format:check` and `type-check`.
+- **Before a pull request:** `pnpm lint`, `pnpm format:check`, `pnpm type-check`, `pnpm build`, `pnpm test --watch=false`, `pnpm test:scripts`, `pnpm e2e`. `.husky/pre-push` runs the first three, and CI the build and the unit tests, which a merge into `master` needs. Nothing runs `pnpm e2e` for you.
 - **One spec:** `pnpm ng test --watch=false --include='src/app/features/faculty/**/*.spec.ts'`
 - UI changes are also looked at in a browser. `pnpm e2e` covers roles, light and dark, 320px and AXE, but not whether it looks right.
