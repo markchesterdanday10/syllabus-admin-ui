@@ -3,6 +3,16 @@
 Every merge into `master`, newest first. The release workflow writes this file, and `RELEASE.md`
 explains how. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.3.1](https://github.com/markchesterdanday10/syllabus-admin-ui/compare/v0.3.0...v0.3.1) - 2026-12-30
+
+**Merged [#16](https://github.com/markchesterdanday10/syllabus-admin-ui/pull/16):** ci: only run the tests and the build\
+Branch `ci/test-and-build-only` · Commit [`c3b6c69`](https://github.com/markchesterdanday10/syllabus-admin-ui/commit/c3b6c69d1b023ef1752ebe474cf5b9fd809ae0a116ed164e1628c7d3cb649c39) · Author [@markchesterdanday10](https://github.com/markchesterdanday10)
+
+### Changed
+
+- check the formatting, lint and types before every push ([`1edbc4d`](https://github.com/markchesterdanday10/syllabus-admin-ui/commit/1edbc4df7adae845475fea4415e3650c61d3c7139fbb25fe212732eb363f45c8))
+- only run the tests and the build ([`c3b6c69`](https://github.com/markchesterdanday10/syllabus-admin-ui/commit/c3b6c69d1b023ef1752ebe474cf5b9fd809ae0a116ed164e1628c7d3cb649c39))
+
 ## [0.3.0](https://github.com/markchesterdanday10/syllabus-admin-ui/compare/v0.2.3...v0.3.0) - 2026-12-30
 
 **Merged [#15](https://github.com/markchesterdanday10/syllabus-admin-ui/pull/15):** feat: finish the move to spartan/ui [PART 2]\
