@@ -1,12 +1,11 @@
-import { HarnessLoader } from '@angular/cdk/testing';
-import { TestbedHarnessEnvironment } from '@angular/cdk/testing/testbed';
 import { Component } from '@angular/core';
-import { TestBed } from '@angular/core/testing';
-import { MatButtonHarness } from '@angular/material/button/testing';
-import { MatDialog } from '@angular/material/dialog';
-import { MatDialogHarness } from '@angular/material/dialog/testing';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { NotifyService } from '../../core/notify/notify.service';
+import { findButton, openDialog, press, pressEscape } from '../testing';
 import { ConfirmOptions, ConfirmService } from './confirm.service';
+
+// The first is our own class on Material's button, the second marks spartan's destructive button.
+const DANGEROUS = '.destructive, .text-destructive';
 
 @Component({ template: '' })
 class Page {}
@@ -14,7 +13,7 @@ class Page {}
 describe('ConfirmService', () => {
   const notify = { apiError: vi.fn() };
   const action = vi.fn<() => Promise<void>>();
-  let loader: HarnessLoader;
+  let fixture: ComponentFixture<Page>;
 
   // The first load can outlast a test's own waiting time on a busy machine.
   beforeAll(() => import('./confirm-dialog'), 30_000);
@@ -25,10 +24,8 @@ describe('ConfirmService', () => {
     TestBed.configureTestingModule({
       providers: [{ provide: NotifyService, useValue: notify }],
     });
-    loader = TestbedHarnessEnvironment.documentRootLoader(TestBed.createComponent(Page));
+    fixture = TestBed.createComponent(Page);
   });
-
-  afterEach(() => TestBed.inject(MatDialog).closeAll());
 
   async function open(changes: Partial<ConfirmOptions> = {}) {
     const result = TestBed.inject(ConfirmService).open({
@@ -38,32 +35,43 @@ describe('ConfirmService', () => {
       action,
       ...changes,
     });
-    const dialog = await vi.waitFor(() => loader.getHarness(MatDialogHarness));
+    const dialog = await vi.waitFor(openDialog);
+    await settle();
     // Wrapped, because returning the promise itself would wait for the dialog to close.
     return { dialog, result: { closed: result } };
   }
 
-  const button = (text: string) => loader.getHarness(MatButtonHarness.with({ text }));
-  const dialogs = () => loader.getAllHarnesses(MatDialogHarness);
+  /** Long enough for a dialog that is wrongly closing to be gone. */
+  async function settle(): Promise<void> {
+    await fixture.whenStable();
+    await new Promise((resolve) => setTimeout(resolve));
+  }
+
+  const button = (name: string) =>
+    findButton(openDialog(), name) ?? expect.fail(`no "${name}" button`);
+  const dialogCount = () => document.querySelectorAll('[role=alertdialog]').length;
+  /** The spinner. Screen readers hear "Please wait" instead. */
+  const spinner = () => button('Delete').querySelector('[aria-hidden=true]');
+  const announcements = () =>
+    [...document.querySelectorAll('[aria-live]')].map((region) => region.textContent);
 
   /** An action that finishes when told to. */
   function pendingAction() {
-    let settle: { resolve: () => void; reject: (error: unknown) => void } | undefined;
+    let finish: { resolve: () => void; reject: (error: unknown) => void } | undefined;
     action.mockImplementation(
-      () => new Promise<void>((resolve, reject) => (settle = { resolve, reject })),
+      () => new Promise<void>((resolve, reject) => (finish = { resolve, reject })),
     );
     return {
-      resolve: () => settle?.resolve(),
-      reject: (error: unknown) => settle?.reject(error),
+      resolve: () => finish?.resolve(),
+      reject: (error: unknown) => finish?.reject(error),
     };
   }
 
   it('asks in an alert dialog that is named and described by its text', async () => {
     const { dialog } = await open();
-    const describedBy = document.getElementById((await dialog.getAriaDescribedby()) ?? '');
-    const labelledBy = document.getElementById((await dialog.getAriaLabelledby()) ?? '');
+    const describedBy = document.getElementById(dialog.getAttribute('aria-describedby') ?? '');
+    const labelledBy = document.getElementById(dialog.getAttribute('aria-labelledby') ?? '');
 
-    expect(await dialog.getRole()).toBe('alertdialog');
     expect(labelledBy?.textContent).toBe('Delete subject?');
     expect(describedBy?.textContent).toBe('This cannot be undone.');
   });
@@ -75,40 +83,53 @@ describe('ConfirmService', () => {
 
     await open();
 
-    await vi.waitFor(async () => expect(await (await button('Cancel')).isFocused()).toBe(true));
+    await vi.waitFor(() => expect(document.activeElement).toBe(button('Cancel')));
   });
 
   it('resolves to false without running the action when cancelled', async () => {
     const { result } = await open();
 
-    await (await button('Cancel')).click();
+    press(openDialog(), 'Cancel');
 
     expect(await result.closed).toBe(false);
     expect(action).not.toHaveBeenCalled();
-    expect(await dialogs()).toHaveLength(0);
+    expect(dialogCount()).toBe(0);
+  });
+
+  it('resolves to false without running the action on Escape', async () => {
+    const { result } = await open();
+
+    pressEscape();
+
+    expect(await result.closed).toBe(false);
+    expect(action).not.toHaveBeenCalled();
+    expect(dialogCount()).toBe(0);
   });
 
   it('shows progress and cannot be closed or confirmed again while the action runs', async () => {
     const running = pendingAction();
-    const { dialog, result } = await open();
-    const confirm = await button('Delete');
+    const { result } = await open();
+    const confirm = button('Delete');
+    expect(spinner()).toBeNull();
 
-    await confirm.focus();
-    await confirm.click();
-    await confirm.click();
-    expect(await confirm.isFocused()).toBe(true);
-    // Presses Escape.
-    await dialog.close();
+    confirm.focus();
+    confirm.click();
+    confirm.click();
+    await settle();
+    expect(document.activeElement).toBe(confirm);
+    pressEscape();
+    await settle();
 
     expect(action).toHaveBeenCalledOnce();
-    expect(await dialogs()).toHaveLength(1);
-    expect(document.querySelector('mat-dialog-container mat-spinner')).not.toBeNull();
-    expect(await (await confirm.host()).getAttribute('aria-disabled')).toBe('true');
-    expect(await (await button('Cancel')).isDisabled()).toBe(true);
+    expect(dialogCount()).toBe(1);
+    expect(spinner()).not.toBeNull();
+    expect(confirm.getAttribute('aria-disabled')).toBe('true');
+    expect(button('Cancel').disabled).toBe(true);
+    await vi.waitFor(() => expect(announcements()).toContain('Please wait'));
 
     running.resolve();
     expect(await result.closed).toBe(true);
-    expect(await dialogs()).toHaveLength(0);
+    expect(dialogCount()).toBe(0);
   });
 
   it('closes, reports the error and resolves to false when the action fails', async () => {
@@ -116,12 +137,12 @@ describe('ConfirmService', () => {
     const error = new Error('offline');
     const { result } = await open();
 
-    await (await button('Delete')).click();
+    press(openDialog(), 'Delete');
     running.reject(error);
 
     expect(await result.closed).toBe(false);
     expect(notify.apiError).toHaveBeenCalledExactlyOnceWith(error);
-    expect(await dialogs()).toHaveLength(0);
+    expect(dialogCount()).toBe(0);
   });
 
   it('ignores a second request while a dialog is open', async () => {
@@ -135,16 +156,17 @@ describe('ConfirmService', () => {
     });
 
     expect(await second).toBe(false);
-    expect(await dialogs()).toHaveLength(1);
+    expect(dialogCount()).toBe(1);
   });
 
   it('styles only a destructive action as dangerous', async () => {
     const { result } = await open({ destructive: true });
-    expect(await (await (await button('Delete')).host()).hasClass('destructive')).toBe(true);
-    await (await button('Cancel')).click();
+    expect(button('Delete').matches(DANGEROUS)).toBe(true);
+    expect(button('Cancel').matches(DANGEROUS)).toBe(false);
+    press(openDialog(), 'Cancel');
     await result.closed;
 
     await open();
-    expect(await (await (await button('Delete')).host()).hasClass('destructive')).toBe(false);
+    expect(button('Delete').matches(DANGEROUS)).toBe(false);
   });
 });
