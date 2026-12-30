@@ -1,7 +1,7 @@
-import { Component, inject, input, signal } from '@angular/core';
+import { Component, computed, inject, input, signal } from '@angular/core';
 import { FormField, form, readonly } from '@angular/forms/signals';
-import { MatFormFieldModule } from '@angular/material/form-field';
-import { MatInputModule } from '@angular/material/input';
+import { HlmFieldImports } from '@spartan-ng/helm/field';
+import { HlmTextarea } from '@spartan-ng/helm/textarea';
 import { NotifyService } from '../../../core/notify/notify.service';
 import { requiredText } from '../../../shared/forms/rules';
 import { SubmitButton } from '../../../shared/forms/submit-button';
@@ -10,29 +10,27 @@ import { submitForm } from '../../../shared/forms/submit-form';
 const MAX_LENGTH = 2000;
 
 @Component({
-  imports: [FormField, MatFormFieldModule, MatInputModule, SubmitButton],
+  imports: [FormField, HlmFieldImports, HlmTextarea, SubmitButton],
   selector: 'app-comment-form',
-  styles: `
-    form {
-      display: flex;
-      flex-direction: column;
-      gap: var(--app-space-sm);
-    }
-
-    app-submit-button {
-      align-self: flex-start;
-    }
-  `,
   template: `
-    <form novalidate (submit)="submit($event)">
-      <mat-form-field>
-        <mat-label>Add a comment</mat-label>
-        <textarea matInput rows="3" [formField]="form.body"></textarea>
-        <!-- Also keeps the line of the error free, so nothing moves when one appears. -->
-        <mat-hint>Up to {{ maxLength }} characters</mat-hint>
-        <mat-error>{{ form.body().errors()[0]?.message }}</mat-error>
-      </mat-form-field>
-      <app-submit-button [pending]="form().submitting()">Post comment</app-submit-button>
+    <form class="flex flex-col gap-4" novalidate (submit)="submit($event)">
+      <div hlmField>
+        <label hlmFieldLabel for="body">Add a comment</label>
+        <textarea
+          hlmTextarea
+          id="body"
+          rows="3"
+          class="field-sizing-fixed resize-y"
+          [formField]="form.body"
+        ></textarea>
+        @if (!showsError()) {
+          <p hlmFieldDescription>Up to {{ maxLength }} characters</p>
+        }
+        <hlm-field-error>{{ form.body().errors()[0]?.message }}</hlm-field-error>
+      </div>
+      <app-submit-button class="self-start" [pending]="form().submitting()">
+        Post comment
+      </app-submit-button>
     </form>
   `,
 })
@@ -53,6 +51,11 @@ export class CommentForm {
     },
     { name: 'comment' },
   );
+  /** The hint makes room for the error. */
+  protected readonly showsError = computed(() => {
+    const body = this.form.body();
+    return body.touched() && body.invalid();
+  });
 
   protected async submit(event: Event): Promise<void> {
     event.preventDefault();
