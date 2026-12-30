@@ -13,7 +13,7 @@
 .toolbar {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
+  align-items: flex-end;
   gap: var(--app-space-sm) var(--app-space-md);
   margin-block-end: var(--app-space-md);
 }
