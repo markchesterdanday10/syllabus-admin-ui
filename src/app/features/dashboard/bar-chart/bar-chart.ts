@@ -40,21 +40,12 @@ export interface Bar {
  * canvas cannot follow, so show the same numbers as text next to it.
  */
 @Component({
-  host: { 'aria-hidden': 'true', '[style.height.px]': 'height()' },
+  host: {
+    'aria-hidden': 'true',
+    '[style.height.px]': 'height()',
+    class: 'relative block min-w-0 forced-colors:hidden',
+  },
   selector: 'app-bar-chart',
-  styles: `
-    :host {
-      position: relative;
-      display: block;
-      min-width: 0;
-    }
-
-    @media (forced-colors: active) {
-      :host {
-        display: none;
-      }
-    }
-  `,
   template: `<canvas #canvas></canvas>`,
 })
 export class BarChart {
@@ -91,8 +82,8 @@ export class BarChart {
 
   private config(): ChartConfiguration<'bar', number[], string[]> {
     const bars = this.bars();
-    const text = this.color('--mat-sys-on-surface-variant');
-    const line = this.color('--mat-sys-outline-variant');
+    const text = this.color('--muted-foreground');
+    const line = this.color('--border');
     const font = { family: "'Open Sans', sans-serif", size: 12 };
     return {
       type: 'bar',
@@ -102,7 +93,7 @@ export class BarChart {
           {
             label: this.measure(),
             data: bars.map(({ count }) => count),
-            backgroundColor: this.color('--mat-sys-primary'),
+            backgroundColor: this.color('--primary'),
             borderRadius: 4,
             maxBarThickness: 20,
           },
@@ -129,12 +120,14 @@ export class BarChart {
         },
         plugins: {
           tooltip: {
-            backgroundColor: this.color('--mat-sys-inverse-surface'),
-            bodyColor: this.color('--mat-sys-inverse-on-surface'),
+            backgroundColor: this.color('--foreground'),
+            bodyColor: this.color('--background'),
             bodyFont: font,
             callbacks: { title: ([item]) => bars[item.dataIndex].label },
+            cornerRadius: 8,
             displayColors: false,
-            titleColor: this.color('--mat-sys-inverse-on-surface'),
+            padding: { x: 12, y: 6 },
+            titleColor: this.color('--background'),
             titleFont: { ...font, weight: 600 },
           },
         },
