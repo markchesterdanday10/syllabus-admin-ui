@@ -60,6 +60,25 @@ describe('SubjectNew', () => {
     expect(create).not.toHaveBeenCalled();
   });
 
+  it('describes the credit units with a hint, then with the error', async () => {
+    const description = () => {
+      const label = [...page.element.querySelectorAll('label')].find(
+        ({ textContent }) => textContent.trim() === 'Credit units',
+      );
+      const ids = label?.control?.getAttribute('aria-describedby') ?? '';
+      return ids.split(' ').map((id) => document.getElementById(id)?.textContent.trim());
+    };
+    await page.settle();
+    expect(description()).toEqual(['From 0.5 to 12, in steps of 0.5']);
+
+    await page.type('Credit units', '13');
+    await page.leave('Credit units');
+    expect(description()).toEqual([UNITS_MESSAGE]);
+
+    await page.type('Credit units', '3');
+    expect(description()).toEqual(['From 0.5 to 12, in steps of 0.5']);
+  });
+
   it.each([
     ['0.5', 0.5],
     ['12', 12],

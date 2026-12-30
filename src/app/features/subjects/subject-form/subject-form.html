@@ -1,29 +1,49 @@
-<form novalidate (submit)="submit($event)">
-  <mat-form-field>
-    <mat-label>Course code</mat-label>
-    <input matInput autocomplete="off" spellcheck="false" [formField]="form.courseCode" />
-    <mat-error>{{ form.courseCode().errors()[0]?.message }}</mat-error>
-  </mat-form-field>
+<form class="flex max-w-160 flex-col gap-4" novalidate (submit)="submit($event)">
+  <div hlmField>
+    <label hlmFieldLabel for="courseCode">Course code</label>
+    <input
+      hlmInput
+      id="courseCode"
+      autocomplete="off"
+      spellcheck="false"
+      [formField]="form.courseCode"
+    />
+    <hlm-field-error>{{ form.courseCode().errors()[0]?.message }}</hlm-field-error>
+  </div>
 
-  <mat-form-field>
-    <mat-label>Title</mat-label>
-    <input matInput autocomplete="off" [formField]="form.title" />
-    <mat-error>{{ form.title().errors()[0]?.message }}</mat-error>
-  </mat-form-field>
+  <div hlmField>
+    <label hlmFieldLabel for="title">Title</label>
+    <input hlmInput id="title" autocomplete="off" [formField]="form.title" />
+    <hlm-field-error>{{ form.title().errors()[0]?.message }}</hlm-field-error>
+  </div>
 
   <!-- Not type="number": scrolling over a focused number field changes its value unnoticed. -->
-  <mat-form-field>
-    <mat-label>Credit units</mat-label>
-    <input matInput autocomplete="off" inputmode="decimal" [formField]="form.creditUnits" />
-    <mat-hint>From 0.5 to 12, in steps of 0.5</mat-hint>
-    <mat-error>{{ form.creditUnits().errors()[0]?.message }}</mat-error>
-  </mat-form-field>
+  <div hlmField>
+    <label hlmFieldLabel for="creditUnits">Credit units</label>
+    <input
+      hlmInput
+      id="creditUnits"
+      autocomplete="off"
+      inputmode="decimal"
+      [formField]="form.creditUnits"
+    />
+    @if (!showsUnitsError()) {
+      <p hlmFieldDescription>From 0.5 to 12, in steps of 0.5</p>
+    }
+    <hlm-field-error>{{ form.creditUnits().errors()[0]?.message }}</hlm-field-error>
+  </div>
 
-  <mat-form-field>
-    <mat-label>Description</mat-label>
-    <textarea matInput rows="6" [formField]="form.description"></textarea>
-    <mat-error>{{ form.description().errors()[0]?.message }}</mat-error>
-  </mat-form-field>
+  <div hlmField>
+    <label hlmFieldLabel for="description">Description</label>
+    <textarea
+      hlmTextarea
+      id="description"
+      rows="6"
+      class="field-sizing-fixed resize-y"
+      [formField]="form.description"
+    ></textarea>
+    <hlm-field-error>{{ form.description().errors()[0]?.message }}</hlm-field-error>
+  </div>
 
   <app-form-actions [pending]="form().submitting()" [cancelLink]="cancelLink()">
     {{ subject() ? 'Save changes' : 'Add subject' }}
