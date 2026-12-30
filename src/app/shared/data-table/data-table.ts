@@ -13,12 +13,12 @@ import {
   viewChild,
 } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { MatButtonModule } from '@angular/material/button';
-import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { NgIcon, provideIcons } from '@ng-icons/core';
 import { lucideArrowDown, lucideArrowUp, lucideArrowUpDown } from '@ng-icons/lucide';
 import { HlmButton } from '@spartan-ng/helm/button';
+import { HlmProgressImports } from '@spartan-ng/helm/progress';
+import { HlmTableImports } from '@spartan-ng/helm/table';
 import { Page } from '../../core/models';
 import { LoadState } from '../load-state/load-state';
 import { TableCell } from './table-cell';
@@ -44,15 +44,14 @@ interface Loaded<T> extends Page<T> {
 /**
  * A list from the API with search, filters, sorting, paging and CSV export. All of its state lives
  * in the page's address, so there can be one per page.
- *
- * The table is a native one: `MatTableModule` would add 12 kB of framework code to the initial bundle.
  */
 @Component({
+  host: { class: 'block' },
   imports: [
     HlmButton,
+    HlmProgressImports,
+    HlmTableImports,
     LoadState,
-    MatButtonModule,
-    MatProgressBarModule,
     NgIcon,
     NgTemplateOutlet,
     RouterLink,
@@ -63,7 +62,6 @@ interface Loaded<T> extends Page<T> {
   ],
   providers: [provideIcons({ lucideArrowDown, lucideArrowUp, lucideArrowUpDown })],
   selector: 'app-data-table',
-  styleUrl: './data-table.scss',
   templateUrl: './data-table.html',
 })
 export class DataTable<T> {

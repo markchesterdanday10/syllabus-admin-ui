@@ -1,7 +1,8 @@
 @if (searchLabel() || config().filters?.length || exportName()) {
-  <div class="toolbar">
+  <div class="mb-4 grid grid-cols-2 items-end gap-x-4 gap-y-3 sm:flex sm:flex-wrap">
     @if (searchLabel(); as searchLabel) {
       <app-table-search
+        class="col-span-2 sm:max-w-100 sm:flex-1 sm:basis-60"
         [label]="searchLabel"
         [value]="query().search ?? ''"
         (valueChange)="changeSearch($event)"
@@ -9,7 +10,7 @@
     }
     @for (filter of config().filters; track filter.key) {
       <app-table-filter
-        class="filter"
+        class="sm:basis-44"
         [filter]="filter"
         [value]="query().filters[filter.key] ?? ''"
         (valueChange)="changeFilter(filter.key, $event)"
@@ -17,7 +18,7 @@
     }
     @if (exportName(); as exportName) {
       <app-table-export
-        class="export"
+        class="col-start-2 justify-self-end sm:ms-auto"
         [name]="exportName"
         [columns]="config().columns"
         [query]="query()"
@@ -28,20 +29,30 @@
   </div>
 }
 
-<div class="frame">
+<div class="bg-card text-card-foreground relative rounded-lg border">
   @if (loading() && shown()) {
-    <mat-progress-bar mode="indeterminate" aria-label="Loading" />
+    <hlm-progress class="appear-late absolute inset-x-2 top-0 z-1 w-auto" aria-label="Loading">
+      <!-- The delay skips the start of the animation, where the moving part is still out of sight. -->
+      <hlm-progress-indicator class="[animation-delay:-1.5s] motion-reduce:animate-none" />
+    </hlm-progress>
   }
 
   <!-- Focusable, so that the keyboard can scroll it. -->
-  <div class="scroller" role="region" tabindex="0" [attr.aria-label]="label() + ' table'">
-    <table [attr.aria-label]="label()" [attr.aria-busy]="loading()">
-      <thead>
-        <tr>
+  <div
+    hlmTableContainer
+    class="rounded-t-lg"
+    role="region"
+    tabindex="0"
+    [attr.aria-label]="label() + ' table'"
+  >
+    <table hlmTable [attr.aria-label]="label()" [attr.aria-busy]="loading()">
+      <thead hlmTHead>
+        <tr hlmTr>
           @for (column of config().columns; track column.key) {
             <th
+              hlmTh
               scope="col"
-              [class.end]="column.align === 'end'"
+              [class.text-end]="column.align === 'end'"
               [attr.aria-sort]="column.sortable ? sorted(column.key) : null"
             >
               @if (column.sortable) {
@@ -68,11 +79,16 @@
           }
         </tr>
       </thead>
-      <tbody>
+      <tbody hlmTBody>
         @for (row of rows(); track $index) {
-          <tr>
+          <tr hlmTr>
             @for (column of config().columns; track column.key) {
-              <td [class.end]="column.align === 'end'">
+              <!-- The width keeps dates and school years on one line on phones, where it scrolls. -->
+              <td
+                hlmTd
+                class="min-w-30 wrap-anywhere whitespace-normal"
+                [class.text-end]="column.align === 'end'"
+              >
                 @if (customCells().get(column.key); as template) {
                   <ng-container
                     [ngTemplateOutlet]="template"
@@ -95,12 +111,12 @@
 
   <div role="status">
     @if (emptyText(); as text) {
-      <p class="empty">{{ text }}</p>
+      <p class="p-6 text-center">{{ text }}</p>
     }
   </div>
   @if (nothingMatches()) {
-    <div class="clear">
-      <button matButton="outlined" type="button" (click)="clear()">{{ clearLabel() }}</button>
+    <div class="pb-6 text-center">
+      <button hlmBtn variant="outline" type="button" (click)="clear()">{{ clearLabel() }}</button>
     </div>
   }
 
