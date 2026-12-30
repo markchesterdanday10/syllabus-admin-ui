@@ -1,8 +1,8 @@
 import { Component, inject, input, linkedSignal, signal } from '@angular/core';
 import { FormField, form, required } from '@angular/forms/signals';
-import { MatFormFieldModule } from '@angular/material/form-field';
-import { MatInputModule } from '@angular/material/input';
 import { Router, RouterLink } from '@angular/router';
+import { HlmFieldImports } from '@spartan-ng/helm/field';
+import { HlmInput } from '@spartan-ng/helm/input';
 import { homePath } from '../../../core/auth/access';
 import { AuthService } from '../../../core/auth/auth.service';
 import { safeReturnUrl } from '../../../core/auth/return-url';
@@ -15,9 +15,8 @@ import { submitForm } from '../../../shared/forms/submit-form';
 import { PasswordField } from '../../../shared/password-field/password-field';
 
 @Component({
-  imports: [FormField, MatFormFieldModule, MatInputModule, PasswordField, RouterLink, SubmitButton],
+  imports: [FormField, HlmFieldImports, HlmInput, PasswordField, RouterLink, SubmitButton],
   selector: 'app-login',
-  styleUrl: '../auth-page.scss',
   templateUrl: './login.html',
 })
 export class Login {

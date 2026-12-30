@@ -1,18 +1,19 @@
-<h1>Welcome</h1>
-<p>Log in to your account</p>
+<h1 class="text-xl font-semibold tracking-tight">Welcome</h1>
+<p class="text-muted-foreground mt-1">Log in to your account</p>
 
-<form novalidate (submit)="submit($event)">
-  <div role="alert">
+<form class="mt-6 flex flex-col gap-4" novalidate (submit)="submit($event)">
+  <!-- Always on the page, so that screen readers notice the message. Takes no room while empty. -->
+  <div class="empty:-mb-4" role="alert">
     @if (failure(); as message) {
-      <p class="form-error">{{ message }}</p>
+      <p class="bg-destructive/10 text-destructive rounded-md px-3 py-2">{{ message }}</p>
     }
   </div>
 
-  <mat-form-field>
-    <mat-label>Email</mat-label>
-    <input matInput type="email" autocomplete="username" [formField]="form.email" />
-    <mat-error>{{ form.email().errors()[0]?.message }}</mat-error>
-  </mat-form-field>
+  <div hlmField>
+    <label hlmFieldLabel for="email">Email</label>
+    <input hlmInput id="email" type="email" autocomplete="username" [formField]="form.email" />
+    <hlm-field-error>{{ form.email().errors()[0]?.message }}</hlm-field-error>
+  </div>
 
   <app-password-field
     label="Password"
@@ -23,5 +24,5 @@
   <app-submit-button [pending]="form().submitting()">Log in</app-submit-button>
 </form>
 
-<p><a routerLink="/forgot-password">Forgot your password?</a></p>
-<p>No account yet? <a routerLink="/signup">Sign up</a></p>
+<p class="mt-6"><a routerLink="/forgot-password">Forgot your password?</a></p>
+<p class="mt-2">No account yet? <a routerLink="/signup">Sign up</a></p>
