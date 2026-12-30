@@ -151,7 +151,7 @@ describe('Login', () => {
     await logIn(page);
 
     expect(page.submitButton.getAttribute('aria-disabled')).toBe('true');
-    expect(page.element.querySelector('[role=progressbar]')).not.toBeNull();
+    expect(page.submitButton.querySelector('[aria-label="Please wait"]')).not.toBeNull();
 
     await page.submit();
     expect(login).toHaveBeenCalledTimes(1);
