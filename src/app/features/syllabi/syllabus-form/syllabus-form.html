@@ -1,48 +1,38 @@
 @if (subjects().length === 0) {
   <p>There are no subjects to choose from. An administrator needs to add one first.</p>
-} @else if (offeredSchoolYears().length === 0) {
+} @else if (schoolYearOptions().length === 0) {
   <p>There are no open school years. An administrator needs to add or reopen one first.</p>
 } @else {
-  <form novalidate (submit)="submit($event)">
-    <mat-form-field>
-      <mat-label>Title</mat-label>
-      <input matInput autocomplete="off" [formField]="form.title" />
-      <mat-error>{{ form.title().errors()[0]?.message }}</mat-error>
-    </mat-form-field>
+  <form class="mt-6 flex max-w-160 flex-col gap-4" novalidate (submit)="submit($event)">
+    <div hlmField>
+      <label hlmFieldLabel for="title">Title</label>
+      <input hlmInput id="title" autocomplete="off" [formField]="form.title" />
+      <hlm-field-error>{{ form.title().errors()[0]?.message }}</hlm-field-error>
+    </div>
 
-    <mat-form-field>
-      <mat-label>Subject</mat-label>
-      <mat-select [formField]="form.subjectId">
-        @for (subject of subjects(); track subject.id) {
-          <mat-option [value]="subject.id"
-            >{{ subject.courseCode }}: {{ subject.title }}</mat-option
-          >
-        }
-      </mat-select>
-      <mat-error>{{ form.subjectId().errors()[0]?.message }}</mat-error>
-    </mat-form-field>
+    <app-select-field label="Subject" [options]="subjectOptions()" [formField]="form.subjectId" />
 
-    <mat-form-field>
-      <mat-label>School year</mat-label>
-      <mat-select [formField]="form.schoolYearId">
-        @for (schoolYear of offeredSchoolYears(); track schoolYear.id) {
-          <mat-option [value]="schoolYear.id">
-            {{ schoolYear.title }}{{ schoolYear.status === 'closed' ? ' (closed)' : '' }}
-          </mat-option>
-        }
-      </mat-select>
-      <mat-error>{{ form.schoolYearId().errors()[0]?.message }}</mat-error>
-    </mat-form-field>
+    <app-select-field
+      label="School year"
+      [options]="schoolYearOptions()"
+      [formField]="form.schoolYearId"
+    />
 
-    <mat-form-field>
-      <mat-label>Description</mat-label>
-      <textarea matInput rows="6" [formField]="form.description"></textarea>
-      <mat-error>{{ form.description().errors()[0]?.message }}</mat-error>
-    </mat-form-field>
+    <div hlmField>
+      <label hlmFieldLabel for="description">Description</label>
+      <textarea
+        hlmTextarea
+        id="description"
+        rows="6"
+        class="field-sizing-fixed resize-y"
+        [formField]="form.description"
+      ></textarea>
+      <hlm-field-error>{{ form.description().errors()[0]?.message }}</hlm-field-error>
+    </div>
 
     <!-- The upload goes here once it is built. -->
-    <section class="file" aria-labelledby="syllabus-file">
-      <h2 id="syllabus-file">File</h2>
+    <section class="rounded-md border p-4 wrap-anywhere" aria-labelledby="syllabus-file">
+      <h2 id="syllabus-file" class="mb-2 font-medium">File</h2>
       @if (syllabus()?.file; as file) {
         <p>
           <strong>{{ file.name }}</strong> stays as it is. Replacing or removing a file is not
