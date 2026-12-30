@@ -4,3 +4,7 @@ allowBuilds:
   lmdb: true
   msgpackr-extract: true
   nx: false
+# @spartan-ng/cli brings in vulnerable versions of these. Each line stops doing anything once the
+# packages that need it ask for a fixed version themselves, and can then be removed.
+overrides:
+  zod@<4.6.6: ^4.6.6
