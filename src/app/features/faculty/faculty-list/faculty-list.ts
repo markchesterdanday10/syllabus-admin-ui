@@ -57,14 +57,6 @@ const ROLE_FILTER: TableFilter = {
 @Component({
   imports: [DataTable, PageHeader, TableCell],
   selector: 'app-faculty-list',
-  styles: `
-    /* The table would break every address in two to keep the column narrow. */
-    .email {
-      display: block;
-      width: max-content;
-      max-width: 240px;
-    }
-  `,
   template: `
     <app-page-header heading="Faculty" />
     <app-data-table
@@ -76,7 +68,8 @@ const ROLE_FILTER: TableFilter = {
       [exportName]="isAdmin() ? 'faculty' : undefined"
     >
       <ng-template appTableCell="email" let-person>
-        <span class="email">{{ person.email }}</span>
+        <!-- The table would break every address in two to keep the column narrow. -->
+        <span class="block w-max max-w-60">{{ person.email }}</span>
       </ng-template>
     </app-data-table>
   `,
