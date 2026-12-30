@@ -7,9 +7,8 @@ For AI assistants. Holds only what the code does not make obvious. Not repeated 
 ## Status (2026-12-30)
 
 - Rebuild of a React + Firebase admin panel. It runs on a mock API while the Express backend is built in the `syllabus-admin-api` repo.
-- Done: 1 foundation, 2 shell and login, 3 shared pieces, 4 subjects and school years, 5 syllabi and My files, 6 faculty and account, 7 dashboard and notifications, 8 browser tests per role and AXE in CI.
-- The frontend roadmap is complete.
-- In progress on `feat/spartan-ui`: replacing Angular Material with spartan/ui. The foundation, dark mode and tests that fit both libraries are done, but no page uses spartan yet.
+- Done: 1 foundation, 2 shell and login, 3 shared pieces, 4 subjects and school years, 5 syllabi and My files, 6 faculty and account, 7 dashboard and notifications, 8 browser tests per role and AXE in CI. That completes the roadmap.
+- In progress on `feat/spartan-ui`: replacing Angular Material with spartan/ui. The shared pieces, shell, menus, messages, dialogs, data table and login page are done. The other forms, the dashboard and the styles of the detail pages are not.
 - Separate later sessions: file upload, preview and download, and avatars (people show as initials).
 
 ## Decisions
@@ -43,7 +42,7 @@ For AI assistants. Holds only what the code does not make obvious. Not repeated 
 
 - **Examples to copy:** `features/subjects/` for list, detail, form and specs; `features/syllabi/` for one set of pages under two addresses (`areaPath`, `areaName` from route data).
 - **Lists:** `shared/data-table`. Its state lives in the URL. `[load]` must be a stable function, and filter options must exist before the table renders.
-- **Forms:** signal forms with `submitForm` (puts API `fieldErrors` on their fields), `rules.ts`, `FormActions`, `PasswordField`.
+- **Forms:** signal forms with `submitForm` (puts API `fieldErrors` on their fields), `rules.ts`, `FormActions`, `PasswordField`. Copy the markup of a field from `login.html`.
 - **Pages:** `PageHeader` (the only h1), `LoadState`, `ConfirmService`, `NotifyService`, `Avatar`, `StatusChip`, `format.ts`.
 - **Charts:** `ChartCard` in `features/dashboard/` shows counts as bars and as a table. Never ship a chart without its table, because the canvas is hidden from screen readers.
 - **Browser tests:** `e2e/fixtures.ts` (`openAs`, `field`, `choose`, `expectMessage`). Add every new page to the list in `e2e/accessibility.spec.ts`.
@@ -51,12 +50,13 @@ For AI assistants. Holds only what the code does not make obvious. Not repeated 
 
 ## Traps
 
-- **Bundle:** the first download is about 555 kB while Material and spartan are both in, and was 491 kB before. It warns at 500 kB. Once any lazy page uses an Angular package file, all of it lands in the main chunk. Avoid `MatTableModule`, `DatePipe` and `formatDate`; keep `chart.js` inside the dashboard page.
+- **Bundle:** the first download is about 422 kB and warns at 500 kB. Once any lazy page uses an Angular package file, all of it lands in the main chunk. Avoid `DatePipe` and `formatDate`. Keep `chart.js` inside the dashboard page and `toast` inside `core/notify/messages.ts`.
 - Reading `.value()` of a failed `resource()` throws. Check `hasValue()` first.
 - Spartan's components are copied into `libs/ui` and are ours to edit. Add only the ones in use with `pnpm ng g @spartan-ng/cli:ui <name>`, because Tailwind puts the classes of all of them in the first download.
-- Styles in components win over Tailwind classes, whatever their specificity. Remove the old styles of an element when it gets classes.
-- A text link must not have a class: `src/tailwind.css` underlines `a:not([class])` only.
-- The build inlines spartan's light colors in `index.html` but not its `.dark` ones. Give `body` a `light-dark()` background when it leaves Material, or dark mode flashes white while loading.
+- Style with Tailwind classes in the template. Styles in components win over them, whatever their specificity, so remove the old ones of an element that gets classes.
+- A text link must not have a class: `src/tailwind.css` colors and underlines `a:not([class])` only. It also draws the focus of everything, so do not add focus styles.
+- The build inlines the `:root` colors in `index.html` but not the `.dark` ones. A color that the page needs before its styles load must use `light-dark()`, like `--background`.
+- A busy button gets `aria-disabled`, because `disabled` drops the focus. A menu opens anyway, so give its button `null` instead of the menu (see `status-menu.ts`).
 - Spartan's spinner is a `role="status"` and its select a `<button role="combobox">`. Find a spinner by its name, and do not count every button.
 - `ConfirmService` reports a failed `action` itself. To show the error on a field, see `delete-account.ts`.
 - Services must not cache user data, or it survives logout.
