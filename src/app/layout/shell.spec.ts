@@ -11,6 +11,7 @@ import { RouterTestingHarness } from '@angular/router/testing';
 import { BehaviorSubject } from 'rxjs';
 import { AuthService } from '../core/auth/auth.service';
 import { User } from '../core/models';
+import { NotificationsService } from './notifications.service';
 import { Shell } from './shell';
 import { testUser } from './test-user';
 
@@ -37,6 +38,7 @@ describe('Shell', () => {
         { provide: MATERIAL_ANIMATIONS, useValue: { animationsDisabled: true } },
         { provide: BreakpointObserver, useValue: { observe: () => wide } },
         { provide: AuthService, useValue: { user } },
+        { provide: NotificationsService, useValue: { list: () => Promise.resolve([]) } },
       ],
     });
     router = await RouterTestingHarness.create(url);

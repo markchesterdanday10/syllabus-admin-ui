@@ -4,10 +4,11 @@ import { MatIconModule } from '@angular/material/icon';
 import { User } from '../core/models';
 import { ThemeMenu } from '../shared/theme-menu/theme-menu';
 import { LoadingBar } from './loading-bar';
+import { NotificationsMenu } from './notifications-menu';
 import { UserMenu } from './user-menu';
 
 @Component({
-  imports: [LoadingBar, MatButtonModule, MatIconModule, ThemeMenu, UserMenu],
+  imports: [LoadingBar, MatButtonModule, MatIconModule, NotificationsMenu, ThemeMenu, UserMenu],
   selector: 'app-header',
   styles: `
     header {
@@ -33,6 +34,7 @@ import { UserMenu } from './user-menu';
         </button>
       }
       <app-theme-menu />
+      <app-notifications-menu />
       <app-user-menu [user]="user()" />
       <app-loading-bar />
     </header>
