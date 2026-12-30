@@ -1,5 +1,6 @@
 import { Component, computed, inject, resource } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { HlmCardImports } from '@spartan-ng/helm/card';
 import { AuthService } from '../../core/auth/auth.service';
 import { DashboardSummary, DEPARTMENT_LABELS, SYLLABUS_STATUS_LABELS } from '../../core/models';
 import { formatDate } from '../../shared/format';
@@ -12,66 +13,8 @@ import { DashboardService } from './dashboard.service';
 const TOP_SUBJECTS = 10;
 
 @Component({
-  imports: [ChartCard, LoadState, PageHeader, RouterLink, StatusChip],
+  imports: [ChartCard, HlmCardImports, LoadState, PageHeader, RouterLink, StatusChip],
   selector: 'app-dashboard',
-  styles: `
-    .cards {
-      display: grid;
-      /* One column, or two where both fit. */
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, max(320px, 40%)), 1fr));
-      gap: var(--app-space-md);
-    }
-
-    .wide {
-      grid-column: 1 / -1;
-    }
-
-    .recent {
-      padding: var(--app-space-md);
-      border: 1px solid var(--mat-sys-outline-variant);
-      border-radius: var(--mat-sys-corner-medium);
-      background: var(--mat-sys-surface);
-    }
-
-    h2 {
-      margin: 0 0 var(--app-space-sm);
-      font: var(--mat-sys-title-medium);
-    }
-
-    p,
-    ul {
-      margin: 0;
-      padding: 0;
-    }
-
-    li {
-      display: grid;
-      justify-items: start;
-      gap: 4px;
-      padding-block: 12px;
-      overflow-wrap: anywhere;
-      list-style: none;
-
-      & + & {
-        border-block-start: 1px solid var(--mat-sys-outline-variant);
-      }
-    }
-
-    .details {
-      color: var(--mat-sys-on-surface-variant);
-      font: var(--mat-sys-body-small);
-    }
-
-    a {
-      border-radius: var(--mat-sys-corner-extra-small);
-      color: var(--mat-sys-primary);
-
-      &:focus-visible {
-        outline: 2px solid var(--mat-sys-primary);
-        outline-offset: 2px;
-      }
-    }
-  `,
   template: `
     <app-page-header heading="Dashboard" />
     <app-load-state
@@ -80,7 +23,10 @@ const TOP_SUBJECTS = 10;
       (retry)="summary.reload()"
     />
     @if (loaded(); as loaded) {
-      <div class="cards">
+      <!-- One column, or two where both fit. -->
+      <div
+        class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,max(--spacing(80),40%)),1fr))] gap-4"
+      >
         <app-chart-card
           heading="Syllabi by status"
           category="Status"
@@ -88,21 +34,26 @@ const TOP_SUBJECTS = 10;
           listPath="/syllabi"
           [rows]="loaded.statuses"
         />
-        <section class="recent">
-          <h2>Recently updated syllabi</h2>
-          <ul>
-            @for (syllabus of loaded.recentSyllabi; track syllabus.id) {
-              <li>
-                <a [routerLink]="['/syllabi', syllabus.id]">{{ syllabus.title }}</a>
-                <span class="details">
-                  {{ syllabus.author.name }}, {{ formatDate(syllabus.updatedAt) }}
-                </span>
-                <app-status-chip [status]="syllabus.status" />
-              </li>
-            } @empty {
-              <li>No syllabi yet.</li>
-            }
-          </ul>
+        <section hlmCard>
+          <div hlmCardHeader>
+            <h2 hlmCardTitle>Recently updated syllabi</h2>
+          </div>
+          <div hlmCardContent>
+            <!-- Safari drops the list role when there are no markers. -->
+            <ul class="divide-y" role="list">
+              @for (syllabus of loaded.recentSyllabi; track syllabus.id) {
+                <li class="grid justify-items-start gap-1 py-3 wrap-anywhere first:pt-0 last:pb-0">
+                  <a [routerLink]="['/syllabi', syllabus.id]">{{ syllabus.title }}</a>
+                  <span class="text-muted-foreground">
+                    {{ syllabus.author.name }}, {{ formatDate(syllabus.updatedAt) }}
+                  </span>
+                  <app-status-chip [status]="syllabus.status" />
+                </li>
+              } @empty {
+                <li>No syllabi yet.</li>
+              }
+            </ul>
+          </div>
         </section>
         <app-chart-card
           heading="People by department"
@@ -119,7 +70,7 @@ const TOP_SUBJECTS = 10;
           [rows]="loaded.schoolYears"
         />
         <app-chart-card
-          class="wide"
+          class="col-span-full"
           heading="Subjects with the most syllabi"
           category="Subject"
           measure="Syllabi"
