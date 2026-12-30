@@ -47,10 +47,10 @@ import { PasswordField } from '../../../shared/password-field/password-field';
         <app-submit-button [pending]="form().submitting()">Save password</app-submit-button>
       </form>
     } @else {
-      <div class="text-xl font-semibold tracking-tight">
-        <!-- No outline, because it is only focused to announce the page. -->
-        <h1 #linkProblem class="outline-none" tabindex="-1">This link does not work</h1>
-      </div>
+      <!-- No outline, because it is only focused to announce the page. -->
+      <h1 #linkProblem class="text-xl font-semibold tracking-tight outline-none" tabindex="-1">
+        This link does not work
+      </h1>
       <p class="text-muted-foreground mt-1">
         The password reset link is incomplete or has expired. Request a new one to continue.
       </p>
