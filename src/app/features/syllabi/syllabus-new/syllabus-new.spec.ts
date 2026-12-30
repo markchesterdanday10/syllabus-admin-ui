@@ -69,7 +69,7 @@ describe('SyllabusNew', () => {
   ])('checks %s (%#)', async (label, text, message) => {
     const page = open();
     await fillIn(page);
-    await page.paste(label, text);
+    await page.type(label, text);
 
     await page.submit();
 
@@ -80,8 +80,8 @@ describe('SyllabusNew', () => {
   it('accepts text at the limits, not counting the spaces around it', async () => {
     const page = open();
     await fillIn(page);
-    await page.paste('Title', ` ${'x'.repeat(200)} `);
-    await page.paste('Description', ` ${'x'.repeat(5000)} `);
+    await page.type('Title', ` ${'x'.repeat(200)} `);
+    await page.type('Description', ` ${'x'.repeat(5000)} `);
 
     await page.submit();
 

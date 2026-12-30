@@ -64,7 +64,7 @@ describe('PasswordForm', () => {
     ['Confirm new password', 'different', 'The passwords do not match.'],
   ])('checks %s (%#)', async (label, text, message) => {
     await fillIn();
-    await page.paste(label, text);
+    await page.type(label, text);
     await page.submit();
 
     expect(await page.errors(label)).toEqual([message]);

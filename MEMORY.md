@@ -63,7 +63,7 @@ For AI assistants. Holds only what the code does not make obvious. Not repeated 
 - Do not poll the API on a timer: it could keep the session of someone who walked away alive.
 - The mock resets on reload. In browser tests, move between pages by clicking.
 - The mock fails `/api` calls that have no handler. Add the handler in `src/mocks/handlers/`.
-- In specs, preload lazy imports in `beforeAll` and use `paste` for long text. Do not wait on `whenStable` while a request is unanswered.
+- In specs, preload lazy imports in `beforeAll`. Do not wait on `whenStable` while a request is unanswered.
 - Run AXE only after the h1 shows, or it reports false findings.
 - The repo uses SHA-256 Git hashes. GitHub Actions needs `actions/checkout@v7`.
 
