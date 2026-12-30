@@ -1,6 +1,6 @@
 import { AxeBuilder } from '@axe-core/playwright';
-import { Page } from '@playwright/test';
-import { Account, expect, expectHeading, openAs, test } from './fixtures';
+import { Locator, Page } from '@playwright/test';
+import { Account, expect, expectHeading, field, openAs, test } from './fixtures';
 
 /** The third part is something that only shows once the page has loaded its data. */
 type PageRow = [path: string, heading: string, loaded?: string];
@@ -66,7 +66,8 @@ for (const [account, rows] of Object.entries(SIGNED_IN) as [Account, PageRow[]][
 test('form errors', async ({ page }) => {
   await page.goto('/signup');
   await page.getByRole('button', { name: 'Sign up' }).click();
-  await expect(page.locator('mat-error').first()).toBeVisible();
+  await expect(page.getByText('Enter your employee ID.')).toBeVisible();
+  await expect(field(page, 'Employee ID')).toHaveAccessibleDescription('Enter your employee ID.');
   await expectNoViolations(page);
 });
 
@@ -135,7 +136,7 @@ async function expectAccessible(page: Page, [, heading, loaded]: PageRow): Promi
   if (loaded) {
     await expect(page.getByText(loaded).first()).toBeVisible();
   }
-  await expect(page.locator('mat-progress-spinner, mat-progress-bar')).toHaveCount(0);
+  await expect(loaders(page)).toHaveCount(0);
 
   for (const colorScheme of ['light', 'dark'] as const) {
     await changeSystemTheme(page, colorScheme);
@@ -150,6 +151,13 @@ async function expectAccessible(page: Page, [, heading, loaded]: PageRow): Promi
     ),
   );
   expect(scrollsSideways, 'scrolls sideways at 320px').toBe(false);
+}
+
+/** Progress bars and spinners, also those that are still invisible because the load may be quick. */
+function loaders(page: Page): Locator {
+  return page
+    .getByRole('progressbar', { includeHidden: true })
+    .or(page.getByLabel(/^(Loading|Please wait)/));
 }
 
 /** The page follows a moment later, and a scan should not start before that. */

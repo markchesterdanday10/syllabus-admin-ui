@@ -67,9 +67,9 @@ export async function expectHeading(page: Page, name: string): Promise<void> {
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(name);
 }
 
-/** The short message at the bottom of the screen. */
+/** The short message at the bottom of the screen, which screen readers announce. */
 export async function expectMessage(page: Page, text: string): Promise<void> {
-  await expect(page.locator('mat-snack-bar-container')).toContainText(text);
+  await expect(page.locator('[aria-live]').getByText(text, { exact: true })).toBeVisible();
 }
 
 /** Answers the open question. */
