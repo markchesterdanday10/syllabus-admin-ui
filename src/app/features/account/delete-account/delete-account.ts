@@ -9,13 +9,13 @@ import { PasswordField } from '../../../shared/password-field/password-field';
 import { AccountService } from '../account.service';
 
 @Component({
+  host: { class: 'mt-8 block border-t' },
   imports: [FormField, HlmButton, PasswordField],
   selector: 'app-delete-account',
-  styleUrl: '../account-section.scss',
   template: `
-    <h2>Delete account</h2>
+    <h2 class="mt-8 mb-3 text-base font-semibold">Delete account</h2>
     <p>Your syllabi and comments are kept. You will not be able to log in again.</p>
-    <form novalidate (submit)="submit($event)">
+    <form class="mt-4 flex flex-col gap-4" novalidate (submit)="submit($event)">
       <!-- Tells password managers whose password this is. -->
       <input hidden readonly autocomplete="username" [value]="email()" />
 
@@ -26,7 +26,7 @@ import { AccountService } from '../account.service';
       />
 
       <!-- The dialog shows the progress. -->
-      <button hlmBtn variant="outline" type="submit">Delete account</button>
+      <button hlmBtn class="self-start" variant="outline" type="submit">Delete account</button>
     </form>
   `,
 })
