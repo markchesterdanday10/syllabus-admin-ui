@@ -25,7 +25,7 @@ describe('ResetPassword', () => {
 
   function expectLinkProblem(page: FormPage<ResetPassword>): void {
     expect(page.element.querySelector('form')).toBeNull();
-    expect(page.element.querySelector('h1')?.textContent).toBe('This link does not work');
+    expect(page.element.querySelector('h1')?.textContent.trim()).toBe('This link does not work');
     expect(page.element.querySelector('a[href="/forgot-password"]')).not.toBeNull();
   }
 
