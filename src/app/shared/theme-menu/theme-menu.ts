@@ -1,8 +1,9 @@
 import { Component, computed, inject } from '@angular/core';
-import { MatButtonModule } from '@angular/material/button';
-import { MatIconModule } from '@angular/material/icon';
-import { MatMenuModule } from '@angular/material/menu';
-import { MatTooltipModule } from '@angular/material/tooltip';
+import { NgIcon, provideIcons } from '@ng-icons/core';
+import { lucideMonitor, lucideMoon, lucideSun } from '@ng-icons/lucide';
+import { HlmButton } from '@spartan-ng/helm/button';
+import { HlmDropdownMenuImports } from '@spartan-ng/helm/dropdown-menu';
+import { HlmTooltip } from '@spartan-ng/helm/tooltip';
 import { ThemePreference, ThemeService } from '../../core/theme/theme.service';
 
 interface ThemeOption {
@@ -12,37 +13,45 @@ interface ThemeOption {
 }
 
 const THEME_OPTIONS: ThemeOption[] = [
-  { value: 'light', label: 'Light', icon: 'light_mode' },
-  { value: 'dark', label: 'Dark', icon: 'dark_mode' },
-  { value: 'system', label: 'System', icon: 'computer' },
+  { value: 'light', label: 'Light', icon: 'lucideSun' },
+  { value: 'dark', label: 'Dark', icon: 'lucideMoon' },
+  { value: 'system', label: 'System', icon: 'lucideMonitor' },
 ];
 
 @Component({
-  imports: [MatButtonModule, MatIconModule, MatMenuModule, MatTooltipModule],
+  imports: [HlmButton, HlmDropdownMenuImports, HlmTooltip, NgIcon],
+  providers: [provideIcons({ lucideMonitor, lucideMoon, lucideSun })],
   selector: 'app-theme-menu',
   template: `
     <button
-      matIconButton
+      hlmBtn
+      variant="ghost"
+      size="icon-lg"
       type="button"
-      matTooltip="Theme"
+      hlmTooltip="Theme"
+      align="end"
       [attr.aria-label]="'Theme: ' + selected().label"
-      [matMenuTriggerFor]="menu"
+      [hlmDropdownMenuTrigger]="menu"
     >
-      <mat-icon>{{ selected().icon }}</mat-icon>
+      <ng-icon [name]="selected().icon" />
     </button>
-    <mat-menu #menu="matMenu">
-      @for (option of options; track option.value) {
-        <button
-          mat-menu-item
-          role="menuitemradio"
-          [attr.aria-checked]="option.value === selected().value"
-          (click)="theme.setPreference(option.value)"
-        >
-          <mat-icon>{{ option.icon }}</mat-icon>
-          <span>{{ option.label }}</span>
-        </button>
-      }
-    </mat-menu>
+    <ng-template #menu>
+      <hlm-dropdown-menu aria-label="Theme">
+        @for (option of options; track option.value) {
+          <button
+            hlmDropdownMenuRadio
+            type="button"
+            [checked]="option.value === selected().value"
+            [keepOpen]="false"
+            (triggered)="theme.setPreference(option.value)"
+          >
+            <ng-icon [name]="option.icon" />
+            {{ option.label }}
+            <hlm-dropdown-menu-radio-indicator />
+          </button>
+        }
+      </hlm-dropdown-menu>
+    </ng-template>
   `,
 })
 export class ThemeMenu {
