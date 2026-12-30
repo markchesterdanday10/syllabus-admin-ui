@@ -11,7 +11,7 @@ import { SubjectsService } from '../../subjects/subjects.service';
 import { subjectWith } from '../../subjects/testing';
 import { SyllabiService } from '../syllabi.service';
 import { SyllabusForm } from '../syllabus-form/syllabus-form';
-import { fileNote, linksNamed, optionsOf } from '../syllabus-form/testing';
+import { fileNote, linksNamed } from '../syllabus-form/testing';
 import { syllabusWith, userWith } from '../testing';
 import { SyllabusEdit } from './syllabus-edit';
 
@@ -61,13 +61,12 @@ describe('SyllabusEdit', () => {
   });
 
   const alertText = () => page.element.querySelector('[role=alert]')?.textContent.trim();
-  const chosen = () =>
-    [...page.element.querySelectorAll('mat-select')].map(({ textContent }) => textContent.trim());
 
   it('starts with the saved values, even a school year that has closed', async () => {
     expect(await page.value('Title')).toBe('Title of x1');
     expect(await page.value('Description')).toBe('First line\nSecond line');
-    expect(chosen()).toEqual(['WEB-101: Web Fundamentals', 'SY 2026-2027 (closed)']);
+    expect(await page.value('Subject')).toBe('WEB-101: Web Fundamentals');
+    expect(await page.value('School year')).toBe('SY 2026-2027 (closed)');
   });
 
   it.each(['/my-files', '/syllabi'])('saves and opens the syllabus in %s', async (areaPath) => {
@@ -95,7 +94,7 @@ describe('SyllabusEdit', () => {
   });
 
   it('offers the open school years and the one the syllabus has', async () => {
-    expect(await optionsOf(page, 'School year')).toEqual(['SY 2026-2027 (closed)', 'SY 2027-2028']);
+    expect(await page.options('School year')).toEqual(['SY 2026-2027 (closed)', 'SY 2027-2028']);
   });
 
   it('still offers the closed school year after another one was chosen', async () => {

@@ -64,21 +64,18 @@ describe('SyllabusComments', () => {
 
   const heading = () => page.element.querySelector('h2')?.textContent;
   const bodies = () => [...page.element.querySelectorAll('li .body')].map((e) => e.textContent);
-  const alertText = () => page.element.querySelector('[role=alert]')?.textContent.trim();
+  /** Not the first alert of the page, because an error of the form can be one too. */
+  const alertText = () =>
+    page.element.querySelector('app-load-state [role=alert]')?.textContent.trim();
   const isEmpty = () => page.element.textContent.includes('No comments yet.');
   const textarea = () => page.element.querySelector('textarea') as HTMLTextAreaElement;
 
-  /** In one go. The harness types letter by letter, which takes seconds for a long text. */
-  function paste(text: string): void {
-    textarea().value = text;
-    textarea().dispatchEvent(new Event('input'));
-  }
-
-  /** The harness waits until nothing is loading, which is too late for some cases. */
+  /** `page` waits until nothing is loading, which is too late for some cases. */
   async function postNow(text: string): Promise<void> {
     await vi.waitFor(() => expect(textarea()).not.toBeNull());
     TestBed.tick();
-    paste(text);
+    textarea().value = text;
+    textarea().dispatchEvent(new Event('input'));
     const calls = addComment.mock.calls.length;
     page.submitButton.click();
     await vi.waitFor(() => expect(addComment).toHaveBeenCalledTimes(calls + 1));
@@ -158,7 +155,7 @@ describe('SyllabusComments', () => {
     ['2001 characters', 'x'.repeat(2001), 'Use at most 2000 characters.'],
   ])('does not post %s', async (_what, text, message) => {
     await open();
-    paste(text);
+    await page.type(LABEL, text);
     await page.submit();
 
     expect(await page.errors(LABEL)).toEqual([message]);
@@ -168,7 +165,7 @@ describe('SyllabusComments', () => {
 
   it('posts 2000 characters, not counting spaces around them', async () => {
     await open();
-    paste(` ${'x'.repeat(2000)} `);
+    await page.type(LABEL, ` ${'x'.repeat(2000)} `);
     await page.submit();
 
     expect(addComment).toHaveBeenCalledExactlyOnceWith('x1', { body: 'x'.repeat(2000) });

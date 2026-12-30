@@ -6,7 +6,7 @@ import { schoolYearWith } from '../../school-years/testing';
 import { SubjectsService } from '../../subjects/subjects.service';
 import { subjectWith } from '../../subjects/testing';
 import { SyllabiService } from '../syllabi.service';
-import { fileNote, linksNamed, optionsOf } from '../syllabus-form/testing';
+import { fileNote, linksNamed } from '../syllabus-form/testing';
 import { SyllabusNew } from './syllabus-new';
 
 const MY_FILES = { areaPath: '/my-files', areaName: 'My files' };
@@ -114,14 +114,14 @@ describe('SyllabusNew', () => {
   });
 
   it('names subjects by code and title', async () => {
-    expect(await optionsOf(open(), 'Subject')).toEqual([
+    expect(await open().options('Subject')).toEqual([
       'WEB-101: Web Fundamentals',
       'WEB-201: Mobile Apps',
     ]);
   });
 
   it('offers only open school years', async () => {
-    expect(await optionsOf(open(), 'School year')).toEqual(['SY 2027-2028', 'SY 2026-2027']);
+    expect(await open().options('School year')).toEqual(['SY 2027-2028', 'SY 2026-2027']);
   });
 
   it('says that a file cannot be attached yet, without a control for it', async () => {
@@ -129,7 +129,10 @@ describe('SyllabusNew', () => {
     await page.settle();
 
     expect(fileNote(page)).toBe('Attaching a file is not available yet.');
-    expect(page.element.querySelectorAll('button, input[type=file]')).toHaveLength(1);
+    expect(page.labels()).toEqual(['Title', 'Subject', 'School year', 'Description']);
+    // A select can be a button too.
+    const buttons = [...page.element.querySelectorAll('button:not([role=combobox])')];
+    expect(buttons).toEqual([page.submitButton]);
   });
 
   it.each([
