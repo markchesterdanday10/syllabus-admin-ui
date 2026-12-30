@@ -4,11 +4,10 @@ For AI assistants. Holds only what the code does not make obvious. Not repeated 
 
 **Before editing:** follow "Project Memory" in `CLAUDE.md`, which says when to update this file and in what format. This repo is public: no secrets, real names, real emails or private URLs.
 
-## Status (2026-12-30)
+## Status (2026-12-31)
 
 - Rebuild of a React + Firebase admin panel. It runs on a mock API while the Express backend is built in the `syllabus-admin-api` repo.
-- Done: 1 foundation, 2 shell and login, 3 shared pieces, 4 subjects and school years, 5 syllabi and My files, 6 faculty and account, 7 dashboard and notifications, 8 browser tests per role and AXE in CI. That completes the roadmap.
-- In progress, in parts: replacing Angular Material with spartan/ui. Part 1 has the shared pieces, shell, menus, messages, dialogs, data table and login page. Part 2 has the other forms, the dashboard and the styles of the detail pages, and then removes Material.
+- Done: 1 foundation, 2 shell and login, 3 shared pieces, 4 subjects and school years, 5 syllabi and My files, 6 faculty and account, 7 dashboard and notifications, 8 browser tests per role and AXE in CI. That completes the roadmap. Spartan/ui then replaced Angular Material on every page.
 - Separate later sessions: file upload, preview and download, and avatars (people show as initials).
 
 ## Decisions
@@ -16,7 +15,8 @@ For AI assistants. Holds only what the code does not make obvious. Not repeated 
 - Signup is open to anyone and always creates a faculty account. To be revisited.
 - Login is an httpOnly cookie plus an XSRF token. Never keep anything sensitive in localStorage.
 - State is signals in services and components. No NgRx.
-- Spartan/ui replaces Angular Material: `mira` style, neutral greys with the app's blue, Lucide icons, Open Sans. Pages may look mixed until it is done.
+- The UI is spartan/ui: `mira` style, neutral greys with the app's blue, Lucide icons, Open Sans. Do not add Angular Material again; `@angular/cdk` stays, because spartan needs it.
+- Borders of fields stay as faint as spartan has them (1.26:1), although WCAG AA asks for 3:1.
 - `src/app/core/models/` is the source of truth for data shapes; `docs/openapi.yaml` and `src/mocks/` must match it. Change all three together.
 - Seed data is made up. Never commit real records. The backend's `src/testing/seed.ts` holds the same records: change both together.
 - Syllabus status will later follow from criteria instead of being set by hand. Until then, keep the manual status as it is.
@@ -36,24 +36,24 @@ For AI assistants. Holds only what the code does not make obvious. Not repeated 
 
 ## Open questions (ask the owner, do not assume)
 
-- "Open points" in `docs/openapi.yaml`, and whether input borders get stronger than spartan's, which are 1.26:1 while WCAG AA asks for 3:1.
+- "Open points" in `docs/openapi.yaml`.
 
 ## Reuse before writing
 
 - **Examples to copy:** `features/subjects/` for list, detail, form and specs; `features/syllabi/` for one set of pages under two addresses (`areaPath`, `areaName` from route data).
 - **Lists:** `shared/data-table`. Its state lives in the URL. `[load]` must be a stable function, and filter options must exist before the table renders.
-- **Forms:** signal forms with `submitForm` (puts API `fieldErrors` on their fields), `rules.ts`, `FormActions`, `PasswordField`. Copy the markup of a field from `login.html`.
-- **Pages:** `PageHeader` (the only h1), `LoadState`, `ConfirmService`, `NotifyService`, `Avatar`, `StatusChip`, `format.ts`.
+- **Forms:** signal forms with `submitForm` (puts API `fieldErrors` on their fields), `rules.ts`, `FormActions`, `PasswordField`, `SelectField`. Copy the markup of a field from `subject-form.html`. A text area needs `field-sizing-fixed`, or it ignores `rows`.
+- **Pages:** `PageHeader` (the only h1), `LoadState`, `ConfirmService`, `NotifyService`, `DetailList`, `Avatar`, `StatusChip`, `format.ts`.
 - **Charts:** `ChartCard` in `features/dashboard/` shows counts as bars and as a table. Never ship a chart without its table, because the canvas is hidden from screen readers.
 - **Browser tests:** `e2e/fixtures.ts` (`openAs`, `field`, `choose`, `expectMessage`). Add every new page to the list in `e2e/accessibility.spec.ts`.
 - **Specs:** `shared/testing.ts` (`press`, `openDialog`, `chooseMenuItem`: by role and name, never by a library's tags), `shared/forms/testing.ts` (`openFormPage`, `apiFailure`), `layout/test-user.ts`, `features/syllabi/testing.ts`, `mocks/testing.ts`, `stubCanvas` for charts.
 
 ## Traps
 
-- **Bundle:** the first download is about 422 kB and warns at 500 kB. Once any lazy page uses an Angular package file, all of it lands in the main chunk. Avoid `DatePipe` and `formatDate`. Keep `chart.js` inside the dashboard page and `toast` inside `core/notify/messages.ts`.
+- **Bundle:** the first download is about 402 kB and warns at 500 kB. Once any lazy page uses an Angular package file, all of it lands in the main chunk. Avoid `DatePipe` and `formatDate`. Keep `chart.js` inside the dashboard page and `toast` inside `core/notify/messages.ts`.
 - Reading `.value()` of a failed `resource()` throws. Check `hasValue()` first.
 - Spartan's components are copied into `libs/ui` and are ours to edit. Add only the ones in use with `pnpm ng g @spartan-ng/cli:ui <name>`, because Tailwind puts the classes of all of them in the first download.
-- Style with Tailwind classes in the template. Styles in components win over them, whatever their specificity, so remove the old ones of an element that gets classes.
+- Style with Tailwind classes in the template, not with component styles, which win over any class. A class that competes with a component's own host class may need `!`, because the order in the CSS decides.
 - A text link must not have a class: `src/tailwind.css` colors and underlines `a:not([class])` only. It also draws the focus of everything, so do not add focus styles.
 - The build inlines the `:root` colors in `index.html` but not the `.dark` ones. A color that the page needs before its styles load must use `light-dark()`, like `--background`.
 - A busy button gets `aria-disabled`, because `disabled` drops the focus. A menu opens anyway, so give its button `null` instead of the menu (see `status-menu.ts`).
