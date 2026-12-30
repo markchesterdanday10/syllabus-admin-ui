@@ -19,7 +19,7 @@
   (retry)="syllabus.reload()"
 />
 @if (loaded(); as syllabus) {
-  <dl>
+  <dl appDetailList class="max-w-270">
     <div>
       <dt>Status</dt>
       <dd><app-status-chip [status]="syllabus.status" /></dd>
@@ -33,7 +33,9 @@
           {{ syllabus.author.name }}
         }
       </dd>
-      <dd class="secondary">{{ departmentLabels[syllabus.author.department] }}</dd>
+      <dd class="text-xs/relaxed text-muted-foreground">
+        {{ departmentLabels[syllabus.author.department] }}
+      </dd>
     </div>
     <div>
       <dt>Subject</dt>
@@ -53,7 +55,7 @@
       <dt>File</dt>
       @if (syllabus.file; as file) {
         <dd>{{ file.name }}</dd>
-        <dd class="secondary">{{ formatFileSize(file.sizeBytes) }}</dd>
+        <dd class="text-xs/relaxed text-muted-foreground">{{ formatFileSize(file.sizeBytes) }}</dd>
       } @else {
         <dd>No file attached</dd>
       }
@@ -72,8 +74,8 @@
     </div>
   </dl>
   <section>
-    <h2>Description</h2>
-    <p>{{ syllabus.description }}</p>
+    <h2 class="mt-8 mb-3 text-base font-semibold">Description</h2>
+    <p class="max-w-160 whitespace-pre-wrap wrap-anywhere">{{ syllabus.description }}</p>
   </section>
   <section><app-syllabus-comments [syllabusId]="syllabus.id" /></section>
   <section><app-syllabus-versions [syllabusId]="syllabus.id" /></section>
