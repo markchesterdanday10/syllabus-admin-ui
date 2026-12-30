@@ -12,6 +12,7 @@ import { submitForm } from './submit-form';
       <hlm-select-trigger><hlm-select-value /></hlm-select-trigger>
       <hlm-select-content *hlmSelectPortal>
         <hlm-select-item value="wmad">Web and mobile</hlm-select-item>
+        <hlm-select-item value="ba">Business analytics</hlm-select-item>
       </hlm-select-content>
     </hlm-select>
   `,
@@ -48,5 +49,24 @@ describe('Select in a form', () => {
     element.querySelector<HTMLElement>('hlm-select')?.focus();
 
     expect(document.activeElement).toBe(button());
+  });
+
+  it('highlights the option under the mouse only when the mouse moves', async () => {
+    button().dispatchEvent(new MouseEvent('click', { bubbles: true }));
+    await fixture.whenStable();
+    const last = [...document.querySelectorAll('[role=option]')].at(-1) ?? expect.fail('no option');
+    const mouseAt = async (clientY: number) => {
+      last.dispatchEvent(new MouseEvent('mouseenter', { clientY }));
+      last.dispatchEvent(new MouseEvent('mousemove', { clientY, bubbles: true }));
+      await fixture.whenStable();
+    };
+
+    // The list opened under it, and then scrolled under it.
+    await mouseAt(50);
+    await mouseAt(50);
+    expect(last.hasAttribute('data-highlighted')).toBe(false);
+
+    await mouseAt(51);
+    expect(last.hasAttribute('data-highlighted')).toBe(true);
   });
 });
