@@ -47,6 +47,8 @@ export interface Database {
   versions: VersionRecord[];
   comments: CommentRecord[];
   notifications: NotificationRecord[];
+  /** Wrong passwords in a row, by email. The real server forgets them after 15 minutes. */
+  failedLogins: Record<string, number>;
   /** Whose password the mock reset token changes. */
   passwordResetUserId: string;
 }

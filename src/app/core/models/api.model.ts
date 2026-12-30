@@ -25,6 +25,7 @@ export const API_ERROR_CODES = [
   'forbidden',
   'not-found',
   'conflict',
+  'too-many-requests',
   'internal-error',
 ] as const;
 export type ApiErrorCode = (typeof API_ERROR_CODES)[number];

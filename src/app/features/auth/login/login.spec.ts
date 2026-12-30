@@ -109,6 +109,17 @@ describe('Login', () => {
     expect(alertText(page)).toBe('');
   });
 
+  it('explains in the form that there were too many attempts', async () => {
+    const message = 'Too many attempts. Try again in 15 minutes.';
+    login.mockRejectedValue(apiFailure(429, { code: 'too-many-requests', message }));
+    const page = openLogin();
+
+    await logIn(page);
+
+    expect(alertText(page)).toBe(message);
+    expect(apiError).not.toHaveBeenCalled();
+  });
+
   it('allows another attempt after wrong credentials', async () => {
     login.mockRejectedValueOnce(
       apiFailure(401, { code: 'invalid-credentials', message: 'Incorrect email or password.' }),

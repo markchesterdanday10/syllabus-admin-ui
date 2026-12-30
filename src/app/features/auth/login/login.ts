@@ -55,7 +55,7 @@ export class Login {
       },
       (error) => {
         const { code, message } = toApiError(error);
-        if (code === 'invalid-credentials') {
+        if (code === 'invalid-credentials' || code === 'too-many-requests') {
           this.failure.set(message);
         } else {
           this.notify.apiError(error);
