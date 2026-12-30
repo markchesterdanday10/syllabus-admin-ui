@@ -56,6 +56,7 @@ For AI assistants. Holds only what the code does not make obvious. Not repeated 
 - Spartan's components are copied into `libs/ui` and are ours to edit. Add only the ones in use with `pnpm ng g @spartan-ng/cli:ui <name>`, because Tailwind puts the classes of all of them in the first download.
 - Styles in components win over Tailwind classes, whatever their specificity. Remove the old styles of an element when it gets classes.
 - A text link must not have a class: `src/tailwind.css` underlines `a:not([class])` only.
+- The build inlines spartan's light colors in `index.html` but not its `.dark` ones. Give `body` a `light-dark()` background when it leaves Material, or dark mode flashes white while loading.
 - `ConfirmService` reports a failed `action` itself. To show the error on a field, see `delete-account.ts`.
 - Services must not cache user data, or it survives logout.
 - `Router` redirects run before guards, so they must wait for `AuthService.loadSession()`.
