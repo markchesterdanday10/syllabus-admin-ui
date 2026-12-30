@@ -3,6 +3,9 @@
  * Tailwind's classes are in cascade layers, so the styles in styles.scss and in components win over
  * them.
  */
+
+/* Named first, so that Tailwind's color classes win over the color that icons give themselves. */
+@layer ng-icon;
 @import 'tailwindcss' source('./app');
 @source '../libs/ui';
 @import '@spartan-ng/brain/hlm-tailwind-preset.css';
