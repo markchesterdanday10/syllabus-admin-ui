@@ -21,7 +21,7 @@ For AI assistants. Holds only what the code does not make obvious. Not repeated 
 - Seed data is made up. Never commit real records. The backend's `src/testing/seed.ts` holds the same records: change both together.
 - Syllabus status will later follow from criteria instead of being set by hand. Until then, keep the manual status as it is.
 - The backend uses MongoDB for now, and a mix of databases later. Its plans and login limits are in its own `MEMORY.md`.
-- Every merge into `master` gets a version tag, worked out from its commit messages. The backend does the same with its own numbers. `RELEASE.md` explains how.
+- Every merge into `master` gets a version tag and an entry in `CHANGELOG.md`, see `RELEASE.md`. Only the deploy key of the release workflow may push to `master` directly.
 
 ## Who can do what (the API must enforce it too)
 
@@ -74,6 +74,6 @@ For AI assistants. Holds only what the code does not make obvious. Not repeated 
 - Plan first, then build. Atomic commits: each one builds and passes its tests. Messages like `feat(faculty): add faculty list`, without attribution or co-author lines.
 - Branch from `master` and open a pull request. Commit, push or merge only when the owner asks.
 - UI text is plain English in sentence case. Comments only say why.
-- **Before a pull request:** `pnpm lint`, `pnpm format:check`, `pnpm type-check`, `pnpm build`, `pnpm test --watch=false`, `pnpm e2e`. CI runs all but `format:check` and `type-check`.
+- **Before a pull request:** `pnpm lint`, `pnpm format:check`, `pnpm type-check`, `pnpm build`, `pnpm test --watch=false`, `pnpm test:scripts`, `pnpm e2e`. CI runs all but `format:check` and `type-check`.
 - **One spec:** `pnpm ng test --watch=false --include='src/app/features/faculty/**/*.spec.ts'`
 - UI changes are also looked at in a browser. `pnpm e2e` covers roles, light and dark, 320px and AXE, but not whether it looks right.
