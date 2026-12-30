@@ -1,7 +1,7 @@
 import { Component, inject, input, signal } from '@angular/core';
 import { FormField, form, required } from '@angular/forms/signals';
-import { MatButtonModule } from '@angular/material/button';
 import { Router } from '@angular/router';
+import { HlmButton } from '@spartan-ng/helm/button';
 import { NotifyService } from '../../../core/notify/notify.service';
 import { ConfirmService } from '../../../shared/confirm-dialog/confirm.service';
 import { submitForm } from '../../../shared/forms/submit-form';
@@ -9,7 +9,7 @@ import { PasswordField } from '../../../shared/password-field/password-field';
 import { AccountService } from '../account.service';
 
 @Component({
-  imports: [FormField, MatButtonModule, PasswordField],
+  imports: [FormField, HlmButton, PasswordField],
   selector: 'app-delete-account',
   styleUrl: '../account-section.scss',
   template: `
@@ -26,7 +26,7 @@ import { AccountService } from '../account.service';
       />
 
       <!-- The dialog shows the progress. -->
-      <button matButton="outlined" type="submit">Delete account</button>
+      <button hlmBtn variant="outline" type="submit">Delete account</button>
     </form>
   `,
 })

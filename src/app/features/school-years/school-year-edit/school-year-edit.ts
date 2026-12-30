@@ -1,6 +1,6 @@
 import { Component, computed, inject, input, resource } from '@angular/core';
-import { MatButtonModule } from '@angular/material/button';
 import { Router } from '@angular/router';
+import { HlmButton } from '@spartan-ng/helm/button';
 import { SchoolYear } from '../../../core/models';
 import { NotifyService } from '../../../core/notify/notify.service';
 import { ConfirmService } from '../../../shared/confirm-dialog/confirm.service';
@@ -10,12 +10,12 @@ import { SchoolYearForm } from '../school-year-form/school-year-form';
 import { SchoolYearsService } from '../school-years.service';
 
 @Component({
-  imports: [LoadState, MatButtonModule, PageHeader, SchoolYearForm],
+  imports: [HlmButton, LoadState, PageHeader, SchoolYearForm],
   selector: 'app-school-year-edit',
   template: `
     <app-page-header heading="Edit school year" backLink="/school-years" backLabel="School years">
       @if (loaded(); as schoolYear) {
-        <button matButton="outlined" type="button" (click)="delete(schoolYear)">Delete</button>
+        <button hlmBtn variant="outline" type="button" (click)="delete(schoolYear)">Delete</button>
       }
     </app-page-header>
     <app-load-state
