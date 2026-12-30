@@ -138,6 +138,13 @@
   }
 }
 
+/* Spartan draws the edge of cards, menus and dialogs with a shadow, which high contrast mode leaves out. */
+@media (forced-colors: active) {
+  .ring-1 {
+    outline: 1px solid;
+  }
+}
+
 /* Invisible for a moment, so that something that loads quickly does not flash a spinner. */
 @utility appear-late {
   animation: appear-late 0s 250ms backwards;
