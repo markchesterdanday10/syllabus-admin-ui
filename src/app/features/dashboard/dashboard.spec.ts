@@ -99,8 +99,8 @@ describe('Dashboard', () => {
     getSummary.mockResolvedValue(summaryWith({ recentSyllabi }));
     await open();
 
-    expect(links('.recent')).toEqual(['/syllabi/x1', '/syllabi/x2']);
-    expect(texts('.recent li')).toEqual([
+    expect(links('li')).toEqual(['/syllabi/x1', '/syllabi/x2']);
+    expect(texts('li')).toEqual([
       'Web Fundamentals: Day section Sam Torres, Jun 2, 2026 Needs review',
       '<b>Second</b> Sam Torres, Jun 2, 2026 Needs review',
     ]);
@@ -110,7 +110,7 @@ describe('Dashboard', () => {
     getSummary.mockResolvedValue(summaryWith({ recentSyllabi: [], syllabiBySubject: [] }));
     await open();
 
-    expect(texts('.recent li')).toEqual(['No syllabi yet.']);
+    expect(texts('li')).toEqual(['No syllabi yet.']);
     expect(texts('app-chart-card p')).toEqual(['Nothing to count yet.']);
   });
 
