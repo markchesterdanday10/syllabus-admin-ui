@@ -8,7 +8,7 @@ For AI assistants. Holds only what the code does not make obvious. Not repeated 
 
 - Rebuild of a React + Firebase admin panel. It runs on a mock API while the Express backend is built in the `syllabus-admin-api` repo.
 - Done: 1 foundation, 2 shell and login, 3 shared pieces, 4 subjects and school years, 5 syllabi and My files, 6 faculty and account, 7 dashboard and notifications, 8 browser tests per role and AXE in CI. That completes the roadmap.
-- In progress on `feat/spartan-ui`: replacing Angular Material with spartan/ui. The shared pieces, shell, menus, messages, dialogs, data table and login page are done. The other forms, the dashboard and the styles of the detail pages are not.
+- In progress, in parts: replacing Angular Material with spartan/ui. Part 1 has the shared pieces, shell, menus, messages, dialogs, data table and login page. Part 2 has the other forms, the dashboard and the styles of the detail pages, and then removes Material.
 - Separate later sessions: file upload, preview and download, and avatars (people show as initials).
 
 ## Decisions
@@ -36,7 +36,7 @@ For AI assistants. Holds only what the code does not make obvious. Not repeated 
 
 ## Open questions (ask the owner, do not assume)
 
-- "Open points" in `docs/openapi.yaml`.
+- "Open points" in `docs/openapi.yaml`, and whether input borders get stronger than spartan's, which are 1.26:1 while WCAG AA asks for 3:1.
 
 ## Reuse before writing
 
