@@ -1,4 +1,4 @@
-import { Directive } from '@angular/core';
+import { contentChild, Directive, ElementRef, inject } from '@angular/core';
 import {
   BrnPopover,
   provideBrnPopoverConfig,
@@ -6,6 +6,7 @@ import {
 } from '@spartan-ng/brain/popover';
 import { BrnSelect } from '@spartan-ng/brain/select';
 import { classes } from '@spartan-ng/helm/utils';
+import { HlmSelectTrigger } from './hlm-select-trigger';
 
 @Directive({
   selector: '[hlmSelect],hlm-select',
@@ -39,7 +40,18 @@ import { classes } from '@spartan-ng/helm/utils';
   host: { 'data-slot': 'select' },
 })
 export class HlmSelect {
+  private readonly _trigger = contentChild(HlmSelectTrigger);
+
   constructor() {
     classes(() => 'block');
+
+    // Ours. To show what is wrong, a form calls `focus()` on this element, but only the button inside
+    // can take the focus.
+    const element = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
+    element.focus = (options) => this.focus(options);
+  }
+
+  public focus(options?: FocusOptions): void {
+    this._trigger()?.focus(options);
   }
 }
