@@ -3,7 +3,6 @@ import { TestbedHarnessEnvironment } from '@angular/cdk/testing/testbed';
 import { Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { MatButtonHarness } from '@angular/material/button/testing';
-import { MATERIAL_ANIMATIONS } from '@angular/material/core';
 import { MatDialog } from '@angular/material/dialog';
 import { MatDialogHarness } from '@angular/material/dialog/testing';
 import { Router, provideRouter } from '@angular/router';
@@ -35,7 +34,6 @@ describe('DeleteAccount', () => {
         provideRouter([{ path: '**', component: AnyPage }]),
         { provide: AccountService, useValue: { delete: deleteAccount } },
         { provide: NotifyService, useValue: { apiError, success } },
-        { provide: MATERIAL_ANIMATIONS, useValue: { animationsDisabled: true } },
       ],
     });
     const fixture = TestBed.createComponent(DeleteAccount);

@@ -1,6 +1,5 @@
 import { signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { MATERIAL_ANIMATIONS } from '@angular/material/core';
 import { provideRouter, Router, withComponentInputBinding } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { AuthService } from '../../../core/auth/auth.service';
@@ -42,7 +41,6 @@ describe('SubjectDetail', () => {
   async function open(role: Role = 'administrator'): Promise<void> {
     TestBed.configureTestingModule({
       providers: [
-        { provide: MATERIAL_ANIMATIONS, useValue: { animationsDisabled: true } },
         { provide: SubjectsService, useValue: { get, delete: deleteSubject } },
         { provide: SyllabiService, useValue: { list: listSyllabi } },
       ],

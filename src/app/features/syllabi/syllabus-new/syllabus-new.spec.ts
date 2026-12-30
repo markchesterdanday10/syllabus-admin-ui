@@ -1,5 +1,4 @@
 import { TestBed } from '@angular/core/testing';
-import { MATERIAL_ANIMATIONS } from '@angular/material/core';
 import { Router } from '@angular/router';
 import { FormPage, apiFailure, openFormPage } from '../../../shared/forms/testing';
 import { SchoolYearsService } from '../../school-years/school-years.service';
@@ -34,7 +33,6 @@ describe('SyllabusNew', () => {
     ]);
     TestBed.configureTestingModule({
       providers: [
-        { provide: MATERIAL_ANIMATIONS, useValue: { animationsDisabled: true } },
         { provide: SchoolYearsService, useValue: { listAll: listSchoolYears } },
         { provide: SubjectsService, useValue: { listAll: listSubjects } },
         { provide: SyllabiService, useValue: { create } },

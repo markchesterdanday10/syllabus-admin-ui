@@ -1,5 +1,4 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { MATERIAL_ANIMATIONS } from '@angular/material/core';
 import { Router, provideRouter } from '@angular/router';
 import { SchoolYear } from '../../../core/models';
 import { NotifyService } from '../../../core/notify/notify.service';
@@ -29,7 +28,6 @@ describe('SchoolYearEdit', () => {
     TestBed.configureTestingModule({
       providers: [
         provideRouter([{ path: '**', children: [] }]),
-        { provide: MATERIAL_ANIMATIONS, useValue: { animationsDisabled: true } },
         { provide: NotifyService, useValue: { apiError, success } },
         {
           provide: SchoolYearsService,

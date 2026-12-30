@@ -1,6 +1,5 @@
 import { signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { MATERIAL_ANIMATIONS } from '@angular/material/core';
 import { Page, Role, User } from '../../../core/models';
 import { testUser } from '../../../layout/test-user';
 import { TableQuery } from '../../../shared/data-table/table.model';
@@ -17,10 +16,7 @@ describe('FacultyList', () => {
       .mockReset()
       .mockResolvedValue({ items: people, total: people.length, page: 1, pageSize: 10 });
     TestBed.configureTestingModule({
-      providers: [
-        { provide: MATERIAL_ANIMATIONS, useValue: { animationsDisabled: true } },
-        { provide: FacultyService, useValue: { list } },
-      ],
+      providers: [{ provide: FacultyService, useValue: { list } }],
     });
     page = openFormPage(FacultyList, { user: signal<User | null>(testUser({ role })) }, {});
     await page.settle();
