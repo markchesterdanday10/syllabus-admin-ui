@@ -4,7 +4,9 @@ import {
   ChangeDetectionStrategy,
   Component,
   computed,
+  ElementRef,
   input,
+  viewChild,
 } from '@angular/core';
 import { NgIcon, provideIcons } from '@ng-icons/core';
 import { lucideChevronDown } from '@ng-icons/lucide';
@@ -21,6 +23,7 @@ import type { ClassValue } from 'cn';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <button
+      #button
       brnSelectTrigger
       brnFieldControlDescribedBy
       [forceInvalid]="forceInvalid()"
@@ -40,6 +43,8 @@ import type { ClassValue } from 'cn';
 })
 export class HlmSelectTrigger {
   private static _id = 0;
+
+  private readonly _button = viewChild.required<ElementRef<HTMLButtonElement>>('button');
 
   public readonly userClass = input<ClassValue>('', { alias: 'class' });
   protected readonly _computedClass = computed(() =>
@@ -63,4 +68,9 @@ export class HlmSelectTrigger {
     transform: (v: BooleanInput) => (v === '' || v === undefined ? undefined : booleanAttribute(v)),
     alias: 'aria-invalid',
   });
+
+  /** Ours, see `HlmSelect`. */
+  public focus(options?: FocusOptions): void {
+    this._button().nativeElement.focus(options);
+  }
 }
