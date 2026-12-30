@@ -70,6 +70,22 @@ describe('SchoolYearEdit', () => {
     expect(TestBed.inject(Router).url).toBe('/school-years');
   });
 
+  it('asks for the whole date when a part of it was cleared', async () => {
+    await page.settle();
+    const label = [...page.element.querySelectorAll('label')].find(
+      ({ textContent }) => textContent.trim() === 'Start date',
+    );
+    const input = label?.control ?? expect.fail('no start date');
+    // Browsers report a half-filled date this way. The test environment knows no such dates.
+    Object.defineProperty(input, 'validity', { value: { badInput: true } });
+    await page.type('Start date', '');
+    await page.submit();
+
+    expect(await page.errors('Start date')).toEqual(['Enter the whole date.']);
+    expect(await page.isFocused('Start date')).toBe(true);
+    expect(update).not.toHaveBeenCalled();
+  });
+
   it('deletes after confirming and returns to the list', async () => {
     await confirmDelete();
 

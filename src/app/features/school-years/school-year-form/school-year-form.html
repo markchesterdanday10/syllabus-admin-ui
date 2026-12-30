@@ -1,15 +1,17 @@
-<form novalidate (submit)="submit($event)">
-  <mat-form-field>
-    <mat-label>Start date</mat-label>
-    <input matInput type="date" [formField]="form.startDate" />
-    <mat-error>{{ form.startDate().errors()[0]?.message ?? incompleteDate }}</mat-error>
-  </mat-form-field>
+<form class="flex max-w-160 flex-col gap-4" novalidate (submit)="submit($event)">
+  <div hlmField>
+    <label hlmFieldLabel for="startDate">Start date</label>
+    <input hlmInput id="startDate" type="date" [formField]="form.startDate" />
+    <hlm-field-error>
+      {{ form.startDate().errors()[0]?.message ?? incompleteDate }}
+    </hlm-field-error>
+  </div>
 
-  <mat-form-field>
-    <mat-label>End date</mat-label>
-    <input matInput type="date" [formField]="form.endDate" />
-    <mat-error>{{ form.endDate().errors()[0]?.message ?? incompleteDate }}</mat-error>
-  </mat-form-field>
+  <div hlmField>
+    <label hlmFieldLabel for="endDate">End date</label>
+    <input hlmInput id="endDate" type="date" [formField]="form.endDate" />
+    <hlm-field-error>{{ form.endDate().errors()[0]?.message ?? incompleteDate }}</hlm-field-error>
+  </div>
 
   <p aria-live="polite">
     @if (title(); as title) {
@@ -19,15 +21,7 @@
     }
   </p>
 
-  <mat-form-field>
-    <mat-label>Status</mat-label>
-    <mat-select [formField]="form.status">
-      @for (status of statuses; track status) {
-        <mat-option [value]="status">{{ statusLabels[status] }}</mat-option>
-      }
-    </mat-select>
-    <mat-error>{{ form.status().errors()[0]?.message }}</mat-error>
-  </mat-form-field>
+  <app-select-field label="Status" [options]="statusOptions" [formField]="form.status" />
 
   <app-form-actions [pending]="form().submitting()" cancelLink="/school-years">
     {{ schoolYear() ? 'Save changes' : 'Add school year' }}
