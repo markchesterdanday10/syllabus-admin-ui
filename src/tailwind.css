@@ -99,7 +99,7 @@
 
 /*
  * Keyboard focus. Spartan shows it with a faint ring or tint, which does not reach 3:1. This is not in a
- * layer, so that it wins over the classes of its components. Fields change the color of their border.
+ * layer, so that it wins over the classes of its components.
  */
 :where(a, button:not([role='combobox']), [tabindex='0'], [role^='menuitem']):focus-visible {
   outline: 2px solid var(--ring);
@@ -109,6 +109,13 @@
 /* A menu cuts off what is outside of its items. */
 :where([role^='menuitem']):focus-visible {
   outline-offset: -2px;
+}
+
+/* On the border of a field. Without this, a field with an error looks the same with and without focus. */
+:where([data-slot='input'], [data-slot='textarea'], [data-slot='select-trigger']):focus-visible,
+[data-slot='input-group']:has([data-slot='input-group-control']:focus-visible) {
+  outline: 2px solid var(--ring);
+  outline-offset: -1px;
 }
 
 /* Invisible for a moment, so that something that loads quickly does not flash a spinner. */
