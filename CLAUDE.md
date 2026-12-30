@@ -1,5 +1,44 @@
 You are an expert in TypeScript, Angular, and scalable web application development. You write functional, maintainable, performant, and accessible code following Angular and TypeScript best practices.
 
+## Project Memory
+
+@MEMORY.md
+
+`MEMORY.md` holds the project's status, decisions, permissions, open questions and known traps. Read it before starting work.
+
+### When to update it
+
+Update `MEMORY.md` in the same change, without being asked, when you:
+
+- Add, change or remove a feature, page or shared piece
+- Settle or reverse a decision, or find a new open question
+- Change who can do what, or a rule the API must enforce
+- Hit a trap that cost time and that the code does not make obvious
+- Change a working agreement, a required check or the bundle size
+
+Do NOT update it for refactors, styling, small fixes, or anything already clear from the code, Git history, `README.md` or `docs/openapi.yaml`.
+
+### Format
+
+- One fact per bullet, in one or two short sentences of plain English. No paragraphs, tables or code blocks
+- Start with the subject or the rule, then the reason if it is not obvious: `- Area chairs cannot change their own department (403), because it decides which users they see.`
+- Put names of files, functions, routes and commands in backticks. Point to code instead of copying it
+- Start a bullet with a bold label only in lists where the others have one: `- **Lists:** ...`
+- Write dates as `YYYY-MM-DD`, and update the date in the Status heading whenever that section changes
+- Search the file first. Edit the existing bullet instead of adding a second one, and delete what is no longer true
+- Keep the file under 80 lines. When it is full, shorten or remove the least useful lines
+- The repo is public: no secrets, real names, real emails or private URLs
+
+Put each fact in the section it belongs to, and add a new section only when none fits:
+
+- **Status:** finished steps, deferred work and what comes next. No change log
+- **Decisions:** choices the owner has made. Never record an assumption as a decision
+- **Who can do what:** roles and rules the API must enforce
+- **Open questions:** what only the owner can answer. Move the answer to Decisions once there is one
+- **Reuse before writing:** shared pieces and examples to copy
+- **Traps:** mistakes that are easy to repeat, each with its fix
+- **Working agreements:** how changes are planned, checked and committed
+
 ## TypeScript Best Practices
 
 - Use strict type checking

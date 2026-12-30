@@ -1,0 +1,71 @@
+# Project memory: syllabus-admin-ui
+
+For AI assistants. Holds only what the code does not make obvious. Not repeated here: coding rules (`CLAUDE.md`), setup, commands and folders (`README.md`), API details (`docs/openapi.yaml`).
+
+**Before editing:** follow "Project Memory" in `CLAUDE.md`, which says when to update this file and in what format. This repo is public: no secrets, real names, real emails or private URLs.
+
+## Status (2026-12-30)
+
+- Rebuild of a React + Firebase admin panel. Frontend first, on a mock API; the Express backend comes later in its own repo.
+- Done: 1 foundation, 2 shell and login, 3 shared pieces, 4 subjects and school years, 5 syllabi and My files, 6 faculty and account, 7 dashboard and notifications.
+- Next: 8 Playwright per role and AXE in CI.
+- Separate later sessions: file upload, preview and download, and avatars (people show as initials). Backend and migration of the old data.
+
+## Decisions
+
+- Signup is open to anyone and always creates a faculty account. To be revisited.
+- Login is an httpOnly cookie plus an XSRF token. Never keep anything sensitive in localStorage.
+- State is signals in services and components. No NgRx.
+- `src/app/core/models/` is the source of truth for data shapes; `docs/openapi.yaml` and `src/mocks/` must match it. Change all three together.
+- Seed data is made up. Never commit real records.
+
+## Who can do what (the API must enforce it too)
+
+- **administrator:** everything. **area-chair:** reads the lists, sets syllabus status, sees faculty of their own department only. **faculty:** only `/my-files` and `/account`.
+- Edit or delete a syllabus: its author or an administrator (`canEditSyllabus`). Open a faculty page: `canOpenFaculty`.
+- Editing a syllabus stores the old state as a past version and sets the status back to `needs-review`.
+- Subjects and school years still used by a syllabus cannot be deleted (409).
+- Area chairs cannot change their own department (403), because it decides which users they see.
+- The last administrator cannot change role or delete their account (409).
+- Deleting an account keeps its syllabi and comments.
+- Dashboard totals cover all departments for area chairs too. Notifications are only ever the user's own.
+
+## Open questions (ask the owner, do not assume)
+
+- May reviewers set the status of their own syllabi? Allowed for now.
+- PostgreSQL or MongoDB? PostgreSQL was recommended, not confirmed.
+- Rate limits for login, signup and forgot password.
+- "Open points" in `docs/openapi.yaml`.
+
+## Reuse before writing
+
+- **Examples to copy:** `features/subjects/` for list, detail, form and specs; `features/syllabi/` for one set of pages under two addresses (`areaPath`, `areaName` from route data).
+- **Lists:** `shared/data-table`. Its state lives in the URL. `[load]` must be a stable function, and filter options must exist before the table renders.
+- **Forms:** signal forms with `submitForm` (puts API `fieldErrors` on their fields), `rules.ts`, `FormActions`, `PasswordField`.
+- **Pages:** `PageHeader` (the only h1), `LoadState`, `ConfirmService`, `NotifyService`, `Avatar`, `StatusChip`, `format.ts`.
+- **Charts:** `ChartCard` in `features/dashboard/` shows counts as bars and as a table. Never ship a chart without its table, because the canvas is hidden from screen readers.
+- **Specs:** `shared/forms/testing.ts` (`openFormPage`, `apiFailure`), `layout/test-user.ts`, `features/syllabi/testing.ts`, `mocks/testing.ts`, `stubCanvas` for charts.
+
+## Traps
+
+- **Bundle:** the first download is about 491 kB and warns at 500 kB. Once any lazy page uses an Angular package file, all of it lands in the main chunk. Avoid `MatTableModule`, `DatePipe` and `formatDate`; keep `chart.js` inside the dashboard page.
+- Reading `.value()` of a failed `resource()` throws. Check `hasValue()` first.
+- `ConfirmService` reports a failed `action` itself. To show the error on a field, see `delete-account.ts`.
+- Services must not cache user data, or it survives logout.
+- `Router` redirects run before guards, so they must wait for `AuthService.loadSession()`.
+- Header components are created after the first `NavigationEnd`, so they must load once by themselves (see `NotificationsMenu`).
+- Do not poll the API on a timer: it could keep the session of someone who walked away alive.
+- The mock resets on reload. In browser tests, move between pages by clicking.
+- The mock fails `/api` calls that have no handler. Add the handler in `src/mocks/handlers/`.
+- In specs, preload lazy imports in `beforeAll` and use `paste` for long text. Do not wait on `whenStable` while a request is unanswered.
+- Run AXE only after the h1 shows, or it reports false findings.
+- The repo uses SHA-256 Git hashes. GitHub Actions needs `actions/checkout@v7`.
+
+## Working agreements
+
+- Plan first, then build. Atomic commits: each one builds and passes its tests. Messages like `feat(faculty): add faculty list`, without attribution or co-author lines.
+- Branch from `master` and open a pull request. Commit, push or merge only when the owner asks.
+- UI text is plain English in sentence case. Comments only say why.
+- **Before a pull request:** `pnpm lint`, `pnpm format:check`, `pnpm type-check`, `pnpm build`, `pnpm test --watch=false`. CI runs all but `format:check` and `type-check`.
+- **One spec:** `pnpm ng test --watch=false --include='src/app/features/faculty/**/*.spec.ts'`
+- UI changes are also checked in a browser: every role, light and dark, 320px wide, AXE clean.
