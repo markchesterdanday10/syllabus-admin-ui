@@ -1,7 +1,7 @@
 import { Component, inject, input, signal } from '@angular/core';
 import { FormField, form, readonly, required } from '@angular/forms/signals';
-import { MatFormFieldModule } from '@angular/material/form-field';
-import { MatInputModule } from '@angular/material/input';
+import { HlmFieldImports } from '@spartan-ng/helm/field';
+import { HlmInput } from '@spartan-ng/helm/input';
 import { NotifyService } from '../../../core/notify/notify.service';
 import { requiredEmail } from '../../../shared/forms/rules';
 import { SubmitButton } from '../../../shared/forms/submit-button';
@@ -12,21 +12,27 @@ import { submitAndEmpty } from '../submit-and-empty';
 const EMPTY = { email: '', currentPassword: '' };
 
 @Component({
-  imports: [FormField, MatFormFieldModule, MatInputModule, PasswordField, SubmitButton],
+  host: { class: 'mt-8 block border-t' },
+  imports: [FormField, HlmFieldImports, HlmInput, PasswordField, SubmitButton],
   selector: 'app-email-form',
-  styleUrl: '../account-section.scss',
   template: `
-    <h2>Email</h2>
-    <p>You log in with {{ currentEmail() }}.</p>
-    <form novalidate (submit)="submit($event)">
+    <h2 class="mt-8 mb-3 text-base font-semibold">Email</h2>
+    <p class="wrap-anywhere">You log in with {{ currentEmail() }}.</p>
+    <form class="mt-4 flex flex-col gap-4" novalidate (submit)="submit($event)">
       <!-- Tells password managers whose password this is, so they leave the new email alone. -->
       <input hidden readonly autocomplete="username" [value]="currentEmail()" />
 
-      <mat-form-field>
-        <mat-label>New email</mat-label>
-        <input matInput type="email" autocomplete="email" [formField]="form.email" />
-        <mat-error>{{ form.email().errors()[0]?.message }}</mat-error>
-      </mat-form-field>
+      <div hlmField>
+        <label hlmFieldLabel for="change-email-email">New email</label>
+        <input
+          hlmInput
+          id="change-email-email"
+          type="email"
+          autocomplete="email"
+          [formField]="form.email"
+        />
+        <hlm-field-error>{{ form.email().errors()[0]?.message }}</hlm-field-error>
+      </div>
 
       <!-- Not "Current password": every field name on the page is different, for voice control. -->
       <app-password-field
@@ -35,7 +41,9 @@ const EMPTY = { email: '', currentPassword: '' };
         [formField]="form.currentPassword"
       />
 
-      <app-submit-button [pending]="form().submitting()">Change email</app-submit-button>
+      <app-submit-button class="self-start" [pending]="form().submitting()">
+        Change email
+      </app-submit-button>
     </form>
   `,
 })
