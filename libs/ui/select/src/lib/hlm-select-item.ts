@@ -29,9 +29,11 @@ export class HlmSelectItem {
   protected readonly _active = this._brnSelectItem.active;
 
   constructor() {
-    classes(
-      () =>
-        'data-highlighted:bg-accent data-highlighted:text-accent-foreground not-data-[variant=destructive]:data-highlighted:**:text-accent-foreground min-h-7 gap-2 rounded-md px-2 py-1 text-xs/relaxed *:[span]:last:flex *:[span]:last:items-center *:[span]:last:gap-2 relative flex w-full cursor-default items-center outline-hidden select-none data-disabled:pointer-events-none data-disabled:opacity-50 [&_ng-icon]:pointer-events-none [&_ng-icon]:shrink-0',
-    );
+    classes(() => [
+      'data-highlighted:bg-accent data-highlighted:text-accent-foreground not-data-[variant=destructive]:data-highlighted:**:text-accent-foreground min-h-7 gap-2 rounded-md px-2 py-1 text-xs/relaxed *:[span]:last:flex *:[span]:last:items-center *:[span]:last:gap-2 relative flex w-full cursor-default items-center select-none data-disabled:pointer-events-none data-disabled:opacity-50 [&_ng-icon]:pointer-events-none [&_ng-icon]:shrink-0',
+      // Ours, in place of `outline-hidden`. The focus stays on the button while the list is open, and the
+      // tint of the option that the keyboard is on is too faint to see.
+      'in-[:root:has([data-slot=select-trigger]:focus-visible)]:data-highlighted:outline-2 in-[:root:has([data-slot=select-trigger]:focus-visible)]:data-highlighted:-outline-offset-2',
+    ]);
   }
 }
