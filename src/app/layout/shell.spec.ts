@@ -1,7 +1,7 @@
 import { BreakpointObserver } from '@angular/cdk/layout';
 import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
+import { Router, provideRouter } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { BehaviorSubject } from 'rxjs';
 import { AuthService } from '../core/auth/auth.service';
@@ -10,9 +10,6 @@ import { findButton, nameOf, press, pressEscape } from '../shared/testing';
 import { NotificationsService } from './notifications.service';
 import { Shell } from './shell';
 import { testUser } from './test-user';
-
-// Material's sidenav makes the page behind it inert, and spartan's sheet hides it from screen readers.
-const BLOCKED = '[inert], [aria-hidden=true]';
 
 @Component({ template: '<h1>Page</h1><button type="button">Filter</button>' })
 class Page {}
@@ -62,8 +59,8 @@ describe('Shell', () => {
     );
   const menuButton = () => findButton(document, 'Open menu');
   const closeButton = () => findButton(document, 'Close menu');
-  /** Whether the page cannot be used, because the navigation covers it. */
-  const isBlocked = () => document.querySelector('main')?.closest(BLOCKED) !== null;
+  /** Whether the page is hidden from screen readers, because the navigation covers it. */
+  const isBlocked = () => document.querySelector('main')?.closest('[aria-hidden=true]') !== null;
 
   /** Opens the navigation of a narrow screen, which takes the focus and blocks the page. */
   async function openNavigation(): Promise<void> {
@@ -73,6 +70,22 @@ describe('Shell', () => {
       expect(navigation()[0]?.contains(document.activeElement)).toBe(true);
       expect(isBlocked()).toBe(true);
     });
+  }
+
+  /** jsdom has no animations. Returns a function that ends the one of the closing navigation. */
+  function animateClosing(): () => void {
+    let finish: () => void = () => undefined;
+    const animation = {
+      playState: 'running',
+      finished: new Promise<void>((resolve) => (finish = resolve)),
+    };
+    const isClosing = () => document.querySelector('[role=dialog] [data-state=closed]') !== null;
+    Element.prototype.getAnimations = () =>
+      isClosing() ? [animation as unknown as Animation] : [];
+    onTestFinished(() => {
+      Reflect.deleteProperty(Element.prototype, 'getAnimations');
+    });
+    return finish;
   }
 
   async function expectClosed(focused: () => Element | null | undefined): Promise<void> {
@@ -158,6 +171,23 @@ describe('Shell', () => {
       navigation()[0].querySelector<HTMLElement>(`a[href="${path}"]`)?.click();
 
       await expectClosed(focused);
+    });
+
+    it('focuses another page only once the navigation has slid away', async () => {
+      await open('/dashboard', { wide: false });
+      await openNavigation();
+      const link = navigation()[0].querySelector<HTMLElement>('a[href="/syllabi"]');
+      const finish = animateClosing();
+
+      link?.focus();
+      link?.click();
+      await vi.waitFor(() => expect(TestBed.inject(Router).url).toBe('/syllabi'));
+      await settle();
+      expect(isBlocked()).toBe(true);
+      expect(document.activeElement).toBe(link);
+
+      finish();
+      await expectClosed(() => document.querySelector('main'));
     });
 
     it('follows the screen width', async () => {

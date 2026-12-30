@@ -1,101 +1,68 @@
 import { NgOptimizedImage } from '@angular/common';
-import { Component, computed, input, output } from '@angular/core';
-import { MatButtonModule } from '@angular/material/button';
-import { MatIconModule } from '@angular/material/icon';
+import { Component, booleanAttribute, computed, input, output } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
+import { NgIcon, provideIcons } from '@ng-icons/core';
+import {
+  lucideBookOpen,
+  lucideCalendarDays,
+  lucideCircleUser,
+  lucideFileText,
+  lucideFolder,
+  lucideLayoutDashboard,
+  lucideUsers,
+  lucideX,
+} from '@ng-icons/lucide';
+import { HlmButton } from '@spartan-ng/helm/button';
 import { Role } from '../core/models';
 import { navItemsFor } from './nav-items';
 
 @Component({
-  imports: [MatButtonModule, MatIconModule, NgOptimizedImage, RouterLink, RouterLinkActive],
+  host: { class: 'bg-sidebar text-sidebar-foreground block h-full overflow-y-auto' },
+  imports: [HlmButton, NgIcon, NgOptimizedImage, RouterLink, RouterLinkActive],
+  providers: [
+    provideIcons({
+      lucideBookOpen,
+      lucideCalendarDays,
+      lucideCircleUser,
+      lucideFileText,
+      lucideFolder,
+      lucideLayoutDashboard,
+      lucideUsers,
+      lucideX,
+    }),
+  ],
   selector: 'app-sidebar',
-  styles: `
-    nav {
-      padding: var(--app-space-md);
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: var(--app-space-sm);
-      margin-block-end: var(--app-space-lg);
-      color: var(--mat-sys-on-surface);
-      font: var(--mat-sys-title-large);
-      font-weight: 600;
-    }
-
-    .close {
-      margin-inline-start: auto;
-    }
-
-    ul {
-      display: grid;
-      gap: 4px;
-      margin: 0;
-      padding: 0;
-      list-style: none;
-    }
-
-    a {
-      display: flex;
-      align-items: center;
-      gap: var(--app-space-md);
-      min-height: 44px;
-      padding: var(--app-space-sm) var(--app-space-md);
-      border-radius: var(--mat-sys-corner-medium);
-      color: var(--mat-sys-on-surface-variant);
-      font: var(--mat-sys-label-large);
-      text-decoration: none;
-
-      &:hover {
-        background: var(--mat-sys-surface-container-highest);
-      }
-
-      &:focus-visible {
-        outline: 2px solid var(--mat-sys-primary);
-        outline-offset: 2px;
-      }
-
-      &.active {
-        background: var(--mat-sys-primary);
-        color: var(--mat-sys-on-primary);
-      }
-    }
-
-    mat-icon {
-      flex-shrink: 0;
-    }
-
-    /* Forced colors drop the fill that marks the active link. */
-    @media (forced-colors: active) {
-      a.active {
-        border: 2px solid;
-      }
-    }
-  `,
   template: `
     <nav aria-label="Main">
-      <div class="brand">
-        <img ngSrc="/bulsu-logo.png" width="40" height="40" alt="" />
-        <span>CICT</span>
+      <div class="flex min-h-14 items-center gap-2 px-4 text-base font-semibold">
+        <img ngSrc="/bulsu-logo.png" width="32" height="32" alt="" />
+        CICT
         @if (closable()) {
           <button
-            matIconButton
-            class="close"
+            hlmBtn
+            variant="ghost"
+            size="icon-lg"
+            class="ms-auto"
             type="button"
             aria-label="Close menu"
             (click)="closeMenu.emit()"
           >
-            <mat-icon>close</mat-icon>
+            <ng-icon name="lucideX" />
           </button>
         }
       </div>
-      <ul>
+      <ul class="flex flex-col gap-0.5 p-2">
         @for (item of items(); track item.path) {
           <li>
-            <a [routerLink]="item.path" routerLinkActive="active" ariaCurrentWhenActive="page">
-              <mat-icon>{{ item.icon }}</mat-icon>
-              <span>{{ item.label }}</span>
+            <!-- Forced colors drop the fill that marks the current page, so they get a border. -->
+            <a
+              class="hover:bg-sidebar-accent hover:text-sidebar-accent-foreground aria-[current=page]:bg-sidebar-primary aria-[current=page]:text-sidebar-primary-foreground flex min-h-8 items-center gap-2 rounded-md px-2 text-xs/relaxed font-medium pointer-coarse:min-h-11 forced-colors:aria-[current=page]:border-2"
+              routerLinkActive="active"
+              ariaCurrentWhenActive="page"
+              [routerLink]="item.path"
+            >
+              <ng-icon class="shrink-0 text-base" [name]="item.icon" />
+              {{ item.label }}
             </a>
           </li>
         }
@@ -106,7 +73,7 @@ import { navItemsFor } from './nav-items';
 export class Sidebar {
   readonly userRole = input.required<Role>();
   /** Shows a close button, for when the sidebar covers the page. */
-  readonly closable = input(false);
+  readonly closable = input(false, { transform: booleanAttribute });
   readonly closeMenu = output();
 
   protected readonly items = computed(() => navItemsFor(this.userRole()));

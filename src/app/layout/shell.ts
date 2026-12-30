@@ -10,7 +10,6 @@ import {
   viewChild,
 } from '@angular/core';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
-import { MatSidenav, MatSidenavModule } from '@angular/material/sidenav';
 import {
   NavigationEnd,
   NavigationSkipped,
@@ -18,6 +17,7 @@ import {
   Router,
   RouterOutlet,
 } from '@angular/router';
+import { HlmSheet, HlmSheetImports } from '@spartan-ng/helm/sheet';
 import { map } from 'rxjs';
 import { AuthService } from '../core/auth/auth.service';
 import { User } from '../core/models';
@@ -30,92 +30,56 @@ export const WIDE_QUERY = '(min-width: 960px)';
 
 /** The frame around every signed-in page. */
 @Component({
-  imports: [CdkScrollable, Header, MatSidenavModule, RouterOutlet, Sidebar],
+  imports: [CdkScrollable, Header, HlmSheetImports, RouterOutlet, Sidebar],
   providers: [FORM_FIELD_DEFAULTS],
   selector: 'app-shell',
-  styles: `
-    @use '@angular/material' as mat;
-
-    :host {
-      @include mat.sidenav-overrides(
-        (
-          container-width: 240px,
-          container-shape: 0,
-          container-divider-color: var(--mat-sys-outline-variant),
-        )
-      );
-    }
-
-    mat-sidenav-container {
-      height: 100dvh;
-    }
-
-    mat-sidenav {
-      max-width: 85vw;
-    }
-
-    /* Only the page scrolls, so the header never covers the focused element. */
-    mat-sidenav-content {
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-    }
-
-    main {
-      position: relative;
-      flex: 1;
-      min-height: 0;
-      overflow: auto;
-      padding: var(--app-space-lg);
-      /* Focused from code only, to move screen readers and the Tab order to a new page. */
-      outline: none;
-    }
-
-    @media (max-width: 599.98px) {
-      main {
-        padding: var(--app-space-md);
-      }
-    }
-
-    .skip-link {
-      position: fixed;
-      inset-block-start: var(--app-space-sm);
-      inset-inline-start: var(--app-space-sm);
-      z-index: 10;
-      padding: var(--app-space-sm) var(--app-space-md);
-      border-radius: var(--mat-sys-corner-small);
-      background: var(--mat-sys-inverse-surface);
-      color: var(--mat-sys-inverse-on-surface);
-      font: var(--mat-sys-label-large);
-
-      &:focus-visible {
-        outline: 2px solid var(--mat-sys-primary);
-        outline-offset: 2px;
-      }
-
-      &:not(:focus) {
-        transform: translateY(-200%);
-      }
-    }
-  `,
   template: `
     @if (user(); as user) {
-      <a class="skip-link" href="#main" (click)="skipToMain($event)">Skip to main content</a>
-      <mat-sidenav-container>
-        <!-- While permanent, the drawer would still close on Escape without disableClose. -->
-        <mat-sidenav
-          #drawer
-          [mode]="wide() ? 'side' : 'over'"
-          [disableClose]="wide()"
-          [opened]="wide()"
-        >
-          <app-sidebar [userRole]="user.role" [closable]="!wide()" (closeMenu)="drawer.close()" />
-        </mat-sidenav>
-        <mat-sidenav-content>
-          <app-header [user]="user" [showMenuButton]="!wide()" (openMenu)="drawer.open()" />
-          <main #main cdkScrollable id="main" tabindex="-1"><router-outlet /></main>
-        </mat-sidenav-content>
-      </mat-sidenav-container>
+      <a
+        class="bg-foreground text-background fixed start-2 top-2 z-10 rounded-md px-4 py-2 text-xs/relaxed font-medium not-focus:-translate-y-[200%]"
+        href="#main"
+        (click)="skipToMain($event)"
+        >Skip to main content</a
+      >
+      <div class="flex h-dvh">
+        @if (wide()) {
+          <app-sidebar
+            class="border-sidebar-border w-60 shrink-0 border-e"
+            [userRole]="user.role"
+          />
+        } @else {
+          <!-- The label is bound, because a plain attribute would name this element too. Without the
+               null, the sheet would point to a title that is not there. -->
+          <hlm-sheet
+            side="left"
+            [aria-label]="'Menu'"
+            [aria-labelledby]="null"
+            (closed)="sidebarClosed()"
+          >
+            <hlm-sheet-content
+              *hlmSheetPortal
+              class="data-[side=left]:w-60"
+              [showCloseButton]="false"
+            >
+              <app-sidebar [userRole]="user.role" closable (closeMenu)="closeSidebar()" />
+            </hlm-sheet-content>
+          </hlm-sheet>
+        }
+        <!-- Only the page scrolls, so the header never covers the focused element. -->
+        <div class="flex min-w-0 flex-1 flex-col">
+          <app-header [user]="user" [showMenuButton]="!wide()" (openMenu)="openSidebar()" />
+          <!-- Focused from code only, to move screen readers and the Tab order to a new page. -->
+          <main
+            #main
+            cdkScrollable
+            class="relative min-h-0 flex-1 overflow-auto p-4 outline-none sm:p-6"
+            id="main"
+            tabindex="-1"
+          >
+            <router-outlet />
+          </main>
+        </div>
+      </div>
     }
   `,
 })
@@ -123,8 +87,10 @@ export class Shell {
   private readonly auth = inject(AuthService);
   private readonly injector = inject(Injector);
   private readonly router = inject(Router);
-  private readonly drawer = viewChild(MatSidenav);
   private readonly main = viewChild<unknown, ElementRef<HTMLElement>>('main', { read: ElementRef });
+  /** Holds the sidebar on narrow screens. */
+  private readonly sheet = viewChild(HlmSheet);
+  private focusMainAfterClosing = false;
 
   /**
    * Keeps the last user when the session ends, so that the page stays as it was for the moment it
@@ -150,7 +116,7 @@ export class Shell {
     this.router.events.pipe(takeUntilDestroyed()).subscribe((event) => {
       // Choosing the link of the current page is a skipped navigation.
       if (event instanceof NavigationStart || event instanceof NavigationSkipped) {
-        this.closeDrawer();
+        this.closeSidebar();
       } else if (event instanceof NavigationEnd) {
         const path = pathOf(event.urlAfterRedirects);
         // Filters and paging change only the query, and must not take focus from their controls.
@@ -165,12 +131,22 @@ export class Shell {
   protected skipToMain(event: Event): void {
     // Followed as a link, "#main" would resolve against the base URL and leave the page.
     event.preventDefault();
-    this.main()?.nativeElement.focus();
+    this.focusMain();
   }
 
-  private closeDrawer(): void {
-    if (!this.wide()) {
-      void this.drawer()?.close();
+  protected openSidebar(): void {
+    this.focusMainAfterClosing = false;
+    this.sheet()?.open();
+  }
+
+  protected closeSidebar(): void {
+    this.sheet()?.close();
+  }
+
+  /** The focus is back on the menu button by now, which is right unless another page was opened. */
+  protected sidebarClosed(): void {
+    if (this.focusMainAfterClosing) {
+      this.focusMain();
     }
   }
 
@@ -178,8 +154,16 @@ export class Shell {
     const main = this.main()?.nativeElement;
     if (main) {
       main.scrollTop = 0;
-      main.focus({ preventScroll: true });
+      // The sidebar can still be closing. Until it is gone, it hides the page from screen readers.
+      this.focusMainAfterClosing = main.closest('[aria-hidden=true]') !== null;
+      if (!this.focusMainAfterClosing) {
+        this.focusMain();
+      }
     }
+  }
+
+  private focusMain(): void {
+    this.main()?.nativeElement.focus({ preventScroll: true });
   }
 }
 

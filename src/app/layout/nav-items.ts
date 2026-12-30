@@ -4,20 +4,25 @@ import { Role } from '../core/models';
 export interface NavItem {
   path: string;
   label: string;
-  /** Material Symbols name. */
+  /** Name of a Lucide icon, which the sidebar has to provide. */
   icon: string;
   /** Who sees the link. Everyone when left out. */
   roles?: readonly Role[];
 }
 
 const NAV_ITEMS: readonly NavItem[] = [
-  { path: '/dashboard', label: 'Dashboard', icon: 'dashboard', roles: REVIEWER_ROLES },
-  { path: '/syllabi', label: 'Syllabi', icon: 'description', roles: REVIEWER_ROLES },
-  { path: '/school-years', label: 'School years', icon: 'calendar_month', roles: REVIEWER_ROLES },
-  { path: '/subjects', label: 'Subjects', icon: 'menu_book', roles: REVIEWER_ROLES },
-  { path: '/faculty', label: 'Faculty', icon: 'group', roles: REVIEWER_ROLES },
-  { path: '/my-files', label: 'My files', icon: 'folder' },
-  { path: '/account', label: 'Account', icon: 'account_circle' },
+  { path: '/dashboard', label: 'Dashboard', icon: 'lucideLayoutDashboard', roles: REVIEWER_ROLES },
+  { path: '/syllabi', label: 'Syllabi', icon: 'lucideFileText', roles: REVIEWER_ROLES },
+  {
+    path: '/school-years',
+    label: 'School years',
+    icon: 'lucideCalendarDays',
+    roles: REVIEWER_ROLES,
+  },
+  { path: '/subjects', label: 'Subjects', icon: 'lucideBookOpen', roles: REVIEWER_ROLES },
+  { path: '/faculty', label: 'Faculty', icon: 'lucideUsers', roles: REVIEWER_ROLES },
+  { path: '/my-files', label: 'My files', icon: 'lucideFolder' },
+  { path: '/account', label: 'Account', icon: 'lucideCircleUser' },
 ];
 
 export function navItemsFor(role: Role): NavItem[] {
