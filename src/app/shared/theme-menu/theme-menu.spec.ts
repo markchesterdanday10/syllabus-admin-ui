@@ -8,6 +8,7 @@ describe('ThemeMenu', () => {
   afterEach(() => {
     localStorage.clear();
     document.documentElement.style.colorScheme = '';
+    document.documentElement.classList.remove('dark');
   });
 
   it('changes the theme and names the current choice', async () => {

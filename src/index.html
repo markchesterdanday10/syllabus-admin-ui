@@ -12,14 +12,20 @@
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" type="image/png" href="favicon.png" />
     <script>
-      // Applies the saved theme before the first paint. Keep the key in step with ThemeService.
-      try {
-        const theme = localStorage.getItem('theme-preference');
-        if (theme === 'light' || theme === 'dark') {
-          document.documentElement.style.colorScheme = theme;
+      // Applies the theme before the first paint. Keep it in step with ThemeService.
+      {
+        const root = document.documentElement;
+        let isDark = matchMedia('(prefers-color-scheme: dark)').matches;
+        try {
+          const theme = localStorage.getItem('theme-preference');
+          if (theme === 'light' || theme === 'dark') {
+            root.style.colorScheme = theme;
+            isDark = theme === 'dark';
+          }
+        } catch {
+          // Storage is blocked: follow the operating system.
         }
-      } catch {
-        // Storage is blocked: follow the operating system.
+        root.classList.toggle('dark', isDark);
       }
     </script>
   </head>
