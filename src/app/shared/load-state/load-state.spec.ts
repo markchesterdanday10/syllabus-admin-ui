@@ -14,6 +14,8 @@ describe('LoadState', () => {
 
   const alertText = () => element.querySelector('[role=alert]')?.textContent.trim();
   const button = () => element.querySelector('button');
+  // By its name, because the role differs: Material's spinner is a progress bar, spartan's a status.
+  const spinner = () => element.querySelector('[aria-label=Loading]');
 
   beforeEach(() => {
     fixture = TestBed.createComponent(LoadState);
@@ -22,11 +24,11 @@ describe('LoadState', () => {
 
   it('shows progress only while loading', async () => {
     await show(true);
-    expect(element.querySelector('[role=progressbar]')?.getAttribute('aria-label')).toBe('Loading');
+    expect(spinner()).not.toBeNull();
 
     await show(false);
     expect(element.textContent.trim()).toBe('');
-    expect(element.querySelector('[role=progressbar]')).toBeNull();
+    expect(spinner()).toBeNull();
   });
 
   it('shows the message and keeps focus nearby when trying again', async () => {
