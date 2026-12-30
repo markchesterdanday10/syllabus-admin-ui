@@ -4,8 +4,8 @@ import { NotifyService } from '../../core/notify/notify.service';
 import { findButton, openDialog, press, pressEscape } from '../testing';
 import { ConfirmOptions, ConfirmService } from './confirm.service';
 
-// The first is our own class on Material's button, the second marks spartan's destructive button.
-const DANGEROUS = '.destructive, .text-destructive';
+// Marks spartan's destructive button.
+const DANGEROUS = '.text-destructive';
 
 @Component({ template: '' })
 class Page {}
@@ -49,6 +49,8 @@ describe('ConfirmService', () => {
 
   const button = (name: string) =>
     findButton(openDialog(), name) ?? expect.fail(`no "${name}" button`);
+  const clickNextToDialog = () =>
+    (document.querySelector<HTMLElement>('.cdk-overlay-backdrop') ?? expect.fail()).click();
   const dialogCount = () => document.querySelectorAll('[role=alertdialog]').length;
   /** The spinner. Screen readers hear "Please wait" instead. */
   const spinner = () => button('Delete').querySelector('[aria-hidden=true]');
@@ -96,10 +98,13 @@ describe('ConfirmService', () => {
     expect(dialogCount()).toBe(0);
   });
 
-  it('resolves to false without running the action on Escape', async () => {
+  it.each([
+    ['Escape', pressEscape],
+    ['a click next to the dialog', clickNextToDialog],
+  ])('resolves to false without running the action on %s', async (_, close) => {
     const { result } = await open();
 
-    pressEscape();
+    close();
 
     expect(await result.closed).toBe(false);
     expect(action).not.toHaveBeenCalled();
@@ -118,6 +123,7 @@ describe('ConfirmService', () => {
     await settle();
     expect(document.activeElement).toBe(confirm);
     pressEscape();
+    clickNextToDialog();
     await settle();
 
     expect(action).toHaveBeenCalledOnce();
@@ -130,6 +136,16 @@ describe('ConfirmService', () => {
     running.resolve();
     expect(await result.closed).toBe(true);
     expect(dialogCount()).toBe(0);
+  });
+
+  it('does not run the action anymore once it is closing', async () => {
+    const { result } = await open();
+
+    press(openDialog(), 'Cancel');
+    press(openDialog(), 'Delete');
+
+    expect(await result.closed).toBe(false);
+    expect(action).not.toHaveBeenCalled();
   });
 
   it('closes, reports the error and resolves to false when the action fails', async () => {

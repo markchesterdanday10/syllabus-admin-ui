@@ -1,86 +1,76 @@
 import { LiveAnnouncer } from '@angular/cdk/a11y';
+import { DialogRef } from '@angular/cdk/dialog';
 import { Component, Injector, inject, signal } from '@angular/core';
-import { MatButtonModule } from '@angular/material/button';
-import {
-  MAT_DIALOG_DATA,
-  MatDialog,
-  MatDialogModule,
-  MatDialogRef,
-  MatDialogState,
-} from '@angular/material/dialog';
-import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
-import { firstValueFrom } from 'rxjs';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { BrnDialogRef, injectBrnDialogContext } from '@spartan-ng/brain/dialog';
+import { HlmButton } from '@spartan-ng/helm/button';
+import { HlmDialogImports, HlmDialogService } from '@spartan-ng/helm/dialog';
+import { HlmSpinner } from '@spartan-ng/helm/spinner';
+import { filter, firstValueFrom, merge } from 'rxjs';
 import { ConfirmOptions } from './confirm.service';
-
-const MESSAGE_ID = 'confirm-dialog-message';
 
 /** Open it with `ConfirmService`. */
 @Component({
-  imports: [MatButtonModule, MatDialogModule, MatProgressSpinnerModule],
+  host: { class: 'grid gap-4' },
+  imports: [HlmButton, HlmDialogImports, HlmSpinner],
   selector: 'app-confirm-dialog',
-  styles: `
-    @use '@angular/material' as mat;
-
-    mat-dialog-content {
-      overflow-wrap: anywhere;
-    }
-
-    .destructive {
-      @include mat.button-overrides(
-        (
-          filled-container-color: var(--mat-sys-error),
-          filled-label-text-color: var(--mat-sys-on-error),
-          filled-progress-active-indicator-color: var(--mat-sys-on-error),
-          filled-state-layer-color: var(--mat-sys-on-error),
-        )
-      );
-    }
-  `,
   template: `
-    <h2 mat-dialog-title>{{ options.title }}</h2>
-    <mat-dialog-content [id]="messageId">{{ options.message }}</mat-dialog-content>
-    <mat-dialog-actions align="end">
-      <button matButton matDialogClose type="button" [disabled]="outcome() !== null">Cancel</button>
-      <!-- Only aria-disabled while running: it keeps the focus and the colors behind the spinner. -->
+    <div hlmDialogHeader class="wrap-anywhere">
+      <h2 hlmDialogTitle>{{ options.title }}</h2>
+      <p hlmDialogDescription>{{ options.message }}</p>
+    </div>
+    <div hlmDialogFooter>
+      <button hlmBtn variant="outline" type="button" [disabled]="running()" (click)="cancel()">
+        Cancel
+      </button>
+      <!-- Only aria-disabled while running, which keeps the focus. -->
       <button
-        matButton="filled"
+        hlmBtn
         type="button"
-        [class.destructive]="options.destructive"
-        [attr.aria-label]="options.confirmLabel"
-        [aria-disabled]="outcome() !== null"
-        [showProgress]="outcome() !== null"
+        [variant]="options.destructive ? 'destructive' : 'default'"
+        [attr.aria-disabled]="running() || null"
         (click)="confirm()"
       >
+        @if (running()) {
+          <hlm-spinner aria-hidden="true" data-icon="inline-start" />
+        }
         {{ options.confirmLabel }}
-        <mat-spinner progressIndicator aria-hidden="true" diameter="20" />
       </button>
-    </mat-dialog-actions>
+    </div>
   `,
 })
 export class ConfirmDialog {
   private readonly announcer = inject(LiveAnnouncer);
-  private readonly dialogRef = inject<MatDialogRef<ConfirmDialog>>(MatDialogRef);
+  private readonly dialogRef = inject(BrnDialogRef);
 
-  protected readonly options = inject<ConfirmOptions>(MAT_DIALOG_DATA);
-  protected readonly messageId = MESSAGE_ID;
+  protected readonly options = injectBrnDialogContext<ConfirmOptions>();
+  protected readonly running = signal(false);
 
-  /** The running or finished action. Null until the user confirms. */
-  readonly outcome = signal<Promise<unknown> | null>(null);
+  constructor() {
+    // Spartan's own ways to close cannot be turned off once the dialog is open, so it never uses them.
+    const { backdropClick, keydownEvents } = inject(DialogRef);
+    merge(backdropClick, keydownEvents.pipe(filter(({ key }) => key === 'Escape')))
+      .pipe(takeUntilDestroyed())
+      .subscribe(() => this.cancel());
+  }
 
-  protected async confirm(): Promise<void> {
-    if (this.outcome()) {
-      return;
-    }
-    const outcome = this.options.action();
-    this.outcome.set(outcome);
-    this.dialogRef.disableClose = true;
-    void this.announcer.announce('Please wait');
-
-    await Promise.allSettled([outcome]);
-    // The browser's Back button closes dialogs even while they are busy.
-    if (this.dialogRef.getState() === MatDialogState.OPEN) {
+  protected cancel(): void {
+    if (!this.running()) {
       this.dialogRef.close();
     }
+  }
+
+  protected async confirm(): Promise<void> {
+    // The buttons still work for a moment while a cancelled dialog fades out.
+    if (this.running() || !this.dialogRef.open) {
+      return;
+    }
+    this.running.set(true);
+    void this.announcer.announce('Please wait');
+
+    await Promise.allSettled([this.options.action()]);
+    // Does nothing after the browser's Back button, which closes dialogs even while they are busy.
+    this.dialogRef.close();
   }
 }
 
@@ -89,17 +79,15 @@ export async function openConfirmDialog(
   injector: Injector,
   options: ConfirmOptions,
 ): Promise<boolean> {
-  const dialogRef = injector.get(MatDialog).open(ConfirmDialog, {
-    ariaDescribedBy: MESSAGE_ID,
-    data: options,
-    maxWidth: 'calc(100vw - 32px)',
+  let outcome: Promise<unknown> | undefined;
+  const dialogRef = injector.get(HlmDialogService).open(ConfirmDialog, {
+    context: { ...options, action: () => (outcome = options.action()) },
+    disableClose: true,
     role: 'alertdialog',
-    width: '400px',
+    showCloseButton: false,
   });
-  const dialog = dialogRef.componentInstance;
-  await firstValueFrom(dialogRef.afterClosed(), { defaultValue: undefined });
+  await firstValueFrom(dialogRef.closed$);
 
-  const outcome = dialog.outcome();
   await outcome;
-  return outcome !== null;
+  return outcome !== undefined;
 }
