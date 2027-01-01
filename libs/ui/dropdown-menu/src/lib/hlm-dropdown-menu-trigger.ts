@@ -8,9 +8,7 @@ import {
   updateMenuPosition,
 } from '@spartan-ng/brain/core';
 import { injectHlmDropdownMenuConfig } from './hlm-dropdown-menu-token';
-
-/** Ours. Tried when a menu does not fit, which would otherwise be pushed against the edge of the screen. */
-const OTHER_ALIGN: Record<MenuAlign, MenuAlign> = { start: 'end', center: 'center', end: 'start' };
+import { OTHER_ALIGN } from './hlm-dropdown-menu-trigger.constant';
 
 @Directive({
   selector: '[hlmDropdownMenuTrigger]',

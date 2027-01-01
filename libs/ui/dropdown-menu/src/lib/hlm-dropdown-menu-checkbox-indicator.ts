@@ -10,7 +10,7 @@ import { classes } from '@spartan-ng/helm/utils';
   providers: [provideIcons({ lucideCheck })],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { 'data-slot': 'dropdown-menu-checkbox-item-indicator' },
-  template: ` <ng-icon name="lucideCheck" /> `,
+  templateUrl: './hlm-dropdown-menu-checkbox-indicator.html',
 })
 export class HlmDropdownMenuCheckboxIndicator {
   constructor() {

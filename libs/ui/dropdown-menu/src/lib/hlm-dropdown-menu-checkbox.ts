@@ -1,26 +1,8 @@
 import { type BooleanInput } from '@angular/cdk/coercion';
-import { CdkMenuItem, CdkMenuItemCheckbox, CdkMenuItemSelectable } from '@angular/cdk/menu';
 import { Directive, booleanAttribute, inject, input } from '@angular/core';
 import { classes } from '@spartan-ng/helm/utils';
 import { HlmDropdownMenuFocusOnHover } from './hlm-dropdown-menu-focus-on-hover';
-
-/** @internal. Use HlmDropdownMenuCheckbox instead. */
-@Directive({
-  selector: '[hlmDropdownMenuCheckboxCdk]',
-  exportAs: 'hlmDropdownMenuCheckboxCdk',
-  providers: [
-    { provide: CdkMenuItemCheckbox, useExisting: HlmDropdownMenuCheckboxCdk },
-    { provide: CdkMenuItemSelectable, useExisting: HlmDropdownMenuCheckboxCdk },
-    { provide: CdkMenuItem, useExisting: CdkMenuItemSelectable },
-  ],
-})
-export class HlmDropdownMenuCheckboxCdk extends CdkMenuItemCheckbox {
-  public readonly keepOpen = input<boolean, BooleanInput>(true, { transform: booleanAttribute });
-
-  public override trigger(options?: { keepOpen: boolean }) {
-    super.trigger({ ...options, keepOpen: this.keepOpen() });
-  }
-}
+import { HlmDropdownMenuCheckboxCdk } from './hlm-dropdown-menu-checkbox-cdk';
 
 @Directive({
   selector: '[hlmDropdownMenuCheckbox],[hlmDropdownMenuCheckboxItem]',

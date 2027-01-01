@@ -10,7 +10,7 @@ import { classes } from '@spartan-ng/helm/utils';
   providers: [provideIcons({ lucideCheck })],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { 'data-slot': 'dropdown-menu-radio-item-indicator' },
-  template: ` <ng-icon name="lucideCheck" /> `,
+  templateUrl: './hlm-dropdown-menu-radio-indicator.html',
 })
 export class HlmDropdownMenuRadioIndicator {
   constructor() {
