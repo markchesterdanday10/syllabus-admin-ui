@@ -1,0 +1,20 @@
+<app-page-header heading="Edit syllabus" />
+<app-load-state [loading]="loaded.isLoading()" [error]="loaded.error()" (retry)="loaded.reload()" />
+@if (loaded.hasValue()) {
+  @let syllabus = loaded.value().syllabus;
+  @if (mayEdit(syllabus)) {
+    <p class="max-w-160">
+      Saving sends the syllabus back to “{{ statusAfterSaving }}” and keeps the current version
+      under past versions.
+    </p>
+    <app-syllabus-form
+      [areaPath]="areaPath()"
+      [subjects]="loaded.value().subjects"
+      [schoolYears]="loaded.value().schoolYears"
+      [syllabus]="syllabus"
+    />
+  } @else {
+    <p class="mb-4">Only the author or an administrator can edit this syllabus.</p>
+    <a hlmBtn variant="outline" [routerLink]="syllabusLink()">Open the syllabus</a>
+  }
+}
