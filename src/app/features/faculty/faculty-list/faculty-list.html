@@ -1,0 +1,14 @@
+<app-page-header heading="Faculty" />
+<app-data-table
+  label="Faculty"
+  searchLabel="Search by name, email or ID"
+  emptyMessage="No faculty yet."
+  [config]="config()"
+  [load]="load"
+  [exportName]="isAdmin() ? 'faculty' : undefined"
+>
+  <ng-template appTableCell="email" let-person>
+    <!-- The table would break every address in two to keep the column narrow. -->
+    <span class="block w-max max-w-60">{{ person.email }}</span>
+  </ng-template>
+</app-data-table>
