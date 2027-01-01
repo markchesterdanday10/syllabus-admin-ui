@@ -3,10 +3,7 @@ import { injectCustomClassSettable } from '@spartan-ng/brain/core';
 import { BrnDialogOverlay } from '@spartan-ng/brain/dialog';
 import { hlm } from '@spartan-ng/helm/utils';
 import type { ClassValue } from 'cn';
-
-export const hlmDialogOverlayClass = hlm(
-  'data-open:animate-in data-closed:animate-out data-closed:fade-out-0 data-open:fade-in-0 isolate bg-black/80 duration-100 supports-backdrop-filter:backdrop-blur-xs',
-);
+import { hlmDialogOverlayClass } from './hlm-dialog-overlay.constant';
 
 @Directive({
   selector: '[hlmDialogOverlay],hlm-dialog-overlay',
