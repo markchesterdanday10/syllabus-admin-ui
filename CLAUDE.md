@@ -68,7 +68,14 @@ Put each fact in the section it belongs to, and add a new section only when none
 - Use `model()` for two-way bound properties with `[(prop)]` syntax instead of pairing `input()` with `output()`
 - Use `computed()` for derived state
 - Use `linkedSignal()` for state derived from multiple reactive sources that must stay synchronized
-- Prefer inline templates for small components
+- Name files and classes with their type, as Angular did before v20: `login.component.ts` with `LoginComponent`, `table-cell.directive.ts` with `TableCellDirective`, `auth.service.ts` with `AuthService`
+- Give every component its own folder, named after it, with one file per concern. Never declare these in the `.ts` file of a component, directive or service:
+  - Template: `<name>.component.html`, also when it is one line. Only test hosts in specs have an inline template
+  - Styles, if Tailwind classes cannot do it: `<name>.component.css`
+  - Top-level constants: `<name>.constant.ts`
+  - Interfaces and types: `<name>.interface.ts` and `<name>.type.ts`
+- Move a constant, interface or type that another file also uses to `src/app/shared/constant/`, `shared/interface/` or `shared/type/`. Specs do not count as another file. Data shapes of the API stay in `core/models/`
+- In `libs/ui/` the same files stay inside their library, and its `index.ts` exports what is public. Its names stay spartan's own, such as `hlm-button.ts` with `HlmButton`, because the code that its CLI adds imports them
 - Prefer Signal Forms (`@angular/forms/signals`) for new forms. They are stable in Angular v22+ and provide signal-based state, type-safe field access, and schema-based validation
 - When not using Signal Forms, prefer Reactive forms instead of Template-driven ones
 - Do NOT use `ngClass`, use `class` bindings instead

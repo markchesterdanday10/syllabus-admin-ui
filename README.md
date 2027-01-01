@@ -54,7 +54,8 @@ the app on port 4200, or starts it. To run some of the tests, add part of their 
 
 - `src/app/core/`: app-wide models and services
 - `src/app/layout/`: the signed-in shell, with sidebar and header
-- `src/app/shared/`: reusable components and form helpers
+- `src/app/shared/`: reusable components and form helpers, and the constants, types and interfaces
+  that several files use
 - `src/app/features/`: one lazy-loaded folder per feature
 - `src/mocks/`: the mock API, development only
 - `src/tailwind.css`: Tailwind and the spartan theme, with all colors

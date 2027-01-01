@@ -43,26 +43,26 @@ For AI assistants. Holds only what the code does not make obvious. Not repeated 
 
 - **Examples to copy:** `features/subjects/` for list, detail, form and specs; `features/syllabi/` for one set of pages under two addresses (`areaPath` from route data).
 - **Lists:** `shared/data-table`. Its state lives in the URL. `[load]` must be a stable function, and filter options must exist before the table renders.
-- **Forms:** signal forms with `submitForm` (puts API `fieldErrors` on their fields), `rules.ts`, `FormActions`, `PasswordField`, `SelectField`. Copy the markup of a field from `subject-form.html`. A text area needs `field-sizing-fixed`, or it ignores `rows`.
-- **Pages:** `PageHeader` (the only h1), `LoadState`, `ConfirmService`, `NotifyService`, `DetailList`, `Avatar`, `StatusChip`, `format.ts`. Give every route a `title`, and `parentTitle` when it is two levels below its sidebar link: the breadcrumb shows them.
-- **Charts:** `ChartCard` in `features/dashboard/` shows counts as bars and as a table. Never ship a chart without its table, because the canvas is hidden from screen readers.
+- **Forms:** signal forms with `submitForm` (puts API `fieldErrors` on their fields), `rules.ts`, `FormActionsComponent`, `PasswordFieldComponent`, `SelectFieldComponent`. Copy the markup of a field from `subject-form.component.html`. A text area needs `field-sizing-fixed`, or it ignores `rows`.
+- **Pages:** `PageHeaderComponent` (the only h1), `LoadStateComponent`, `ConfirmService`, `NotifyService`, `DetailListDirective`, `AvatarComponent`, `StatusChipComponent`, `format.ts`. Give every route a `title`, and `parentTitle` when it is two levels below its sidebar link: the breadcrumb shows them.
+- **Charts:** `ChartCardComponent` in `features/dashboard/` shows counts as bars and as a table. Never ship a chart without its table, because the canvas is hidden from screen readers.
 - **Browser tests:** `e2e/fixtures.ts` (`openAs`, `field`, `choose`, `expectMessage`). Add every new page to the list in `e2e/accessibility.spec.ts`.
 - **Specs:** `shared/testing.ts` (`press`, `openDialog`, `chooseMenuItem`: by role and name, never by a library's tags), `shared/forms/testing.ts` (`openFormPage`, `apiFailure`), `layout/test-user.ts`, `features/syllabi/testing.ts`, `mocks/testing.ts`, `stubCanvas` for charts.
 
 ## Traps
 
-- **Bundle:** the first download is about 410 kB and warns at 500 kB. Once any lazy page uses an Angular package file, all of it lands in the main chunk. Avoid `DatePipe` and `formatDate`. Keep `chart.js` inside the dashboard page and `toast` inside `core/notify/messages.ts`.
+- **Bundle:** the first download is about 410 kB and warns at 500 kB. Once any lazy page uses an Angular package file, all of it lands in the main chunk. Avoid `DatePipe` and `formatDate`. Keep `chart.js` inside the dashboard page and `toast` inside `core/notify/messages/messages.component.ts`.
 - Reading `.value()` of a failed `resource()` throws. Check `hasValue()` first.
-- Spartan's components are copied into `libs/ui` and are ours to edit. Add only the ones in use with `pnpm ng g @spartan-ng/cli:ui <name>`, because Tailwind puts the classes of all of them in the first download. Then delete the parts that nothing uses and the `.nx` folder, and restore the comments it removes from the `tsconfig` files.
+- Spartan's components are copied into `libs/ui` and are ours to edit. Add only the ones in use with `pnpm ng g @spartan-ng/cli:ui <name>`, because Tailwind puts the classes of all of them in the first download. Then split them like the others, delete the parts that nothing uses and the `.nx` folder, and restore the comments it removes from the `tsconfig` files.
 - Style with Tailwind classes in the template, not with component styles, which win over any class. A class that competes with a component's own host class may need `!`, because the order in the CSS decides.
 - A text link must not have a class: `src/tailwind.css` colors and underlines `a:not([class])` only. It also draws the focus of everything, so do not add focus styles.
 - The build inlines the `:root` colors in `index.html` but not the `.dark` ones. A color that the page needs before its styles load must use `light-dark()`, like `--background`.
-- A busy button gets `aria-disabled`, because `disabled` drops the focus. A menu opens anyway, so give its button `null` instead of the menu (see `status-menu.ts`).
+- A busy button gets `aria-disabled`, because `disabled` drops the focus. A menu opens anyway, so give its button `null` instead of the menu (see `status-menu.component.html`).
 - Spartan's spinner is a `role="status"` and its select a `<button role="combobox">`. Find a spinner by its name, and do not count every button.
-- `ConfirmService` reports a failed `action` itself. To show the error on a field, see `delete-account.ts`.
+- `ConfirmService` reports a failed `action` itself. To show the error on a field, see `delete-account.component.ts`.
 - Services must not cache user data, or it survives logout.
 - `Router` redirects run before guards, so they must wait for `AuthService.loadSession()`.
-- Header components are created after the first `NavigationEnd`, so they must load once by themselves (see `NotificationsMenu`).
+- Header components are created after the first `NavigationEnd`, so they must load once by themselves (see `NotificationsMenuComponent`).
 - Do not poll the API on a timer: it could keep the session of someone who walked away alive.
 - In browser tests, move between pages by clicking, because the mock resets on reload. Run AXE only after the h1 shows, or it reports false findings.
 - The mock fails `/api` calls that have no handler. Add the handler in `src/mocks/handlers/`.
