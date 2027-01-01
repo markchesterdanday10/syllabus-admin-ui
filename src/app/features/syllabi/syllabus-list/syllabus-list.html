@@ -1,0 +1,12 @@
+<app-page-header heading="Syllabi">
+  @if (isAdmin()) {
+    <a hlmBtn [routerLink]="[areaPath(), 'new']">Add syllabus</a>
+  }
+</app-page-header>
+<app-syllabus-table
+  label="Syllabi"
+  emptyMessage="No syllabi yet."
+  [areaPath]="areaPath()"
+  [load]="load"
+  [exportName]="isAdmin() ? 'syllabi' : undefined"
+/>
