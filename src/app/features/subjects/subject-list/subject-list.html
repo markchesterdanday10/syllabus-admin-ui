@@ -1,0 +1,13 @@
+<app-page-header heading="Subjects">
+  @if (isAdmin()) {
+    <a hlmBtn routerLink="/subjects/new">Add subject</a>
+  }
+</app-page-header>
+<app-data-table
+  label="Subjects"
+  searchLabel="Search by code or title"
+  emptyMessage="No subjects yet."
+  [config]="config"
+  [load]="load"
+  [exportName]="isAdmin() ? 'subjects' : undefined"
+/>

@@ -11,21 +11,7 @@ import { SubjectsService } from '../subjects.service';
 @Component({
   imports: [DataTable, HlmButton, PageHeader, RouterLink],
   selector: 'app-subject-list',
-  template: `
-    <app-page-header heading="Subjects">
-      @if (isAdmin()) {
-        <a hlmBtn routerLink="/subjects/new">Add subject</a>
-      }
-    </app-page-header>
-    <app-data-table
-      label="Subjects"
-      searchLabel="Search by code or title"
-      emptyMessage="No subjects yet."
-      [config]="config"
-      [load]="load"
-      [exportName]="isAdmin() ? 'subjects' : undefined"
-    />
-  `,
+  templateUrl: './subject-list.html',
 })
 export class SubjectList {
   private readonly auth = inject(AuthService);
