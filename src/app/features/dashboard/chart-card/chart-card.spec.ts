@@ -1,7 +1,8 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
+import { ChartRow } from '../../../shared/interface/chart.interface';
 import { stubCanvas } from '../testing-canvas';
-import { ChartCard, ChartRow } from './chart-card';
+import { ChartCard } from './chart-card';
 
 describe('ChartCard', () => {
   let fixture: ComponentFixture<ChartCard>;
