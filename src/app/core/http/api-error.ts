@@ -1,15 +1,6 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { API_ERROR_CODES, ApiErrorBody } from '../models';
-
-const UNREACHABLE: ApiErrorBody = {
-  code: 'internal-error',
-  message: 'Could not reach the server. Check your connection and try again.',
-};
-
-const UNKNOWN: ApiErrorBody = {
-  code: 'internal-error',
-  message: 'Something went wrong. Please try again.',
-};
+import { UNKNOWN, UNREACHABLE } from './api-error.constant';
 
 /** Turns anything thrown by an API call into an `ApiErrorBody` that is safe to show. */
 export function toApiError(error: unknown): ApiErrorBody {
