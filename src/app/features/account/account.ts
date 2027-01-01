@@ -14,25 +14,7 @@ import { ProfileForm } from './profile-form/profile-form';
   host: { class: 'block max-w-160' },
   imports: [Avatar, DeleteAccount, EmailForm, PageHeader, PasswordForm, ProfileForm],
   selector: 'app-account',
-  template: `
-    <app-page-header heading="Account" />
-    @if (user(); as user) {
-      <div class="person flex items-center gap-4">
-        <app-avatar [name]="user.name" />
-        <div class="min-w-0 wrap-anywhere">
-          <p class="text-base font-medium">{{ user.name }}</p>
-          <p class="text-muted-foreground">{{ roleLabel() }}</p>
-          <p class="text-muted-foreground">
-            Joined <time [attr.datetime]="user.createdAt">{{ formatDate(user.createdAt) }}</time>
-          </p>
-        </div>
-      </div>
-      <app-profile-form [user]="user" />
-      <app-email-form [currentEmail]="user.email" />
-      <app-password-form [email]="user.email" />
-      <app-delete-account [email]="user.email" />
-    }
-  `,
+  templateUrl: './account.html',
 })
 export class Account {
   private readonly auth = inject(AuthService);
