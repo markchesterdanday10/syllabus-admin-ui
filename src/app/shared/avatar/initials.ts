@@ -1,4 +1,4 @@
-const GENERATIONAL_SUFFIX = /^(jr|sr|ii|iii|iv)\.?$/i;
+import { GENERATIONAL_SUFFIX } from './initials.constant';
 
 /** First letters of the first and last names. Empty when the name has no letters. */
 export function initials(name: string): string {
