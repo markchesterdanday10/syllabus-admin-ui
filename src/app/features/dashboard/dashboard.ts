@@ -4,10 +4,11 @@ import { HlmCardImports } from '@spartan-ng/helm/card';
 import { AuthService } from '../../core/auth/auth.service';
 import { DashboardSummary, DEPARTMENT_LABELS, SYLLABUS_STATUS_LABELS } from '../../core/models';
 import { formatDate } from '../../shared/format';
+import { ChartRow } from '../../shared/interface/chart.interface';
 import { LoadState } from '../../shared/load-state/load-state';
 import { PageHeader } from '../../shared/page-header/page-header';
 import { StatusChip } from '../../shared/status-chip/status-chip';
-import { ChartCard, ChartRow } from './chart-card/chart-card';
+import { ChartCard } from './chart-card/chart-card';
 import { DashboardService } from './dashboard.service';
 
 const TOP_SUBJECTS = 10;
