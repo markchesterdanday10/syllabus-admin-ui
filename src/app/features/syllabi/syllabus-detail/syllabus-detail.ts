@@ -17,7 +17,7 @@ import { canEditSyllabus } from '../syllabus-access';
 import { SyllabusComments } from '../syllabus-comments/syllabus-comments';
 import { SyllabusVersions } from '../syllabus-versions/syllabus-versions';
 import { formatFileSize } from './file-size';
-import { StatusMenu } from './status-menu';
+import { StatusMenu } from './status-menu/status-menu';
 
 @Component({
   imports: [
