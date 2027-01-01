@@ -5,9 +5,6 @@ import { SubjectForm } from '../subject-form/subject-form';
 @Component({
   imports: [PageHeader, SubjectForm],
   selector: 'app-subject-new',
-  template: `
-    <app-page-header heading="Add subject" />
-    <app-subject-form />
-  `,
+  templateUrl: './subject-new.html',
 })
 export class SubjectNew {}
