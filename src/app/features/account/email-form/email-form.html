@@ -1,0 +1,29 @@
+<h2 class="mt-8 mb-3 text-base font-semibold">Email</h2>
+<p class="wrap-anywhere">You log in with {{ currentEmail() }}.</p>
+<form class="mt-4 flex flex-col gap-4" novalidate (submit)="submit($event)">
+  <!-- Tells password managers whose password this is, so they leave the new email alone. -->
+  <input hidden readonly autocomplete="username" [value]="currentEmail()" />
+
+  <div hlmField>
+    <label hlmFieldLabel for="change-email-email">New email</label>
+    <input
+      hlmInput
+      id="change-email-email"
+      type="email"
+      autocomplete="email"
+      [formField]="form.email"
+    />
+    <hlm-field-error>{{ form.email().errors()[0]?.message }}</hlm-field-error>
+  </div>
+
+  <!-- Not "Current password": every field name on the page is different, for voice control. -->
+  <app-password-field
+    label="Password to change email"
+    autocomplete="current-password"
+    [formField]="form.currentPassword"
+  />
+
+  <app-submit-button class="self-start" [pending]="form().submitting()">
+    Change email
+  </app-submit-button>
+</form>
