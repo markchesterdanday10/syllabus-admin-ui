@@ -1,0 +1,45 @@
+<app-page-header [heading]="loaded()?.name ?? 'Faculty member'">
+  @if (isAdmin() && loaded(); as person) {
+    <a hlmBtn variant="outline" [routerLink]="['/faculty', person.id, 'edit']">Edit</a>
+  }
+</app-page-header>
+<app-load-state [loading]="person.isLoading()" [error]="person.error()" (retry)="person.reload()" />
+@if (loaded(); as person) {
+  <div class="flex max-w-270 flex-wrap gap-x-6 gap-y-4">
+    <!-- The size of the text needs the mark to win over the avatar's own. -->
+    <app-avatar class="size-18 text-2xl!" [name]="person.name" />
+    <dl appDetailList class="min-w-0 grow basis-60">
+      <div>
+        <dt>Employee ID</dt>
+        <dd>{{ person.employeeId }}</dd>
+      </div>
+      <div>
+        <dt>Email</dt>
+        <dd>{{ person.email }}</dd>
+      </div>
+      <div>
+        <dt>Department</dt>
+        <dd>{{ departmentLabels[person.department] }}</dd>
+      </div>
+      <div>
+        <dt>Role</dt>
+        <dd>{{ roleLabels[person.role] }}</dd>
+      </div>
+      <div>
+        <dt>Date joined</dt>
+        <dd>{{ formatDate(person.createdAt) }}</dd>
+      </div>
+    </dl>
+  </div>
+  <h2 class="mt-8 mb-3 text-base font-semibold">Syllabi</h2>
+  <app-data-table
+    label="Syllabi"
+    emptyMessage="No syllabi by this person yet."
+    [config]="syllabiConfig"
+    [load]="loadSyllabi()"
+  >
+    <ng-template appTableCell="status" let-syllabus>
+      <app-status-chip [status]="syllabus.status" />
+    </ng-template>
+  </app-data-table>
+}
