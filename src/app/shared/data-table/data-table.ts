@@ -22,24 +22,14 @@ import { HlmTableImports } from '@spartan-ng/helm/table';
 import { Page } from '../../core/models';
 import { TableConfig, TableQuery } from '../interface/table.interface';
 import { LoadState } from '../load-state/load-state';
+import { SORT_ICONS } from './data-table.constant';
+import { Loaded } from './data-table.interface';
 import { TableCell } from './table-cell';
 import { TableExport } from './table-export';
 import { TableFilterSelect } from './table-filter';
 import { TablePager } from './table-pager';
 import { readUrl, toUrl } from './table-params';
 import { TableSearch } from './table-search';
-
-/** By the value of `aria-sort`. */
-const SORT_ICONS = {
-  ascending: 'lucideArrowUp',
-  descending: 'lucideArrowDown',
-  none: 'lucideArrowUpDown',
-} as const;
-
-/** Rows together with the query they answer. */
-interface Loaded<T> extends Page<T> {
-  query: TableQuery;
-}
 
 /**
  * A list from the API with search, filters, sorting, paging and CSV export. All of its state lives
