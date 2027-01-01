@@ -1,12 +1,8 @@
 import { Component, computed, inject } from '@angular/core';
 import { ActivatedRouteSnapshot, Router } from '@angular/router';
 import { HlmBreadcrumbImports } from '@spartan-ng/helm/breadcrumb';
-import { navItemOf } from './nav-items';
-
-interface Crumb {
-  path: string;
-  label: string;
-}
+import { navItemOf } from '../nav-items';
+import { Crumb } from './breadcrumb.interface';
 
 /**
  * Where the open page is, and the way back: the link of the sidebar it belongs to, then the title of
@@ -15,28 +11,7 @@ interface Crumb {
 @Component({
   imports: [HlmBreadcrumbImports],
   selector: 'app-breadcrumb',
-  template: `
-    @if (crumbs(); as crumbs) {
-      <nav hlmBreadcrumb aria-label="Breadcrumb">
-        <ol hlmBreadcrumbList class="text-sm">
-          @for (parent of crumbs.parents; track parent.path) {
-            <!-- A phone only has room for the page above this one. -->
-            @let hidden = $last ? '' : 'max-sm:hidden';
-            <li hlmBreadcrumbItem [class]="hidden">
-              <a hlmBreadcrumbLink class="inline-flex min-h-6 items-center" [link]="parent.path">{{
-                parent.label
-              }}</a>
-            </li>
-            <!-- Flex, or the arrow sits above the middle of the line. -->
-            <li hlmBreadcrumbSeparator class="flex" [class]="hidden"></li>
-          }
-          <li hlmBreadcrumbItem>
-            <span hlmBreadcrumbPage>{{ crumbs.page }}</span>
-          </li>
-        </ol>
-      </nav>
-    }
-  `,
+  templateUrl: './breadcrumb.html',
 })
 export class Breadcrumb {
   private readonly router = inject(Router);

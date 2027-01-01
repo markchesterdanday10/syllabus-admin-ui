@@ -5,7 +5,7 @@ import { HlmInputGroupImports } from '@spartan-ng/helm/input-group';
 import { HlmSeparator } from '@spartan-ng/helm/separator';
 import { HlmSidebarService, HlmSidebarTrigger } from '@spartan-ng/helm/sidebar';
 import { ThemeMenu } from '../shared/theme-menu/theme-menu';
-import { Breadcrumb } from './breadcrumb';
+import { Breadcrumb } from './breadcrumb/breadcrumb';
 import { LoadingBar } from './loading-bar';
 import { NotificationsMenu } from './notifications-menu';
 
