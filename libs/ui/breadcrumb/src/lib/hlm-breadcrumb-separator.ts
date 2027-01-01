@@ -14,11 +14,7 @@ import { classes } from '@spartan-ng/helm/utils';
     role: 'presentation',
     'aria-hidden': 'true',
   },
-  template: `
-    <ng-content>
-      <ng-icon name="lucideChevronRight" />
-    </ng-content>
-  `,
+  templateUrl: './hlm-breadcrumb-separator.html',
 })
 export class HlmBreadcrumbSeparator {
   constructor() {
