@@ -72,7 +72,8 @@ export const routes: Routes = [
   {
     path: '',
     canActivate: [signedOutGuard],
-    loadComponent: () => import('./features/auth/auth-layout').then((m) => m.AuthLayout),
+    loadComponent: () =>
+      import('./features/auth/auth-layout/auth-layout').then((m) => m.AuthLayout),
     children: [
       {
         path: 'login',
