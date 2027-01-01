@@ -1,0 +1,9 @@
+<app-page-header heading="Edit subject" />
+<app-load-state
+  [loading]="subject.isLoading()"
+  [error]="subject.error()"
+  (retry)="subject.reload()"
+/>
+@if (subject.hasValue()) {
+  <app-subject-form [subject]="subject.value()" />
+}
