@@ -9,25 +9,7 @@ import { toApiError } from '../../core/http/api-error';
   host: { class: 'block outline-none', tabindex: '-1' },
   imports: [HlmButton, HlmSpinner],
   selector: 'app-load-state',
-  template: `
-    @if (loading()) {
-      <div class="appear-late flex justify-center py-6">
-        <hlm-spinner class="text-2xl text-muted-foreground" aria-label="Loading" />
-      </div>
-    }
-    <div role="alert">
-      @if (failure(); as failure) {
-        <div class="px-4 py-6 text-center">
-          <p class="wrap-anywhere">{{ failure.message }}</p>
-          @if (canRetry()) {
-            <button hlmBtn class="mt-4" variant="outline" type="button" (click)="tryAgain()">
-              Try again
-            </button>
-          }
-        </div>
-      }
-    </div>
-  `,
+  templateUrl: './load-state.html',
 })
 export class LoadState {
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
