@@ -16,7 +16,7 @@ import { HlmButton } from '@spartan-ng/helm/button';
 import { HlmSidebarImports, HlmSidebarService } from '@spartan-ng/helm/sidebar';
 import { User } from '../core/models';
 import { navGroupsFor } from './nav-items';
-import { UserMenu } from './user-menu';
+import { UserMenu } from './user-menu/user-menu';
 
 /** Beside the page on a wide screen, below the header. On a narrow screen it covers the page. */
 @Component({

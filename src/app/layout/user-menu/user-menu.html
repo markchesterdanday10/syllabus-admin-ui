@@ -1,0 +1,38 @@
+<button
+  hlmSidebarMenuButton
+  size="lg"
+  type="button"
+  align="end"
+  [side]="sidebar.isMobile() ? 'top' : 'right'"
+  [hlmDropdownMenuTrigger]="menu"
+>
+  <app-avatar [name]="user().name" />
+  <span class="grid flex-1 leading-tight">
+    <span class="truncate text-sm font-medium">{{ user().name }}</span>
+    <span class="truncate">{{ user().email }}</span>
+  </span>
+  <span class="sr-only">Account menu</span>
+  <ng-icon name="lucideChevronsUpDown" />
+</button>
+<ng-template #menu>
+  <!-- Arrow keys skip the details, so they are also the menu's name and read when it opens. -->
+  <hlm-dropdown-menu class="w-56" aria-labelledby="user-menu-details">
+    <div
+      class="text-muted-foreground px-2 py-1.5 text-xs/relaxed wrap-anywhere"
+      id="user-menu-details"
+    >
+      <div class="text-foreground text-sm font-medium">{{ user().name }}</div>
+      <div>{{ user().email }}</div>
+      <div>{{ roleLabel() }}</div>
+    </div>
+    <hlm-dropdown-menu-separator />
+    <a hlmDropdownMenuItem routerLink="/account">
+      <ng-icon name="lucideCircleUser" />
+      Account
+    </a>
+    <button hlmDropdownMenuItem type="button" (triggered)="logOut()">
+      <ng-icon name="lucideLogOut" />
+      Log out
+    </button>
+  </hlm-dropdown-menu>
+</ng-template>
