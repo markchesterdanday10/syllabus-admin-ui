@@ -5,9 +5,6 @@ import { SchoolYearForm } from '../school-year-form/school-year-form';
 @Component({
   imports: [PageHeader, SchoolYearForm],
   selector: 'app-school-year-new',
-  template: `
-    <app-page-header heading="Add school year" />
-    <app-school-year-form />
-  `,
+  templateUrl: './school-year-new.html',
 })
 export class SchoolYearNew {}
