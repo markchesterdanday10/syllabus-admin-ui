@@ -1,9 +1,7 @@
-import { BreakpointObserver } from '@angular/cdk/layout';
 import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { Router, provideRouter } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
-import { BehaviorSubject } from 'rxjs';
 import { AuthService } from '../core/auth/auth.service';
 import { User } from '../core/models';
 import { findButton, nameOf, press, pressEscape } from '../shared/testing';
@@ -19,19 +17,39 @@ class LoginPage {}
 
 describe('Shell', () => {
   const user = signal<User | null>(null);
-  let wide: BehaviorSubject<{ matches: boolean }>;
+  let screen: { resize: (to: { wide: boolean }) => void };
   let router: RouterTestingHarness;
+
+  /** jsdom has no media queries. The sidebar asks for one, which matches on a narrow screen. */
+  function stubScreen({ wide }: { wide: boolean }): typeof screen {
+    const query = Object.assign(new EventTarget(), { matches: !wide });
+    vi.stubGlobal('matchMedia', () => query);
+    return {
+      resize: (to) => {
+        query.matches = !to.wide;
+        query.dispatchEvent(Object.assign(new Event('change'), { matches: query.matches }));
+      },
+    };
+  }
+
+  // The sidebar remembers whether it was open.
+  const forgetSidebar = () => (document.cookie = 'sidebar_state=; path=/; max-age=0');
+
+  beforeEach(forgetSidebar);
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    forgetSidebar();
+  });
 
   async function open(url: string, options: { wide: boolean }): Promise<HTMLElement> {
     user.set(testUser());
-    wide = new BehaviorSubject({ matches: options.wide });
+    screen = stubScreen(options);
     TestBed.configureTestingModule({
       providers: [
         provideRouter([
           { path: 'login', component: LoginPage },
           { path: '', component: Shell, children: [{ path: '**', component: Page }] },
         ]),
-        { provide: BreakpointObserver, useValue: { observe: () => wide } },
         { provide: AuthService, useValue: { user } },
         { provide: NotificationsService, useValue: { list: () => Promise.resolve([]) } },
       ],
@@ -55,19 +73,21 @@ describe('Shell', () => {
   /** The navigation on screen. On a narrow screen it can open outside the page. */
   const navigation = () =>
     [...document.querySelectorAll('nav')].filter(
-      (nav) => nameOf(nav) === 'Main' && getComputedStyle(nav).visibility !== 'hidden',
+      (nav) => nameOf(nav) === 'Main' && nav.closest('[inert]') === null,
     );
-  const menuButton = () => findButton(document, 'Open menu');
-  const closeButton = () => findButton(document, 'Close menu');
+  const toggle = () => findButton(document, 'Toggle sidebar');
+  const isExpanded = () => toggle()?.getAttribute('aria-expanded');
+  const closeButton = () => findButton(document, 'Close sidebar');
   /** Whether the page is hidden from screen readers, because the navigation covers it. */
   const isBlocked = () => document.querySelector('main')?.closest('[aria-hidden=true]') !== null;
 
-  /** Opens the navigation of a narrow screen, which takes the focus and blocks the page. */
-  async function openNavigation(): Promise<void> {
-    menuButton()?.focus();
-    press(document, 'Open menu');
+  /** Opens the sidebar of a narrow screen, which takes the focus and blocks the page. */
+  async function openSidebar(): Promise<void> {
+    toggle()?.focus();
+    press(document, 'Toggle sidebar');
     await vi.waitFor(() => {
-      expect(navigation()[0]?.contains(document.activeElement)).toBe(true);
+      const sidebar = navigation()[0]?.closest('[role=dialog]');
+      expect(sidebar?.contains(document.activeElement)).toBe(true);
       expect(isBlocked()).toBe(true);
     });
   }
@@ -97,12 +117,12 @@ describe('Shell', () => {
   }
 
   describe('on a wide screen', () => {
-    it('keeps the sidebar open without a menu button', async () => {
+    it('keeps the sidebar open beside the page', async () => {
       await open('/dashboard', { wide: true });
 
       expect(navigation()).toHaveLength(1);
+      expect(isExpanded()).toBe('true');
       expect(isBlocked()).toBe(false);
-      expect(menuButton()).toBeUndefined();
       expect(closeButton()).toBeUndefined();
 
       navigation()[0].querySelector('a')?.focus();
@@ -111,6 +131,35 @@ describe('Shell', () => {
       expect(navigation()).toHaveLength(1);
       await goTo('/syllabi');
       expect(navigation()).toHaveLength(1);
+    });
+
+    it('hides the sidebar, also from the Tab key, until the button is used again', async () => {
+      await open('/dashboard', { wide: true });
+
+      press(document, 'Toggle sidebar');
+      await settle();
+      expect(navigation()).toHaveLength(0);
+      expect(isExpanded()).toBe('false');
+      expect(isBlocked()).toBe(false);
+      await goTo('/syllabi');
+      expect(navigation()).toHaveLength(0);
+
+      press(document, 'Toggle sidebar');
+      await settle();
+      expect(navigation()).toHaveLength(1);
+      expect(isExpanded()).toBe('true');
+    });
+
+    it('remembers that the sidebar was hidden', async () => {
+      await open('/dashboard', { wide: true });
+      press(document, 'Toggle sidebar');
+      await settle();
+
+      TestBed.resetTestingModule();
+      await open('/dashboard', { wide: true });
+
+      expect(navigation()).toHaveLength(0);
+      expect(isExpanded()).toBe('false');
     });
 
     it('has one main region, after a skip link that comes first', async () => {
@@ -132,50 +181,52 @@ describe('Shell', () => {
       onTestFinished(() => width.mockRestore());
     });
 
-    it('hides the sidebar until the menu button is used, and moves focus into it', async () => {
+    it('hides the sidebar until the button is used, and moves focus into it', async () => {
       await open('/dashboard', { wide: false });
       expect(navigation()).toHaveLength(0);
+      expect(isExpanded()).toBe('false');
       expect(isBlocked()).toBe(false);
 
-      await openNavigation();
+      await openSidebar();
 
       expect(navigation()).toHaveLength(1);
+      expect(isExpanded()).toBe('true');
     });
 
-    it('closes on Escape and returns focus to the menu button', async () => {
+    it('closes on Escape and returns focus to the button', async () => {
       await open('/dashboard', { wide: false });
-      await openNavigation();
+      await openSidebar();
 
       pressEscape();
 
-      await expectClosed(menuButton);
+      await expectClosed(toggle);
     });
 
     it('closes with its own button', async () => {
       await open('/dashboard', { wide: false });
-      await openNavigation();
+      await openSidebar();
 
       closeButton()?.focus();
-      press(document, 'Close menu');
+      press(document, 'Close sidebar');
 
-      await expectClosed(menuButton);
+      await expectClosed(toggle);
     });
 
     it.each([
       ['another page', '/syllabi', () => document.querySelector('main')],
-      ['the current page', '/dashboard', menuButton],
+      ['the current page', '/dashboard', toggle],
     ])('closes when choosing the link of %s', async (_case, path, focused) => {
       await open('/dashboard', { wide: false });
-      await openNavigation();
+      await openSidebar();
 
       navigation()[0].querySelector<HTMLElement>(`a[href="${path}"]`)?.click();
 
       await expectClosed(focused);
     });
 
-    it('focuses another page only once the navigation has slid away', async () => {
+    it('focuses another page only once the sidebar has slid away', async () => {
       await open('/dashboard', { wide: false });
-      await openNavigation();
+      await openSidebar();
       const link = navigation()[0].querySelector<HTMLElement>('a[href="/syllabi"]');
       const finish = animateClosing();
 
@@ -192,20 +243,19 @@ describe('Shell', () => {
 
     it('follows the screen width', async () => {
       await open('/dashboard', { wide: false });
-      await openNavigation();
+      await openSidebar();
 
-      wide.next({ matches: true });
+      screen.resize({ wide: true });
       await settle();
       await vi.waitFor(() => expect(navigation()).toHaveLength(1));
       expect(isBlocked()).toBe(false);
-      expect(menuButton()).toBeUndefined();
       expect(closeButton()).toBeUndefined();
 
-      wide.next({ matches: false });
+      screen.resize({ wide: false });
       await settle();
       expect(navigation()).toHaveLength(0);
       expect(isBlocked()).toBe(false);
-      expect(menuButton()).toBeDefined();
+      expect(isExpanded()).toBe('false');
     });
   });
 

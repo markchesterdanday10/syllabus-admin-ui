@@ -1,27 +1,35 @@
 import { Component, computed, inject, input } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { NgIcon, provideIcons } from '@ng-icons/core';
-import { lucideCircleUser, lucideLogOut } from '@ng-icons/lucide';
+import { lucideChevronsUpDown, lucideCircleUser, lucideLogOut } from '@ng-icons/lucide';
 import { HlmDropdownMenuImports } from '@spartan-ng/helm/dropdown-menu';
+import { HlmSidebarMenuButton, HlmSidebarService } from '@spartan-ng/helm/sidebar';
 import { AuthService } from '../core/auth/auth.service';
 import { ROLE_LABELS, User } from '../core/models';
 import { Avatar } from '../shared/avatar/avatar';
-import { initials } from '../shared/avatar/initials';
 import { ConfirmService } from '../shared/confirm-dialog/confirm.service';
 
+/** The signed-in user, at the bottom of the sidebar. */
 @Component({
-  imports: [Avatar, HlmDropdownMenuImports, NgIcon, RouterLink],
-  providers: [provideIcons({ lucideCircleUser, lucideLogOut })],
+  imports: [Avatar, HlmDropdownMenuImports, HlmSidebarMenuButton, NgIcon, RouterLink],
+  providers: [provideIcons({ lucideChevronsUpDown, lucideCircleUser, lucideLogOut })],
   selector: 'app-user-menu',
   template: `
     <button
-      class="hover:ring-muted cursor-pointer rounded-full hover:ring-4"
+      hlmSidebarMenuButton
+      size="lg"
       type="button"
       align="end"
-      [attr.aria-label]="label()"
+      [side]="sidebar.isMobile() ? 'top' : 'right'"
       [hlmDropdownMenuTrigger]="menu"
     >
       <app-avatar [name]="user().name" />
+      <span class="grid flex-1 leading-tight">
+        <span class="truncate text-sm font-medium">{{ user().name }}</span>
+        <span class="truncate">{{ user().email }}</span>
+      </span>
+      <span class="sr-only">Account menu</span>
+      <ng-icon name="lucideChevronsUpDown" />
     </button>
     <ng-template #menu>
       <!-- Arrow keys skip the details, so they are also the menu's name and read when it opens. -->
@@ -52,11 +60,11 @@ export class UserMenu {
   private readonly confirm = inject(ConfirmService);
   private readonly router = inject(Router);
 
+  protected readonly sidebar = inject(HlmSidebarService);
+
   readonly user = input.required<User>();
 
   protected readonly roleLabel = computed(() => ROLE_LABELS[this.user().role]);
-  // Starts with the visible letters, so that people using voice control can say what they see.
-  protected readonly label = computed(() => `${initials(this.user().name)} Account menu`.trim());
 
   protected async logOut(): Promise<void> {
     const loggedOut = await this.confirm.open({

@@ -58,7 +58,7 @@ test('changes their name everywhere at once', async ({ page }) => {
   await page.getByRole('button', { name: 'Save profile' }).click();
   await expectMessage(page, 'Profile saved.');
 
-  await expect(page.getByRole('button', { name: 'RV Account menu' })).toBeVisible();
+  await expect(page.getByRole('button', { name: /^Robin Vale .*Account menu$/ })).toBeVisible();
   await openFromSidebar(page, 'My files');
   await page.getByRole('row').nth(1).getByRole('link').click();
   await expect(page.locator('dl').first()).toContainText('Robin Vale');
