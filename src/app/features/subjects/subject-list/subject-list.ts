@@ -4,7 +4,7 @@ import { HlmButton } from '@spartan-ng/helm/button';
 import { AuthService } from '../../../core/auth/auth.service';
 import { Subject } from '../../../core/models';
 import { DataTable } from '../../../shared/data-table/data-table';
-import { TableConfig, TableQuery } from '../../../shared/data-table/table.model';
+import { TableConfig, TableQuery } from '../../../shared/interface/table.interface';
 import { PageHeader } from '../../../shared/page-header/page-header';
 import { SubjectsService } from '../subjects.service';
 

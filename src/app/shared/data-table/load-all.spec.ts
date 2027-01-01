@@ -1,6 +1,6 @@
 import { Page } from '../../core/models';
+import { TableQuery } from '../interface/table.interface';
 import { loadAll } from './load-all';
-import { TableQuery } from './table.model';
 
 const query = { sort: 'name', direction: 'asc', filters: { status: 'open' } } as const;
 

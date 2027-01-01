@@ -1,6 +1,6 @@
 import { Syllabus, SYLLABUS_STATUS_LABELS } from '../../../core/models';
-import { TableColumn } from '../../../shared/data-table/table.model';
 import { formatDate } from '../../../shared/format';
+import { TableColumn } from '../../../shared/interface/table.interface';
 
 /** The columns of every list of syllabi, without the one that would be the same in all rows. */
 export function syllabusColumns(

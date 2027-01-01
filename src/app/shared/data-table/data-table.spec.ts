@@ -4,10 +4,10 @@ import { Router, provideRouter } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { Page } from '../../core/models';
 import { FormPage, apiFailure } from '../forms/testing';
+import { TableConfig, TableQuery } from '../interface/table.interface';
 import { findButton, press, textOf } from '../testing';
 import { DataTable } from './data-table';
 import { TableCell } from './table-cell';
-import { TableConfig, TableQuery } from './table.model';
 
 interface Row {
   id: number;

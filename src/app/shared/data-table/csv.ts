@@ -1,4 +1,4 @@
-import { TableColumn } from './table.model';
+import { TableColumn } from '../interface/table.interface';
 
 /** A spreadsheet runs a cell that starts with one of these as a formula. */
 const FORMULA_START = /^[=+\-@\t\r\n]/;

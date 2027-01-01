@@ -1,6 +1,6 @@
 import { convertToParamMap } from '@angular/router';
+import { TableConfig, TableQuery } from '../interface/table.interface';
 import { readUrl, toHttpParams, toUrl } from './table-params';
-import { TableConfig, TableQuery } from './table.model';
 
 const config: TableConfig<{ name: string }> = {
   columns: [

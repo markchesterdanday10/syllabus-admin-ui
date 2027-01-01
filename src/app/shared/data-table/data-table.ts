@@ -20,6 +20,7 @@ import { HlmButton } from '@spartan-ng/helm/button';
 import { HlmProgressImports } from '@spartan-ng/helm/progress';
 import { HlmTableImports } from '@spartan-ng/helm/table';
 import { Page } from '../../core/models';
+import { TableConfig, TableQuery } from '../interface/table.interface';
 import { LoadState } from '../load-state/load-state';
 import { TableCell } from './table-cell';
 import { TableExport } from './table-export';
@@ -27,7 +28,6 @@ import { TableFilterSelect } from './table-filter';
 import { TablePager } from './table-pager';
 import { readUrl, toUrl } from './table-params';
 import { TableSearch } from './table-search';
-import { TableConfig, TableQuery } from './table.model';
 
 /** By the value of `aria-sort`. */
 const SORT_ICONS = {

@@ -3,7 +3,7 @@ import { TestBed } from '@angular/core/testing';
 import { Page, Role, SchoolYear, User } from '../../../core/models';
 import { testUser } from '../../../layout/test-user';
 import { FormPage, openFormPage } from '../../../shared/forms/testing';
-import { TableQuery } from '../../../shared/data-table/table.model';
+import { TableQuery } from '../../../shared/interface/table.interface';
 import { findButton } from '../../../shared/testing';
 import { SchoolYearsService } from '../school-years.service';
 import { schoolYearWith } from '../testing';

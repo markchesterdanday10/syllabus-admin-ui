@@ -1,7 +1,7 @@
 import { HttpParams } from '@angular/common/http';
 import { ParamMap, Params } from '@angular/router';
 import { SortDirection } from '../../core/models';
-import { TableConfig, TableQuery } from './table.model';
+import { TableConfig, TableQuery } from '../interface/table.interface';
 
 export const MAX_PAGE_SIZE = 100;
 const DEFAULT_PAGE_SIZE = 10;

@@ -9,7 +9,7 @@ import {
 } from '../../../core/models';
 import { DataTable } from '../../../shared/data-table/data-table';
 import { TableCell } from '../../../shared/data-table/table-cell';
-import { TableConfig, TableFilter, TableQuery } from '../../../shared/data-table/table.model';
+import { TableConfig, TableFilter, TableQuery } from '../../../shared/interface/table.interface';
 import { LoadState } from '../../../shared/load-state/load-state';
 import { StatusChip } from '../../../shared/status-chip/status-chip';
 import { SchoolYearsService } from '../../school-years/school-years.service';

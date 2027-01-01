@@ -4,14 +4,14 @@ import { provideRouter, withComponentInputBinding } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { AuthService } from '../../../core/auth/auth.service';
 import { Page, SchoolYear, Subject, Syllabus, User } from '../../../core/models';
-import { TableQuery } from '../../../shared/data-table/table.model';
 import { FormPage } from '../../../shared/forms/testing';
+import { TableQuery } from '../../../shared/interface/table.interface';
 import { SchoolYearsService } from '../../school-years/school-years.service';
 import { schoolYearWith } from '../../school-years/testing';
 import { SubjectsService } from '../../subjects/subjects.service';
 import { subjectWith } from '../../subjects/testing';
-import { SyllabiService } from '../syllabi.service';
 import { MY_FILES_ROUTES, SYLLABI_ROUTES } from '../syllabi.routes';
+import { SyllabiService } from '../syllabi.service';
 
 // Test support for the lists of syllabi. Only imported by specs.
 
