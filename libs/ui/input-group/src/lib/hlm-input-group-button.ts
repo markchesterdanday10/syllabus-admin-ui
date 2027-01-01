@@ -1,26 +1,8 @@
 import { Directive, input } from '@angular/core';
 import { HlmButton, provideBrnButtonConfig } from '@spartan-ng/helm/button';
 import { classes } from '@spartan-ng/helm/utils';
-import { cva, type VariantProps } from 'class-variance-authority';
-
-const inputGroupAddonVariants = cva(
-  'gap-2 rounded-md text-xs/relaxed flex items-center shadow-none',
-  {
-    variants: {
-      size: {
-        xs: "h-5 gap-1 rounded-[calc(var(--radius-sm)-2px)] px-1 [&>ng-icon:not([class*='text-'])]:text-[length:--spacing(3)]",
-        sm: 'gap-1',
-        'icon-xs': 'size-6 p-0 has-[>ng-icon]:p-0',
-        'icon-sm': 'size-7 p-0 has-[>ng-icon]:p-0',
-      },
-    },
-    defaultVariants: {
-      size: 'xs',
-    },
-  },
-);
-
-type InputGroupAddonVariants = VariantProps<typeof inputGroupAddonVariants>;
+import { inputGroupAddonVariants } from './hlm-input-group-button.constant';
+import type { InputGroupAddonVariants } from './hlm-input-group-button.type';
 
 @Directive({
   selector: 'button[hlmInputGroupButton]',
