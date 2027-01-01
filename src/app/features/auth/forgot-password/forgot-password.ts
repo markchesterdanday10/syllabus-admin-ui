@@ -12,35 +12,7 @@ import { submitForm } from '../../../shared/forms/submit-form';
 @Component({
   imports: [FormField, HlmFieldImports, HlmInput, RouterLink, SubmitButton],
   selector: 'app-forgot-password',
-  template: `
-    @if (sent()) {
-      <!-- No outline, because it is only focused to announce the page. -->
-      <h1 #confirmation class="text-xl font-semibold tracking-tight outline-none" tabindex="-1">
-        Check your email
-      </h1>
-      <p class="text-muted-foreground mt-1 wrap-anywhere">
-        If there is an account for {{ form.email().value() }}, we sent it a link to set a new
-        password.
-      </p>
-    } @else {
-      <h1 class="text-xl font-semibold tracking-tight">Forgot your password?</h1>
-      <p class="text-muted-foreground mt-1">
-        Enter your email and we will send you a link to set a new one.
-      </p>
-
-      <form class="mt-6 flex flex-col gap-4" novalidate (submit)="submit($event)">
-        <div hlmField>
-          <label hlmFieldLabel for="email">Email</label>
-          <input hlmInput id="email" type="email" autocomplete="email" [formField]="form.email" />
-          <hlm-field-error>{{ form.email().errors()[0]?.message }}</hlm-field-error>
-        </div>
-
-        <app-submit-button [pending]="form().submitting()">Send link</app-submit-button>
-      </form>
-    }
-
-    <p class="mt-6"><a routerLink="/login">Back to log in</a></p>
-  `,
+  templateUrl: './forgot-password.html',
 })
 export class ForgotPassword {
   private readonly auth = inject(AuthService);
