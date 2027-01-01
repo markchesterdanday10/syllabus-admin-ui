@@ -65,7 +65,8 @@ export const routes: Routes = [
       {
         path: 'account',
         title: 'Account',
-        loadComponent: () => import('./features/account/account').then((m) => m.Account),
+        loadComponent: () =>
+          import('./features/account/account.component').then((m) => m.AccountComponent),
       },
     ],
   },

@@ -1,15 +1,15 @@
 import { TestBed } from '@angular/core/testing';
 import { FormPage, apiFailure, openFormPage } from '../../../shared/forms/testing';
 import { AccountService } from '../account.service';
-import { EmailForm } from './email-form';
+import { EmailFormComponent } from './email-form.component';
 
 const PASSWORD = 'Password to change email';
 
-describe('EmailForm', () => {
+describe('EmailFormComponent', () => {
   const changeEmail = vi.fn();
   const apiError = vi.fn();
   const success = vi.fn();
-  let page: FormPage<EmailForm>;
+  let page: FormPage<EmailFormComponent>;
 
   beforeEach(() => {
     vi.resetAllMocks();
@@ -17,7 +17,12 @@ describe('EmailForm', () => {
     TestBed.configureTestingModule({
       providers: [{ provide: AccountService, useValue: { changeEmail } }],
     });
-    page = openFormPage(EmailForm, {}, { apiError, success }, { currentEmail: 'juan@example.com' });
+    page = openFormPage(
+      EmailFormComponent,
+      {},
+      { apiError, success },
+      { currentEmail: 'juan@example.com' },
+    );
   });
 
   async function fillIn(): Promise<void> {
