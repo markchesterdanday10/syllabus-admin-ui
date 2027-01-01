@@ -19,7 +19,7 @@ import {
 import { HlmSidebarService, HlmSidebarWrapper } from '@spartan-ng/helm/sidebar';
 import { AuthService } from '../core/auth/auth.service';
 import { User } from '../core/models';
-import { Header } from './header';
+import { Header } from './header/header';
 import { Sidebar } from './sidebar';
 
 /**
