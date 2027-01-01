@@ -1,0 +1,19 @@
+<label hlmLabel [for]="buttonId()">{{ filter().label }}</label>
+<hlm-select
+  [value]="value()"
+  [itemToString]="labelOf()"
+  (valueChange)="valueChange.emit($event ?? '')"
+>
+  <!-- Spartan treats the empty value as nothing chosen, and shows the placeholder in grey. -->
+  <hlm-select-trigger class="data-placeholder:text-foreground w-full" [buttonId]="buttonId()">
+    <hlm-select-value placeholder="All" />
+  </hlm-select-trigger>
+  <hlm-select-content *hlmSelectPortal>
+    <hlm-select-group>
+      <hlm-select-item value="">All</hlm-select-item>
+      @for (option of filter().options; track option.value) {
+        <hlm-select-item [value]="option.value">{{ option.label }}</hlm-select-item>
+      }
+    </hlm-select-group>
+  </hlm-select-content>
+</hlm-select>
