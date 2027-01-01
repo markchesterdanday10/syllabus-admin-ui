@@ -3,32 +3,25 @@ import { FormField, form, required } from '@angular/forms/signals';
 import { Router } from '@angular/router';
 import { HlmFieldImports } from '@spartan-ng/helm/field';
 import { HlmInput } from '@spartan-ng/helm/input';
-import { homePath } from '../../../core/auth/access';
-import { AuthService } from '../../../core/auth/auth.service';
+import { homePath } from '../../../../core/auth/access';
+import { AuthService } from '../../../../core/auth/auth.service';
 import {
   DEPARTMENTS,
   DEPARTMENT_LABELS,
-  Role,
   ROLES,
   ROLE_LABELS,
   UpdateUserRequest,
   User,
-} from '../../../core/models';
-import { NotifyService } from '../../../core/notify/notify.service';
-import { ConfirmService } from '../../../shared/confirm-dialog/confirm.service';
-import { FormActions } from '../../../shared/forms/form-actions/form-actions';
-import { requiredText } from '../../../shared/forms/rules';
-import { submitForm } from '../../../shared/forms/submit-form';
-import { SelectField } from '../../../shared/select-field/select-field';
-import { canOpenFaculty } from '../faculty-access';
-import { FacultyService } from '../faculty.service';
-
-/** What administrators lose when they give themselves another role. */
-const LOSSES: Record<Exclude<Role, 'administrator'>, string> = {
-  'area-chair':
-    "You will no longer be able to edit people, subjects, school years or other people's syllabi, and will only see the faculty of your own department.",
-  faculty: 'You will only be able to open your own files and your account.',
-};
+} from '../../../../core/models';
+import { NotifyService } from '../../../../core/notify/notify.service';
+import { ConfirmService } from '../../../../shared/confirm-dialog/confirm.service';
+import { FormActions } from '../../../../shared/forms/form-actions/form-actions';
+import { requiredText } from '../../../../shared/forms/rules';
+import { submitForm } from '../../../../shared/forms/submit-form';
+import { SelectField } from '../../../../shared/select-field/select-field';
+import { canOpenFaculty } from '../../faculty-access';
+import { FacultyService } from '../../faculty.service';
+import { LOSSES } from './faculty-form.constant';
 
 /** Edits a person. Administrators can also open it for themselves. */
 @Component({

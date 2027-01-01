@@ -9,7 +9,7 @@ import { FormPage, apiFailure } from '../../../shared/forms/testing';
 import { findDialog, openDialog, press, textOf } from '../../../shared/testing';
 import { FacultyService } from '../faculty.service';
 import { FacultyEdit } from './faculty-edit';
-import { FacultyForm } from './faculty-form';
+import { FacultyForm } from './faculty-form/faculty-form';
 
 const personWith = (changes: Partial<User> = {}) =>
   testUser({ id: 'u2', name: 'Rowan Ellery', role: 'faculty', ...changes });
