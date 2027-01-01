@@ -1,0 +1,14 @@
+<app-page-header heading="Edit faculty member" />
+<app-load-state [loading]="person.isLoading()" [error]="person.error()" (retry)="person.reload()" />
+@if (person.hasValue()) {
+  <dl appDetailList class="mb-6 max-w-160">
+    <div class="col-span-full">
+      <dt>Email</dt>
+      <dd>{{ person.value().email }}</dd>
+      <dd class="text-xs/relaxed text-muted-foreground">
+        Only the owner of the account can change its email.
+      </dd>
+    </div>
+  </dl>
+  <app-faculty-form [person]="person.value()" />
+}
