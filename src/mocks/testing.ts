@@ -38,10 +38,12 @@ export async function call<T = undefined>(
 ): Promise<ApiResult<T>> {
   const response = await fetch(`${BASE_URL}${path}`, {
     method,
-    ...(body !== undefined && {
-      body: JSON.stringify(body),
-      headers: { 'Content-Type': 'application/json' },
-    }),
+    headers: {
+      // A browser does this by itself.
+      Cookie: document.cookie,
+      ...(body !== undefined && { 'Content-Type': 'application/json' }),
+    },
+    ...(body !== undefined && { body: JSON.stringify(body) }),
   });
   const content = await response.text();
   return { status: response.status, body: (content ? JSON.parse(content) : undefined) as T };

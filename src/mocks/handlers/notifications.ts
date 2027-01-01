@@ -6,20 +6,22 @@ import { toNotification } from '../serializers';
 import { requireUser } from '../session';
 
 export const notificationHandlers = [
-  route('get', '/notifications', () => {
-    const newestFirst = ownNotifications().sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+  route('get', '/notifications', ({ sessionUserId }) => {
+    const newestFirst = ownNotifications(sessionUserId).sort((a, b) =>
+      b.createdAt.localeCompare(a.createdAt),
+    );
     return json<AppNotification[]>(newestFirst.map(toNotification));
   }),
 
-  route('post', '/notifications/read-all', () => {
-    for (const notification of ownNotifications()) {
+  route('post', '/notifications/read-all', ({ sessionUserId }) => {
+    for (const notification of ownNotifications(sessionUserId)) {
       notification.read = true;
     }
     return noContent();
   }),
 
-  route('post', '/notifications/:id/read', ({ id }) => {
-    const notification = ownNotifications().find((candidate) => candidate.id === id);
+  route('post', '/notifications/:id/read', ({ id, sessionUserId }) => {
+    const notification = ownNotifications(sessionUserId).find((candidate) => candidate.id === id);
     if (!notification) {
       throw notFound('Notification');
     }
@@ -28,7 +30,7 @@ export const notificationHandlers = [
   }),
 ];
 
-function ownNotifications(): NotificationRecord[] {
-  const user = requireUser();
+function ownNotifications(sessionUserId: string | undefined): NotificationRecord[] {
+  const user = requireUser(sessionUserId);
   return db.notifications.filter(({ userId }) => userId === user.id);
 }

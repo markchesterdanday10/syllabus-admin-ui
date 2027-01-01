@@ -8,8 +8,8 @@ import { requireRole } from '../session';
 const RECENT_COUNT = 5;
 
 export const dashboardHandlers = [
-  route('get', '/dashboard', () => {
-    requireRole('administrator', 'area-chair');
+  route('get', '/dashboard', ({ sessionUserId }) => {
+    requireRole(sessionUserId, 'administrator', 'area-chair');
     return json<DashboardSummary>({
       syllabiByStatus: SYLLABUS_STATUSES.map((status) => ({
         status,

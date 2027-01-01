@@ -31,18 +31,18 @@ const ALL_SYLLABI_LIST: ListDefinition<Syllabus> = {
 };
 
 export const syllabusHandlers = [
-  route('get', '/syllabi', ({ query }) => {
-    const reader = requireUser();
+  route('get', '/syllabi', ({ query, sessionUserId }) => {
+    const reader = requireUser(sessionUserId);
     const visible = db.syllabi.filter((syllabus) => canRead(reader, syllabus)).map(toSyllabus);
     return json<Page<Syllabus>>(listPage(visible, query, ALL_SYLLABI_LIST));
   }),
 
-  route('get', '/syllabi/:id', ({ id }) =>
-    json<Syllabus>(toSyllabus(requireReadableSyllabus(requireUser(), id))),
+  route('get', '/syllabi/:id', ({ id, sessionUserId }) =>
+    json<Syllabus>(toSyllabus(requireReadableSyllabus(requireUser(sessionUserId), id))),
   ),
 
-  route('post', '/syllabi', async ({ readBody }) => {
-    const author = requireUser();
+  route('post', '/syllabi', async ({ readBody, sessionUserId }) => {
+    const author = requireUser(sessionUserId);
     const values = parseSyllabus(await readBody());
     const createdAt = timestamp();
     const syllabus: SyllabusRecord = {
@@ -59,8 +59,8 @@ export const syllabusHandlers = [
     return json<Syllabus>(toSyllabus(syllabus), 201);
   }),
 
-  route('put', '/syllabi/:id', async ({ id, readBody }) => {
-    const editor = requireUser();
+  route('put', '/syllabi/:id', async ({ id, readBody, sessionUserId }) => {
+    const editor = requireUser(sessionUserId);
     const syllabus = requireEditableSyllabus(editor, id);
     const values = parseSyllabus(await readBody(), syllabus.schoolYearId);
     const updatedAt = timestamp();
@@ -85,8 +85,8 @@ export const syllabusHandlers = [
     return json<Syllabus>(toSyllabus(syllabus));
   }),
 
-  route('put', '/syllabi/:id/status', async ({ id, readBody }) => {
-    const reviewer = requireRole('administrator', 'area-chair');
+  route('put', '/syllabi/:id/status', async ({ id, readBody, sessionUserId }) => {
+    const reviewer = requireRole(sessionUserId, 'administrator', 'area-chair');
     const syllabus = findSyllabus(id);
     const { status } = parseBody<SetSyllabusStatusRequest>(await readBody(), {
       status: oneOf(SYLLABUS_STATUSES),
@@ -99,8 +99,8 @@ export const syllabusHandlers = [
     return json<Syllabus>(toSyllabus(syllabus));
   }),
 
-  route('delete', '/syllabi/:id', ({ id }) => {
-    const syllabus = requireEditableSyllabus(requireUser(), id);
+  route('delete', '/syllabi/:id', ({ id, sessionUserId }) => {
+    const syllabus = requireEditableSyllabus(requireUser(sessionUserId), id);
     const belongsToOther = ({ syllabusId }: { syllabusId: string }) => syllabusId !== syllabus.id;
     db.syllabi = db.syllabi.filter((candidate) => candidate !== syllabus);
     db.versions = db.versions.filter(belongsToOther);
@@ -109,24 +109,24 @@ export const syllabusHandlers = [
     return noContent();
   }),
 
-  route('get', '/syllabi/:id/versions', ({ id }) => {
-    const syllabus = requireReadableSyllabus(requireUser(), id);
+  route('get', '/syllabi/:id/versions', ({ id, sessionUserId }) => {
+    const syllabus = requireReadableSyllabus(requireUser(sessionUserId), id);
     const versions = db.versions
       .filter(({ syllabusId }) => syllabusId === syllabus.id)
       .sort((a, b) => b.version - a.version);
     return json<SyllabusVersion[]>(versions.map(toVersion));
   }),
 
-  route('get', '/syllabi/:id/comments', ({ id }) => {
-    const syllabus = requireReadableSyllabus(requireUser(), id);
+  route('get', '/syllabi/:id/comments', ({ id, sessionUserId }) => {
+    const syllabus = requireReadableSyllabus(requireUser(sessionUserId), id);
     const comments = db.comments
       .filter(({ syllabusId }) => syllabusId === syllabus.id)
       .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
     return json<SyllabusComment[]>(comments.map(toComment));
   }),
 
-  route('post', '/syllabi/:id/comments', async ({ id, readBody }) => {
-    const author = requireUser();
+  route('post', '/syllabi/:id/comments', async ({ id, readBody, sessionUserId }) => {
+    const author = requireUser(sessionUserId);
     const syllabus = requireReadableSyllabus(author, id);
     const { body } = parseBody<CreateCommentRequest>(await readBody(), {
       body: text(LIMITS.comment),

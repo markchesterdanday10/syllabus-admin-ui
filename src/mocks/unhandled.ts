@@ -6,13 +6,21 @@ import { UnhandledFrameHandle } from 'msw';
  */
 export const onUnhandledFrame: UnhandledFrameHandle = ({ frame, defaults }) => {
   const request = requestOf(frame.data);
-  if (!request || !/^\/api(\/|$)/.test(new URL(request.url).pathname)) {
+  if (!request || !isApiUrl(request.url)) {
     return;
   }
   defaults.error();
   // `defaults.error` only logs; throwing is what makes the request itself fail.
-  throw new Error(`The mock API has no handler for ${request.method} ${request.url}`);
+  throw noHandlerFor(request);
 };
+
+export function isApiUrl(url: string): boolean {
+  return /^\/api(\/|$)/.test(new URL(url).pathname);
+}
+
+export function noHandlerFor({ method, url }: Request): Error {
+  return new Error(`The mock API has no handler for ${method} ${url}`);
+}
 
 /** WebSocket frames, such as the dev server's live reload, have no request. */
 function requestOf(data: unknown): Request | undefined {

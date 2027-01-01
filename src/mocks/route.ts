@@ -1,18 +1,21 @@
 import { delay, http, HttpHandler, HttpResponse, JsonBodyType } from 'msw';
 import { ApiErrorBody } from '../app/core/models';
 import { ApiError, validationFailed } from './errors';
+import { SESSION_COOKIE } from './session';
 
 export interface RouteContext {
   /** The `:id` path segment; empty for routes without one. */
   id: string;
   query: URLSearchParams;
+  /** From the cookie of this request. `requireUser` and `requireRole` find out who it is. */
+  sessionUserId: string | undefined;
   /** Read after the permission checks, so their errors come first. */
   readBody: () => Promise<Record<string, unknown>>;
 }
 
 let latencyMs = 0;
 
-/** Off by default so tests stay fast; the browser turns it on. */
+/** Off by default so tests and the server stay fast; the browser turns it on. */
 export function setLatency(milliseconds: number): void {
   latencyMs = milliseconds;
 }
@@ -23,7 +26,7 @@ export function route(
   path: string,
   resolve: (context: RouteContext) => Response | Promise<Response>,
 ): HttpHandler {
-  return http[method](`*/api${path}`, async ({ request, params }) => {
+  return http[method](`*/api${path}`, async ({ request, params, cookies }) => {
     if (latencyMs > 0) {
       await delay(latencyMs);
     }
@@ -31,6 +34,7 @@ export function route(
       return await resolve({
         id: String(params['id'] ?? ''),
         query: new URL(request.url).searchParams,
+        sessionUserId: cookies[SESSION_COOKIE],
         readBody: () => readJsonObject(request),
       });
     } catch (error) {
