@@ -13,9 +13,9 @@ import { dateFormat } from './school-year-list.constant';
 @Component({
   imports: [DataTable, HlmButton, PageHeader, RouterLink],
   selector: 'app-school-year-list',
-  templateUrl: './school-year-list.html',
+  templateUrl: './school-year-list.component.html',
 })
-export class SchoolYearList {
+export class SchoolYearListComponent {
   private readonly auth = inject(AuthService);
   private readonly schoolYears = inject(SchoolYearsService);
 

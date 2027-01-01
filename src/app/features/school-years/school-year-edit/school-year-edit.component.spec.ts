@@ -4,19 +4,19 @@ import { SchoolYear } from '../../../core/models';
 import { NotifyService } from '../../../core/notify/notify.service';
 import { FormPage, apiFailure } from '../../../shared/forms/testing';
 import { openDialog, press, textOf } from '../../../shared/testing';
-import { SchoolYearForm } from '../school-year-form/school-year-form';
+import { SchoolYearFormComponent } from '../school-year-form/school-year-form.component';
 import { SchoolYearsService } from '../school-years.service';
 import { schoolYearWith } from '../testing';
-import { SchoolYearEdit } from './school-year-edit';
+import { SchoolYearEditComponent } from './school-year-edit.component';
 
-describe('SchoolYearEdit', () => {
+describe('SchoolYearEditComponent', () => {
   const get = vi.fn<(id: string) => Promise<SchoolYear>>();
   const update = vi.fn();
   const deleteSchoolYear = vi.fn();
   const apiError = vi.fn();
   const success = vi.fn();
-  let fixture: ComponentFixture<SchoolYearEdit>;
-  let page: FormPage<SchoolYearEdit>;
+  let fixture: ComponentFixture<SchoolYearEditComponent>;
+  let page: FormPage<SchoolYearEditComponent>;
 
   // The first load can outlast a test's own waiting time on a busy machine.
   beforeAll(() => import('../../../shared/confirm-dialog/confirm-dialog'), 30_000);
@@ -36,7 +36,7 @@ describe('SchoolYearEdit', () => {
         },
       ],
     });
-    fixture = TestBed.createComponent(SchoolYearEdit);
+    fixture = TestBed.createComponent(SchoolYearEditComponent);
     fixture.componentRef.setInput('id', 'y1');
     page = new FormPage(fixture);
   });
@@ -129,7 +129,7 @@ describe('SchoolYearEdit', () => {
   });
 });
 
-describe('SchoolYearForm', () => {
+describe('SchoolYearFormComponent', () => {
   it('keeps the edits when the same school year arrives again', async () => {
     TestBed.configureTestingModule({
       providers: [
@@ -138,7 +138,7 @@ describe('SchoolYearForm', () => {
         { provide: SchoolYearsService, useValue: {} },
       ],
     });
-    const fixture = TestBed.createComponent(SchoolYearForm);
+    const fixture = TestBed.createComponent(SchoolYearFormComponent);
     fixture.componentRef.setInput('schoolYear', schoolYearWith());
     const form = new FormPage(fixture);
     await form.type('End date', '2027-06-04');

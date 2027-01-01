@@ -2,15 +2,15 @@ import { TestBed } from '@angular/core/testing';
 import { Router } from '@angular/router';
 import { FormPage, apiFailure, openFormPage } from '../../../shared/forms/testing';
 import { SchoolYearsService } from '../school-years.service';
-import { SchoolYearNew } from './school-year-new';
+import { SchoolYearNewComponent } from './school-year-new.component';
 
 const TAKEN = 'SY 2026-2027 already exists.';
 
-describe('SchoolYearNew', () => {
+describe('SchoolYearNewComponent', () => {
   const create = vi.fn();
   const apiError = vi.fn();
   const success = vi.fn();
-  let page: FormPage<SchoolYearNew>;
+  let page: FormPage<SchoolYearNewComponent>;
 
   beforeEach(() => {
     vi.resetAllMocks();
@@ -18,7 +18,7 @@ describe('SchoolYearNew', () => {
     TestBed.configureTestingModule({
       providers: [{ provide: SchoolYearsService, useValue: { create } }],
     });
-    page = openFormPage(SchoolYearNew, {}, { apiError, success });
+    page = openFormPage(SchoolYearNewComponent, {}, { apiError, success });
   });
 
   async function fillIn(startDate = '2026-08-01', endDate = '2027-05-31'): Promise<void> {

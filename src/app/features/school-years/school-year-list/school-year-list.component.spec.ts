@@ -7,11 +7,11 @@ import { TableQuery } from '../../../shared/interface/table.interface';
 import { findButton } from '../../../shared/testing';
 import { SchoolYearsService } from '../school-years.service';
 import { schoolYearWith } from '../testing';
-import { SchoolYearList } from './school-year-list';
+import { SchoolYearListComponent } from './school-year-list.component';
 
-describe('SchoolYearList', () => {
+describe('SchoolYearListComponent', () => {
   const list = vi.fn<(query: TableQuery) => Promise<Page<SchoolYear>>>();
-  let page: FormPage<SchoolYearList>;
+  let page: FormPage<SchoolYearListComponent>;
 
   async function open(role: Role): Promise<void> {
     list.mockReset().mockResolvedValue({
@@ -23,7 +23,11 @@ describe('SchoolYearList', () => {
     TestBed.configureTestingModule({
       providers: [{ provide: SchoolYearsService, useValue: { list } }],
     });
-    page = openFormPage(SchoolYearList, { user: signal<User | null>(testUser({ role })) }, {});
+    page = openFormPage(
+      SchoolYearListComponent,
+      { user: signal<User | null>(testUser({ role })) },
+      {},
+    );
     await page.settle();
   }
 

@@ -6,15 +6,15 @@ import { NotifyService } from '../../../core/notify/notify.service';
 import { ConfirmService } from '../../../shared/confirm-dialog/confirm.service';
 import { LoadState } from '../../../shared/load-state/load-state';
 import { PageHeader } from '../../../shared/page-header/page-header';
-import { SchoolYearForm } from '../school-year-form/school-year-form';
+import { SchoolYearFormComponent } from '../school-year-form/school-year-form.component';
 import { SchoolYearsService } from '../school-years.service';
 
 @Component({
-  imports: [HlmButton, LoadState, PageHeader, SchoolYearForm],
+  imports: [HlmButton, LoadState, PageHeader, SchoolYearFormComponent],
   selector: 'app-school-year-edit',
-  templateUrl: './school-year-edit.html',
+  templateUrl: './school-year-edit.component.html',
 })
-export class SchoolYearEdit {
+export class SchoolYearEditComponent {
   private readonly confirm = inject(ConfirmService);
   private readonly notify = inject(NotifyService);
   private readonly router = inject(Router);
