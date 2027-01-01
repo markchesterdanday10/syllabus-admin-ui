@@ -1,9 +1,9 @@
 import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { Messages } from './core/notify/messages/messages';
+import { MessagesComponent } from './core/notify/messages/messages.component';
 
 @Component({
-  imports: [Messages, RouterOutlet],
+  imports: [MessagesComponent, RouterOutlet],
   selector: 'app-root',
   templateUrl: './app.component.html',
 })

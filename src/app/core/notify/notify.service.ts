@@ -2,7 +2,7 @@ import { Service, signal } from '@angular/core';
 import { Message } from '../../shared/interface/message.interface';
 import { toApiError } from '../http/api-error';
 
-/** Short messages at the bottom of the screen, one at a time. The `Messages` component shows them. */
+/** Short messages at the bottom of the screen, one at a time. Shown by `MessagesComponent`. */
 @Service()
 export class NotifyService {
   private readonly messageState = signal<Message | null>(null);
