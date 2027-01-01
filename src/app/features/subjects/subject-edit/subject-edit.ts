@@ -7,17 +7,7 @@ import { SubjectsService } from '../subjects.service';
 @Component({
   imports: [LoadState, PageHeader, SubjectForm],
   selector: 'app-subject-edit',
-  template: `
-    <app-page-header heading="Edit subject" />
-    <app-load-state
-      [loading]="subject.isLoading()"
-      [error]="subject.error()"
-      (retry)="subject.reload()"
-    />
-    @if (subject.hasValue()) {
-      <app-subject-form [subject]="subject.value()" />
-    }
-  `,
+  templateUrl: './subject-edit.html',
 })
 export class SubjectEdit {
   private readonly subjects = inject(SubjectsService);
