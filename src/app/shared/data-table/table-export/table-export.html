@@ -1,0 +1,14 @@
+<button
+  hlmBtn
+  variant="outline"
+  type="button"
+  [attr.aria-disabled]="disabled() || exporting() || null"
+  (click)="export()"
+>
+  @if (exporting()) {
+    <hlm-spinner aria-label="Please wait" data-icon="inline-start" />
+  } @else {
+    <ng-icon name="lucideDownload" data-icon="inline-start" />
+  }
+  Export CSV
+</button>

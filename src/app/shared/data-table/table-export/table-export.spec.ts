@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { Page } from '../../core/models';
-import { NotifyService } from '../../core/notify/notify.service';
-import { TableQuery } from '../interface/table.interface';
+import { Page } from '../../../core/models';
+import { NotifyService } from '../../../core/notify/notify.service';
+import { TableQuery } from '../../interface/table.interface';
 import { TableExport } from './table-export';
 
 interface Row {

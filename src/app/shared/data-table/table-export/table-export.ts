@@ -4,33 +4,18 @@ import { NgIcon, provideIcons } from '@ng-icons/core';
 import { lucideDownload } from '@ng-icons/lucide';
 import { HlmButton } from '@spartan-ng/helm/button';
 import { HlmSpinner } from '@spartan-ng/helm/spinner';
-import { Page } from '../../core/models';
-import { NotifyService } from '../../core/notify/notify.service';
-import { TableColumn, TableQuery } from '../interface/table.interface';
-import { toCsv } from './csv';
-import { loadAll } from './load-all';
+import { Page } from '../../../core/models';
+import { NotifyService } from '../../../core/notify/notify.service';
+import { TableColumn, TableQuery } from '../../interface/table.interface';
+import { toCsv } from '../csv';
+import { loadAll } from '../load-all';
 
 /** Downloads every row that matches the query, not only the page on screen. */
 @Component({
   imports: [HlmButton, HlmSpinner, NgIcon],
   providers: [provideIcons({ lucideDownload })],
   selector: 'app-table-export',
-  template: `
-    <button
-      hlmBtn
-      variant="outline"
-      type="button"
-      [attr.aria-disabled]="disabled() || exporting() || null"
-      (click)="export()"
-    >
-      @if (exporting()) {
-        <hlm-spinner aria-label="Please wait" data-icon="inline-start" />
-      } @else {
-        <ng-icon name="lucideDownload" data-icon="inline-start" />
-      }
-      Export CSV
-    </button>
-  `,
+  templateUrl: './table-export.html',
 })
 export class TableExport<T> {
   private readonly destroyRef = inject(DestroyRef);
