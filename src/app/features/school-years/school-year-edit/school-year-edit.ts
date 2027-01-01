@@ -12,21 +12,7 @@ import { SchoolYearsService } from '../school-years.service';
 @Component({
   imports: [HlmButton, LoadState, PageHeader, SchoolYearForm],
   selector: 'app-school-year-edit',
-  template: `
-    <app-page-header heading="Edit school year">
-      @if (loaded(); as schoolYear) {
-        <button hlmBtn variant="outline" type="button" (click)="delete(schoolYear)">Delete</button>
-      }
-    </app-page-header>
-    <app-load-state
-      [loading]="schoolYear.isLoading()"
-      [error]="schoolYear.error()"
-      (retry)="schoolYear.reload()"
-    />
-    @if (loaded(); as schoolYear) {
-      <app-school-year-form [schoolYear]="schoolYear" />
-    }
-  `,
+  templateUrl: './school-year-edit.html',
 })
 export class SchoolYearEdit {
   private readonly confirm = inject(ConfirmService);
