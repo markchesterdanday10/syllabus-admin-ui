@@ -22,9 +22,9 @@ import { LIVE_REGION_DELAY_MS } from './messages.constant';
   host: { popover: 'manual', '(focusin)': 'rememberFocus($event)' },
   imports: [HlmToaster],
   selector: 'app-messages',
-  templateUrl: './messages.html',
+  templateUrl: './messages.component.html',
 })
-export class Messages {
+export class MessagesComponent {
   private readonly document = inject(DOCUMENT);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private readonly notify = inject(NotifyService);

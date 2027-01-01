@@ -6,16 +6,16 @@ import { press, textOf } from '../../../shared/testing';
 import { ThemePreference } from '../../../shared/type/theme-preference.type';
 import { ThemeService } from '../../theme/theme.service';
 import { NotifyService } from '../notify.service';
-import { Messages } from './messages';
+import { MessagesComponent } from './messages.component';
 import { LIVE_REGION_DELAY_MS } from './messages.constant';
 
-@Component({ imports: [Messages], selector: 'app-any-page', template: '<app-messages />' })
+@Component({ imports: [MessagesComponent], selector: 'app-any-page', template: '<app-messages />' })
 class AnyPage {}
 
 @Component({ selector: 'app-any-dialog', template: '' })
 class AnyDialog {}
 
-describe('Messages', () => {
+describe('MessagesComponent', () => {
   const theme = signal<ThemePreference>('light');
   let element: HTMLElement;
   let fixture: ComponentFixture<AnyPage>;
