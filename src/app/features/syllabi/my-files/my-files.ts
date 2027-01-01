@@ -10,18 +10,7 @@ import { SyllabusTable } from '../syllabus-list/syllabus-table';
 @Component({
   imports: [HlmButton, PageHeader, RouterLink, SyllabusTable],
   selector: 'app-my-files',
-  template: `
-    <app-page-header heading="My files">
-      <a hlmBtn [routerLink]="[areaPath(), 'new']">Add syllabus</a>
-    </app-page-header>
-    <app-syllabus-table
-      label="My files"
-      emptyMessage="You have no syllabi yet. Select “Add syllabus” to submit your first one for review."
-      [areaPath]="areaPath()"
-      [load]="load"
-      [showAuthor]="false"
-    />
-  `,
+  templateUrl: './my-files.html',
 })
 export class MyFiles {
   private readonly auth = inject(AuthService);
