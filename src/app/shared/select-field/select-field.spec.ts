@@ -2,7 +2,8 @@ import { Component, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormField, form, required } from '@angular/forms/signals';
 import { submitForm } from '../forms/submit-form';
-import { SelectField, SelectOption } from './select-field';
+import { SelectOption } from '../interface/select-option.interface';
+import { SelectField } from './select-field';
 
 type Color = 'red' | 'blue';
 

@@ -9,7 +9,8 @@ import { NotifyService } from '../../../core/notify/notify.service';
 import { FormActions } from '../../../shared/forms/form-actions/form-actions';
 import { requiredText } from '../../../shared/forms/rules';
 import { submitForm } from '../../../shared/forms/submit-form';
-import { SelectField, SelectOption } from '../../../shared/select-field/select-field';
+import { SelectOption } from '../../../shared/interface/select-option.interface';
+import { SelectField } from '../../../shared/select-field/select-field';
 import { SyllabiService } from '../syllabi.service';
 
 /** Adds a syllabus, or edits the one it is given. */
