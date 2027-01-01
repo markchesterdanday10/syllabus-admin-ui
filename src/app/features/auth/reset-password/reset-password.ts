@@ -23,39 +23,7 @@ import { PasswordField } from '../../../shared/password-field/password-field';
 @Component({
   imports: [FormField, HlmButton, PasswordField, RouterLink, SubmitButton],
   selector: 'app-reset-password',
-  template: `
-    @if (usableToken()) {
-      <h1 class="text-xl font-semibold tracking-tight">Set a new password</h1>
-
-      <form class="mt-6 flex flex-col gap-4" novalidate (submit)="submit($event)">
-        <app-password-field
-          label="New password"
-          autocomplete="new-password"
-          [hint]="passwordHint"
-          [formField]="form.password"
-        />
-
-        <app-password-field
-          label="Confirm new password"
-          autocomplete="new-password"
-          [formField]="form.confirmPassword"
-        />
-
-        <app-submit-button [pending]="form().submitting()">Save password</app-submit-button>
-      </form>
-    } @else {
-      <!-- No outline, because it is only focused to announce the page. -->
-      <h1 #linkProblem class="text-xl font-semibold tracking-tight outline-none" tabindex="-1">
-        This link does not work
-      </h1>
-      <p class="text-muted-foreground mt-1">
-        The password reset link is incomplete or has expired. Request a new one to continue.
-      </p>
-      <a hlmBtn class="mt-6 w-full" routerLink="/forgot-password">Request a new link</a>
-    }
-
-    <p class="mt-6"><a routerLink="/login">Back to log in</a></p>
-  `,
+  templateUrl: './reset-password.html',
 })
 export class ResetPassword {
   private readonly auth = inject(AuthService);
