@@ -2,15 +2,15 @@ import { TestBed } from '@angular/core/testing';
 import { Router } from '@angular/router';
 import { FormPage, apiFailure, openFormPage } from '../../../shared/forms/testing';
 import { SubjectsService } from '../subjects.service';
-import { SubjectNew } from './subject-new';
+import { SubjectNewComponent } from './subject-new.component';
 
 const UNITS_MESSAGE = 'Use a number from 0.5 to 12 in steps of 0.5.';
 
-describe('SubjectNew', () => {
+describe('SubjectNewComponent', () => {
   const create = vi.fn();
   const apiError = vi.fn();
   const success = vi.fn();
-  let page: FormPage<SubjectNew>;
+  let page: FormPage<SubjectNewComponent>;
 
   beforeEach(() => {
     vi.resetAllMocks();
@@ -18,7 +18,7 @@ describe('SubjectNew', () => {
     TestBed.configureTestingModule({
       providers: [{ provide: SubjectsService, useValue: { create } }],
     });
-    page = openFormPage(SubjectNew, {}, { apiError, success });
+    page = openFormPage(SubjectNewComponent, {}, { apiError, success });
   });
 
   async function fillIn(): Promise<void> {

@@ -15,9 +15,9 @@ import { SubjectsService } from '../subjects.service';
 @Component({
   imports: [FormActions, FormField, HlmFieldImports, HlmInput, HlmTextarea],
   selector: 'app-subject-form',
-  templateUrl: './subject-form.html',
+  templateUrl: './subject-form.component.html',
 })
-export class SubjectForm {
+export class SubjectFormComponent {
   private readonly notify = inject(NotifyService);
   private readonly router = inject(Router);
   private readonly subjects = inject(SubjectsService);

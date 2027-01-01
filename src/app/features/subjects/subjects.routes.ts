@@ -5,24 +5,28 @@ export const SUBJECT_ROUTES: Routes = [
   {
     path: '',
     title: 'Subjects',
-    loadComponent: () => import('./subject-list/subject-list').then((m) => m.SubjectList),
+    loadComponent: () =>
+      import('./subject-list/subject-list.component').then((m) => m.SubjectListComponent),
   },
   {
     path: 'new',
     title: 'Add subject',
     canActivate: [roleGuard(['administrator'])],
-    loadComponent: () => import('./subject-new/subject-new').then((m) => m.SubjectNew),
+    loadComponent: () =>
+      import('./subject-new/subject-new.component').then((m) => m.SubjectNewComponent),
   },
   {
     path: ':id',
     title: 'Subject',
-    loadComponent: () => import('./subject-detail/subject-detail').then((m) => m.SubjectDetail),
+    loadComponent: () =>
+      import('./subject-detail/subject-detail.component').then((m) => m.SubjectDetailComponent),
   },
   {
     path: ':id/edit',
     title: 'Edit subject',
     data: { parentTitle: 'Subject' },
     canActivate: [roleGuard(['administrator'])],
-    loadComponent: () => import('./subject-edit/subject-edit').then((m) => m.SubjectEdit),
+    loadComponent: () =>
+      import('./subject-edit/subject-edit.component').then((m) => m.SubjectEditComponent),
   },
 ];
