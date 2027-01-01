@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { FormPage } from '../forms/testing';
-import { findButton } from '../testing';
+import { FormPage } from '../../forms/testing';
+import { findButton } from '../../testing';
 import { TablePager } from './table-pager';
 
 // Moving between pages is covered by the spec of the table.

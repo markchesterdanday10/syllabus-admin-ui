@@ -10,8 +10,7 @@ import { HlmButton } from '@spartan-ng/helm/button';
 import { HlmLabel } from '@spartan-ng/helm/label';
 import { HlmSelectImports } from '@spartan-ng/helm/select';
 import { HlmTooltip } from '@spartan-ng/helm/tooltip';
-
-const PAGE_SIZES = [10, 25, 50];
+import { PAGE_SIZES } from './table-pager.constant';
 
 /** The page size, the rows on screen and the buttons to other pages. */
 @Component({
@@ -29,39 +28,7 @@ const PAGE_SIZES = [10, 25, 50];
     }),
   ],
   selector: 'app-table-pager',
-  template: `
-    <div class="flex items-center gap-2">
-      <label hlmLabel for="table-page-size">Items per page:</label>
-      <hlm-select [value]="pageSize()" (valueChange)="pageSizeChange.emit($event ?? pageSize())">
-        <hlm-select-trigger buttonId="table-page-size"><hlm-select-value /></hlm-select-trigger>
-        <hlm-select-content *hlmSelectPortal>
-          <hlm-select-group>
-            @for (size of pageSizes(); track size) {
-              <hlm-select-item [value]="size">{{ size }}</hlm-select-item>
-            }
-          </hlm-select-group>
-        </hlm-select-content>
-      </hlm-select>
-    </div>
-    <p role="status">{{ range() }}</p>
-    <div class="flex gap-1">
-      @for (step of steps(); track step.label) {
-        <!-- Only aria-disabled at the ends, because the last click there would drop the focus. -->
-        <button
-          hlmBtn
-          variant="ghost"
-          size="icon"
-          type="button"
-          [hlmTooltip]="step.label"
-          [attr.aria-label]="step.label"
-          [attr.aria-disabled]="step.page === page() || null"
-          (click)="goTo(step.page)"
-        >
-          <ng-icon [name]="step.icon" />
-        </button>
-      }
-    </div>
-  `,
+  templateUrl: './table-pager.html',
 })
 export class TablePager {
   /** 1-based. */

@@ -27,7 +27,7 @@ import { Loaded } from './data-table.interface';
 import { TableCell } from './table-cell';
 import { TableExport } from './table-export/table-export';
 import { TableFilterSelect } from './table-filter/table-filter';
-import { TablePager } from './table-pager';
+import { TablePager } from './table-pager/table-pager';
 import { readUrl, toUrl } from './table-params';
 import { TableSearch } from './table-search';
 
