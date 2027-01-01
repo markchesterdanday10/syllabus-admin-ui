@@ -7,37 +7,14 @@ import { HlmButton } from '@spartan-ng/helm/button';
 import { HlmDialogImports, HlmDialogService } from '@spartan-ng/helm/dialog';
 import { HlmSpinner } from '@spartan-ng/helm/spinner';
 import { filter, firstValueFrom, merge } from 'rxjs';
-import { ConfirmOptions } from './confirm.service';
+import { ConfirmOptions } from '../interface/confirm-options.interface';
 
 /** Open it with `ConfirmService`. */
 @Component({
   host: { class: 'grid gap-4' },
   imports: [HlmButton, HlmDialogImports, HlmSpinner],
   selector: 'app-confirm-dialog',
-  template: `
-    <div hlmDialogHeader class="wrap-anywhere">
-      <h2 hlmDialogTitle>{{ options.title }}</h2>
-      <p hlmDialogDescription>{{ options.message }}</p>
-    </div>
-    <div hlmDialogFooter>
-      <button hlmBtn variant="outline" type="button" [disabled]="running()" (click)="cancel()">
-        Cancel
-      </button>
-      <!-- Only aria-disabled while running, which keeps the focus. -->
-      <button
-        hlmBtn
-        type="button"
-        [variant]="options.destructive ? 'destructive' : 'default'"
-        [attr.aria-disabled]="running() || null"
-        (click)="confirm()"
-      >
-        @if (running()) {
-          <hlm-spinner aria-hidden="true" data-icon="inline-start" />
-        }
-        {{ options.confirmLabel }}
-      </button>
-    </div>
-  `,
+  templateUrl: './confirm-dialog.html',
 })
 export class ConfirmDialog {
   private readonly announcer = inject(LiveAnnouncer);

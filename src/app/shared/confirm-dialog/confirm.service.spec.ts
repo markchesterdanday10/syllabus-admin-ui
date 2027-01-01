@@ -1,8 +1,9 @@
 import { Component } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { NotifyService } from '../../core/notify/notify.service';
+import { ConfirmOptions } from '../interface/confirm-options.interface';
 import { findButton, openDialog, press, pressEscape } from '../testing';
-import { ConfirmOptions, ConfirmService } from './confirm.service';
+import { ConfirmService } from './confirm.service';
 
 // Marks spartan's destructive button.
 const DANGEROUS = '.text-destructive';
