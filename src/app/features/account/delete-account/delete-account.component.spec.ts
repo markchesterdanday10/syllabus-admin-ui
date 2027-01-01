@@ -5,18 +5,18 @@ import { NotifyService } from '../../../core/notify/notify.service';
 import { FormPage, apiFailure } from '../../../shared/forms/testing';
 import { findDialog, openDialog, press, textOf } from '../../../shared/testing';
 import { AccountService } from '../account.service';
-import { DeleteAccount } from './delete-account';
+import { DeleteAccountComponent } from './delete-account.component';
 
 @Component({ selector: 'app-any-page', template: '' })
 class AnyPage {}
 
 const PASSWORD = 'Password to delete account';
 
-describe('DeleteAccount', () => {
+describe('DeleteAccountComponent', () => {
   const deleteAccount = vi.fn();
   const apiError = vi.fn();
   const success = vi.fn();
-  let page: FormPage<DeleteAccount>;
+  let page: FormPage<DeleteAccountComponent>;
 
   // The first load can outlast a test's own waiting time on a busy machine.
   beforeAll(() => import('../../../shared/confirm-dialog/confirm-dialog'), 30_000);
@@ -31,7 +31,7 @@ describe('DeleteAccount', () => {
         { provide: NotifyService, useValue: { apiError, success } },
       ],
     });
-    const fixture = TestBed.createComponent(DeleteAccount);
+    const fixture = TestBed.createComponent(DeleteAccountComponent);
     fixture.componentRef.setInput('email', 'juan@example.com');
     page = new FormPage(fixture);
   });

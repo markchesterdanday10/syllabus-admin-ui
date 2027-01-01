@@ -1,37 +1,40 @@
 import { Component, inject, input, signal } from '@angular/core';
 import { FormField, form, readonly, required } from '@angular/forms/signals';
-import { HlmFieldImports } from '@spartan-ng/helm/field';
-import { HlmInput } from '@spartan-ng/helm/input';
 import { NotifyService } from '../../../core/notify/notify.service';
-import { requiredEmail } from '../../../shared/forms/rules';
+import { MIN_PASSWORD_LENGTH } from '../../../shared/constant/password.constant';
+import { newPassword, passwordConfirmation } from '../../../shared/forms/rules';
 import { SubmitButton } from '../../../shared/forms/submit-button/submit-button';
 import { PasswordField } from '../../../shared/password-field/password-field';
 import { AccountService } from '../account.service';
 import { submitAndEmpty } from '../submit-and-empty';
-import { EMPTY } from './email-form.constant';
+import { EMPTY } from './password-form.constant';
 
 @Component({
   host: { class: 'mt-8 block border-t' },
-  imports: [FormField, HlmFieldImports, HlmInput, PasswordField, SubmitButton],
-  selector: 'app-email-form',
-  templateUrl: './email-form.html',
+  imports: [FormField, PasswordField, SubmitButton],
+  selector: 'app-password-form',
+  templateUrl: './password-form.component.html',
 })
-export class EmailForm {
+export class PasswordFormComponent {
   private readonly account = inject(AccountService);
   private readonly notify = inject(NotifyService);
 
-  readonly currentEmail = input.required<string>();
+  /** Of the signed-in user. */
+  readonly email = input.required<string>();
+
+  protected readonly passwordHint = `At least ${MIN_PASSWORD_LENGTH} characters`;
 
   private readonly model = signal(EMPTY);
   protected readonly form = form(
     this.model,
     (path) => {
-      requiredEmail(path.email);
       required(path.currentPassword, { message: 'Enter your current password.' });
+      newPassword(path.newPassword);
+      passwordConfirmation(path.confirmPassword, path.newPassword);
       // Text typed while saving would be lost when the form is emptied.
       readonly(path, ({ state }) => state.submitting());
     },
-    { name: 'change-email' },
+    { name: 'change-password' },
   );
 
   protected async submit(event: SubmitEvent): Promise<void> {
@@ -40,8 +43,9 @@ export class EmailForm {
       event,
       this.form,
       async () => {
-        await this.account.changeEmail(this.model());
-        this.notify.success('Email changed.');
+        const { currentPassword, newPassword } = this.model();
+        await this.account.changePassword({ currentPassword, newPassword });
+        this.notify.success('Password changed.');
       },
       (error) => this.notify.apiError(error),
       () => this.form().reset(EMPTY),

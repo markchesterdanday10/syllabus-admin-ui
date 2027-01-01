@@ -12,9 +12,9 @@ import { AccountService } from '../account.service';
   host: { class: 'mt-8 block border-t' },
   imports: [FormField, HlmButton, PasswordField],
   selector: 'app-delete-account',
-  templateUrl: './delete-account.html',
+  templateUrl: './delete-account.component.html',
 })
-export class DeleteAccount {
+export class DeleteAccountComponent {
   private readonly account = inject(AccountService);
   private readonly confirm = inject(ConfirmService);
   private readonly notify = inject(NotifyService);

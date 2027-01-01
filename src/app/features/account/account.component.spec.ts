@@ -7,13 +7,13 @@ import { testUser } from '../../layout/test-user';
 import { formatDate } from '../../shared/format';
 import { FormPage, openFormPage } from '../../shared/forms/testing';
 import { nameOf, press } from '../../shared/testing';
-import { Account } from './account';
+import { AccountComponent } from './account.component';
 
-describe('Account', () => {
+describe('AccountComponent', () => {
   const user = signal<User | null>(null);
   const auth = { user, updateUser: (changed: User) => user.set(changed), clearSession: vi.fn() };
   const success = vi.fn();
-  let page: FormPage<Account>;
+  let page: FormPage<AccountComponent>;
 
   beforeEach(async () => {
     success.mockReset();
@@ -21,7 +21,7 @@ describe('Account', () => {
     TestBed.configureTestingModule({
       providers: [provideHttpClient(), provideHttpClientTesting()],
     });
-    page = openFormPage(Account, auth, { success });
+    page = openFormPage(AccountComponent, auth, { success });
     await page.settle();
   });
 

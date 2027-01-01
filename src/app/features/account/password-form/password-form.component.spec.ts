@@ -1,15 +1,15 @@
 import { TestBed } from '@angular/core/testing';
 import { FormPage, apiFailure, openFormPage } from '../../../shared/forms/testing';
 import { AccountService } from '../account.service';
-import { PasswordForm } from './password-form';
+import { PasswordFormComponent } from './password-form.component';
 
 const LABELS = ['Current password', 'New password', 'Confirm new password'];
 
-describe('PasswordForm', () => {
+describe('PasswordFormComponent', () => {
   const changePassword = vi.fn();
   const apiError = vi.fn();
   const success = vi.fn();
-  let page: FormPage<PasswordForm>;
+  let page: FormPage<PasswordFormComponent>;
 
   beforeEach(() => {
     vi.resetAllMocks();
@@ -17,7 +17,12 @@ describe('PasswordForm', () => {
     TestBed.configureTestingModule({
       providers: [{ provide: AccountService, useValue: { changePassword } }],
     });
-    page = openFormPage(PasswordForm, {}, { apiError, success }, { email: 'juan@example.com' });
+    page = openFormPage(
+      PasswordFormComponent,
+      {},
+      { apiError, success },
+      { email: 'juan@example.com' },
+    );
   });
 
   async function fillIn(): Promise<void> {

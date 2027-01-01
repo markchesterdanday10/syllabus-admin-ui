@@ -15,9 +15,9 @@ import { AccountService } from '../account.service';
   host: { class: 'mt-8 block border-t' },
   imports: [DetailList, FormField, HlmFieldImports, HlmInput, SelectField, SubmitButton],
   selector: 'app-profile-form',
-  templateUrl: './profile-form.html',
+  templateUrl: './profile-form.component.html',
 })
-export class ProfileForm {
+export class ProfileFormComponent {
   private readonly account = inject(AccountService);
   private readonly notify = inject(NotifyService);
 

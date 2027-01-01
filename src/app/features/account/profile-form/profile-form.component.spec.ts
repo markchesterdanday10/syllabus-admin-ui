@@ -3,12 +3,12 @@ import { TestBed } from '@angular/core/testing';
 import { testUser } from '../../../layout/test-user';
 import { FormPage, apiFailure, openFormPage } from '../../../shared/forms/testing';
 import { AccountService } from '../account.service';
-import { ProfileForm } from './profile-form';
+import { ProfileFormComponent } from './profile-form.component';
 
 const user = signal(testUser());
 
 @Component({
-  imports: [ProfileForm],
+  imports: [ProfileFormComponent],
   selector: 'app-host',
   template: `<app-profile-form [user]="user()" />`,
 })
@@ -16,7 +16,7 @@ class Host {
   protected readonly user = user;
 }
 
-describe('ProfileForm', () => {
+describe('ProfileFormComponent', () => {
   const updateProfile = vi.fn();
   const apiError = vi.fn();
   const success = vi.fn();

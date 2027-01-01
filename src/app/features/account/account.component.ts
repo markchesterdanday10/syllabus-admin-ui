@@ -4,19 +4,26 @@ import { ROLE_LABELS, User } from '../../core/models';
 import { Avatar } from '../../shared/avatar/avatar';
 import { formatDate } from '../../shared/format';
 import { PageHeader } from '../../shared/page-header/page-header';
-import { DeleteAccount } from './delete-account/delete-account';
-import { EmailForm } from './email-form/email-form';
-import { PasswordForm } from './password-form/password-form';
-import { ProfileForm } from './profile-form/profile-form';
+import { DeleteAccountComponent } from './delete-account/delete-account.component';
+import { EmailFormComponent } from './email-form/email-form.component';
+import { PasswordFormComponent } from './password-form/password-form.component';
+import { ProfileFormComponent } from './profile-form/profile-form.component';
 
 /** The signed-in user's own account. */
 @Component({
   host: { class: 'block max-w-160' },
-  imports: [Avatar, DeleteAccount, EmailForm, PageHeader, PasswordForm, ProfileForm],
+  imports: [
+    Avatar,
+    DeleteAccountComponent,
+    EmailFormComponent,
+    PageHeader,
+    PasswordFormComponent,
+    ProfileFormComponent,
+  ],
   selector: 'app-account',
-  templateUrl: './account.html',
+  templateUrl: './account.component.html',
 })
-export class Account {
+export class AccountComponent {
   private readonly auth = inject(AuthService);
 
   protected readonly formatDate = formatDate;
