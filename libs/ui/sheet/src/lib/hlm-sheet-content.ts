@@ -20,16 +20,7 @@ import { HlmSheetClose } from './hlm-sheet-close';
     '[attr.data-side]': '_sheet.sideState()',
     '[attr.data-state]': 'state()',
   },
-  template: `
-    <ng-content />
-
-    @if (showCloseButton()) {
-      <button hlmBtn variant="ghost" size="icon-sm" class="absolute end-4 top-4" hlmSheetClose>
-        <span class="sr-only">{{ closeLabel() }}</span>
-        <ng-icon name="lucideX" />
-      </button>
-    }
-  `,
+  templateUrl: './hlm-sheet-content.html',
 })
 export class HlmSheetContent {
   private readonly _dialogRef = inject(BrnDialogRef);
