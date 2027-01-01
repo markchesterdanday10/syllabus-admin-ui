@@ -9,8 +9,9 @@ import {
 } from '@angular/core';
 import { toast } from '@spartan-ng/brain/sonner';
 import { HlmToaster } from '@spartan-ng/helm/sonner';
+import { Message } from '../../shared/interface/message.interface';
 import { ThemeService } from '../theme/theme.service';
-import { Message, NotifyService } from './notify.service';
+import { NotifyService } from './notify.service';
 
 /** Screen readers only announce text in a live region that was already there a moment ago. */
 export const LIVE_REGION_DELAY_MS = 150;

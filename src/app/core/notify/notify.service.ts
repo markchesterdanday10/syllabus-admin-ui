@@ -1,10 +1,6 @@
 import { Service, signal } from '@angular/core';
+import { Message } from '../../shared/interface/message.interface';
 import { toApiError } from '../http/api-error';
-
-export interface Message {
-  text: string;
-  isError: boolean;
-}
 
 /** Short messages at the bottom of the screen, one at a time. The `Messages` component shows them. */
 @Service()
