@@ -21,9 +21,6 @@ import { HlmSheetOverlay } from './hlm-sheet-overlay';
     }),
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `
-    <hlm-sheet-overlay />
-    <ng-content />
-  `,
+  templateUrl: './hlm-sheet.html',
 })
 export class HlmSheet extends BrnSheet {}
