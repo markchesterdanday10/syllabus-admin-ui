@@ -10,18 +10,18 @@ const SYLLABUS_PAGES: Routes = [
   {
     path: ':id/edit',
     title: 'Edit syllabus',
+    data: { parentTitle: 'Syllabus' },
     loadComponent: () => import('./syllabus-edit/syllabus-edit').then((m) => m.SyllabusEdit),
   },
 ];
 
-// Both areas show the same pages of a syllabus. `areaPath` and `areaName` reach them as inputs, for
-// the links back.
+// Both areas show the same pages of a syllabus. `areaPath` reaches them as an input, for their links.
 
 /** Every syllabus, for reviewers. */
 export const SYLLABI_ROUTES: Routes = [
   {
     path: '',
-    data: { areaPath: '/syllabi', areaName: 'Syllabi' },
+    data: { areaPath: '/syllabi' },
     children: [
       {
         path: '',
@@ -43,7 +43,7 @@ export const SYLLABI_ROUTES: Routes = [
 export const MY_FILES_ROUTES: Routes = [
   {
     path: '',
-    data: { areaPath: '/my-files', areaName: 'My files' },
+    data: { areaPath: '/my-files' },
     children: [
       {
         path: '',

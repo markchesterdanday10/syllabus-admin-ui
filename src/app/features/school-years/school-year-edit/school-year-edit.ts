@@ -13,7 +13,7 @@ import { SchoolYearsService } from '../school-years.service';
   imports: [HlmButton, LoadState, PageHeader, SchoolYearForm],
   selector: 'app-school-year-edit',
   template: `
-    <app-page-header heading="Edit school year" backLink="/school-years" backLabel="School years">
+    <app-page-header heading="Edit school year">
       @if (loaded(); as schoolYear) {
         <button hlmBtn variant="outline" type="button" (click)="delete(schoolYear)">Delete</button>
       }

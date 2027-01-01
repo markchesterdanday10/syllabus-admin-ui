@@ -20,9 +20,9 @@ import { NotificationsMenu } from './notifications-menu';
         aria-label="Toggle sidebar"
         [attr.aria-expanded]="expanded()"
       ></button>
-      <hlm-separator orientation="vertical" class="me-2 max-sm:hidden" />
-      <app-breadcrumb class="min-w-0 max-sm:hidden" />
-      <app-theme-menu class="ms-auto" />
+      <hlm-separator orientation="vertical" class="me-2" />
+      <app-breadcrumb class="min-w-0 flex-1" />
+      <app-theme-menu />
       <app-notifications-menu />
       <app-loading-bar />
     </header>

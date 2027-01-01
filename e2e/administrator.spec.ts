@@ -85,3 +85,17 @@ test('exports the syllabi that match the filters', async ({ page }) => {
 
   expect((await download).suggestedFilename()).toMatch(/^syllabi.*\.csv$/);
 });
+
+test('goes back with the breadcrumb, also on a phone', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await openAs(page, 'admin', '/faculty/user-03/edit');
+  const breadcrumb = page.getByRole('navigation', { name: 'Breadcrumb' });
+  const header = await page.getByRole('banner').boundingBox();
+  const shown = await breadcrumb.boundingBox();
+  expect(shown?.height, 'fits in the header').toBeLessThan(header?.height ?? 0);
+
+  await breadcrumb.getByRole('link', { name: 'Faculty member', exact: true }).click();
+  await expect(page).toHaveURL('/faculty/user-03');
+  await breadcrumb.getByRole('link', { name: 'Faculty', exact: true }).click();
+  await expect(page).toHaveURL('/faculty');
+});

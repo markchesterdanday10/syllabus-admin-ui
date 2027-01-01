@@ -89,7 +89,6 @@ describe('SyllabusEdit', () => {
     fixture.componentRef.setInput('areaPath', areaPath);
     await page.settle();
 
-    expect(linksNamed(page, 'Syllabus')).toEqual([`${areaPath}/x1`]);
     expect(linksNamed(page, 'Cancel')).toEqual([`${areaPath}/x1`]);
   });
 

@@ -29,11 +29,7 @@ import { SubjectsService } from '../subjects.service';
   ],
   selector: 'app-subject-detail',
   template: `
-    <app-page-header
-      [heading]="loaded()?.title ?? 'Subject'"
-      backLink="/subjects"
-      backLabel="Subjects"
-    >
+    <app-page-header [heading]="loaded()?.title ?? 'Subject'">
       @if (isAdmin() && loaded(); as subject) {
         <a hlmBtn variant="outline" [routerLink]="['/subjects', subject.id, 'edit']">Edit</a>
         <button hlmBtn variant="outline" type="button" (click)="delete(subject)">Delete</button>

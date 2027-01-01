@@ -6,7 +6,7 @@ import { SchoolYearForm } from '../school-year-form/school-year-form';
   imports: [PageHeader, SchoolYearForm],
   selector: 'app-school-year-new',
   template: `
-    <app-page-header heading="Add school year" backLink="/school-years" backLabel="School years" />
+    <app-page-header heading="Add school year" />
     <app-school-year-form />
   `,
 })
