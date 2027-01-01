@@ -1,7 +1,8 @@
 import { Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { Router, provideRouter } from '@angular/router';
-import { LOADING_BAR_DELAY_MS, LoadingBar } from './loading-bar';
+import { LoadingBar } from './loading-bar';
+import { LOADING_BAR_DELAY_MS } from './loading-bar.constant';
 
 @Component({ template: '' })
 class Page {}
