@@ -7,14 +7,7 @@ import { HlmSpinner } from '@spartan-ng/helm/spinner';
   host: { class: 'block' },
   imports: [HlmButton, HlmSpinner],
   selector: 'app-submit-button',
-  template: `
-    <button hlmBtn class="w-full" type="submit" [attr.aria-disabled]="pending() || null">
-      @if (pending()) {
-        <hlm-spinner aria-label="Please wait" data-icon="inline-start" />
-      }
-      <ng-content />
-    </button>
-  `,
+  templateUrl: './submit-button.html',
 })
 export class SubmitButton {
   readonly pending = input.required<boolean>();

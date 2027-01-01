@@ -4,7 +4,7 @@ import { HlmFieldImports } from '@spartan-ng/helm/field';
 import { HlmTextarea } from '@spartan-ng/helm/textarea';
 import { NotifyService } from '../../../core/notify/notify.service';
 import { requiredText } from '../../../shared/forms/rules';
-import { SubmitButton } from '../../../shared/forms/submit-button';
+import { SubmitButton } from '../../../shared/forms/submit-button/submit-button';
 import { submitForm } from '../../../shared/forms/submit-form';
 
 const MAX_LENGTH = 2000;

@@ -6,7 +6,7 @@ import {
   newPassword,
   passwordConfirmation,
 } from '../../../shared/forms/rules';
-import { SubmitButton } from '../../../shared/forms/submit-button';
+import { SubmitButton } from '../../../shared/forms/submit-button/submit-button';
 import { PasswordField } from '../../../shared/password-field/password-field';
 import { AccountService } from '../account.service';
 import { submitAndEmpty } from '../submit-and-empty';

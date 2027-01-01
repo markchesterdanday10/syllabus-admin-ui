@@ -1,7 +1,7 @@
 import { Component, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { HlmButton } from '@spartan-ng/helm/button';
-import { SubmitButton } from './submit-button';
+import { SubmitButton } from './submit-button/submit-button';
 
 /** The end of a form page: a submit button, labelled by the projected content, and Cancel. */
 @Component({

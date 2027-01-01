@@ -6,7 +6,7 @@ import { DEPARTMENTS, DEPARTMENT_LABELS, User } from '../../../core/models';
 import { NotifyService } from '../../../core/notify/notify.service';
 import { DetailList } from '../../../shared/detail-list/detail-list';
 import { requiredText } from '../../../shared/forms/rules';
-import { SubmitButton } from '../../../shared/forms/submit-button';
+import { SubmitButton } from '../../../shared/forms/submit-button/submit-button';
 import { submitForm } from '../../../shared/forms/submit-form';
 import { SelectField } from '../../../shared/select-field/select-field';
 import { AccountService } from '../account.service';
