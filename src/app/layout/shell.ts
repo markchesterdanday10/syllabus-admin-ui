@@ -20,7 +20,7 @@ import { HlmSidebarService, HlmSidebarWrapper } from '@spartan-ng/helm/sidebar';
 import { AuthService } from '../core/auth/auth.service';
 import { User } from '../core/models';
 import { Header } from './header/header';
-import { Sidebar } from './sidebar';
+import { Sidebar } from './sidebar/sidebar';
 
 /**
  * The frame around every signed-in page. It follows spartan's block "A sidebar with a sticky header":

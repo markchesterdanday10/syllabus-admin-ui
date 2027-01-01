@@ -1,11 +1,11 @@
 import { Component } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { Router, provideRouter } from '@angular/router';
-import { AuthService } from '../core/auth/auth.service';
-import { Role } from '../core/models';
-import { textOf } from '../shared/testing';
+import { AuthService } from '../../core/auth/auth.service';
+import { Role } from '../../core/models';
+import { textOf } from '../../shared/testing';
+import { testUser } from '../test-user';
 import { Sidebar } from './sidebar';
-import { testUser } from './test-user';
 
 @Component({ template: '' })
 class Page {}
