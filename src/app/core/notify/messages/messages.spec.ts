@@ -1,12 +1,13 @@
 import { Dialog } from '@angular/cdk/dialog';
 import { Component, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { apiFailure } from '../../shared/forms/testing';
-import { press, textOf } from '../../shared/testing';
-import { ThemePreference } from '../../shared/type/theme-preference.type';
-import { ThemeService } from '../theme/theme.service';
-import { LIVE_REGION_DELAY_MS, Messages } from './messages';
-import { NotifyService } from './notify.service';
+import { apiFailure } from '../../../shared/forms/testing';
+import { press, textOf } from '../../../shared/testing';
+import { ThemePreference } from '../../../shared/type/theme-preference.type';
+import { ThemeService } from '../../theme/theme.service';
+import { NotifyService } from '../notify.service';
+import { Messages } from './messages';
+import { LIVE_REGION_DELAY_MS } from './messages.constant';
 
 @Component({ imports: [Messages], selector: 'app-any-page', template: '<app-messages />' })
 class AnyPage {}
