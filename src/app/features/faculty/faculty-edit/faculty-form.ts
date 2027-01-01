@@ -16,7 +16,7 @@ import {
 } from '../../../core/models';
 import { NotifyService } from '../../../core/notify/notify.service';
 import { ConfirmService } from '../../../shared/confirm-dialog/confirm.service';
-import { FormActions } from '../../../shared/forms/form-actions';
+import { FormActions } from '../../../shared/forms/form-actions/form-actions';
 import { requiredText } from '../../../shared/forms/rules';
 import { submitForm } from '../../../shared/forms/submit-form';
 import { SelectField } from '../../../shared/select-field/select-field';

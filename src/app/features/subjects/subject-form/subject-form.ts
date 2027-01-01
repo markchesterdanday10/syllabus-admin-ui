@@ -6,7 +6,7 @@ import { HlmInput } from '@spartan-ng/helm/input';
 import { HlmTextarea } from '@spartan-ng/helm/textarea';
 import { Subject } from '../../../core/models';
 import { NotifyService } from '../../../core/notify/notify.service';
-import { FormActions } from '../../../shared/forms/form-actions';
+import { FormActions } from '../../../shared/forms/form-actions/form-actions';
 import { requiredText } from '../../../shared/forms/rules';
 import { submitForm } from '../../../shared/forms/submit-form';
 import { SubjectsService } from '../subjects.service';
