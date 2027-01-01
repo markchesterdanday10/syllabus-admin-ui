@@ -11,9 +11,9 @@ import { COLUMNS, DEPARTMENT_FILTER, ROLE_FILTER } from './faculty-list.constant
 @Component({
   imports: [DataTable, PageHeader, TableCell],
   selector: 'app-faculty-list',
-  templateUrl: './faculty-list.html',
+  templateUrl: './faculty-list.component.html',
 })
-export class FacultyList {
+export class FacultyListComponent {
   private readonly auth = inject(AuthService);
   private readonly faculty = inject(FacultyService);
 

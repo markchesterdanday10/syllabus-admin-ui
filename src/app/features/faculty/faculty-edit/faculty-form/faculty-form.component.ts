@@ -27,9 +27,9 @@ import { LOSSES } from './faculty-form.constant';
 @Component({
   imports: [FormActions, FormField, HlmFieldImports, HlmInput, SelectField],
   selector: 'app-faculty-form',
-  templateUrl: './faculty-form.html',
+  templateUrl: './faculty-form.component.html',
 })
-export class FacultyForm {
+export class FacultyFormComponent {
   private readonly auth = inject(AuthService);
   private readonly confirm = inject(ConfirmService);
   private readonly faculty = inject(FacultyService);

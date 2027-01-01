@@ -8,21 +8,21 @@ import { testUser } from '../../../layout/test-user';
 import { FormPage, apiFailure } from '../../../shared/forms/testing';
 import { findDialog, openDialog, press, textOf } from '../../../shared/testing';
 import { FacultyService } from '../faculty.service';
-import { FacultyEdit } from './faculty-edit';
-import { FacultyForm } from './faculty-form/faculty-form';
+import { FacultyEditComponent } from './faculty-edit.component';
+import { FacultyFormComponent } from './faculty-form/faculty-form.component';
 
 const personWith = (changes: Partial<User> = {}) =>
   testUser({ id: 'u2', name: 'Rowan Ellery', role: 'faculty', ...changes });
 
-describe('FacultyEdit', () => {
+describe('FacultyEditComponent', () => {
   const admin = testUser({ id: 'me' });
   const signedIn = signal<User | null>(admin);
   const get = vi.fn<(id: string) => Promise<User>>();
   const update = vi.fn<(id: string, request: UpdateUserRequest) => Promise<User>>();
   const success = vi.fn();
   const apiError = vi.fn();
-  let fixture: ComponentFixture<FacultyEdit>;
-  let page: FormPage<FacultyEdit>;
+  let fixture: ComponentFixture<FacultyEditComponent>;
+  let page: FormPage<FacultyEditComponent>;
 
   // The first load can outlast a test's own waiting time on a busy machine.
   beforeAll(() => import('../../../shared/confirm-dialog/confirm-dialog'), 30_000);
@@ -49,7 +49,7 @@ describe('FacultyEdit', () => {
         { provide: NotifyService, useValue: { success, apiError } },
       ],
     });
-    fixture = TestBed.createComponent(FacultyEdit);
+    fixture = TestBed.createComponent(FacultyEditComponent);
     fixture.componentRef.setInput('id', 'u2');
     page = new FormPage(fixture);
   });
@@ -232,7 +232,7 @@ describe('FacultyEdit', () => {
   });
 });
 
-describe('FacultyForm', () => {
+describe('FacultyFormComponent', () => {
   it('keeps what was typed when the same person arrives again', async () => {
     TestBed.configureTestingModule({
       providers: [
@@ -242,7 +242,7 @@ describe('FacultyForm', () => {
         { provide: NotifyService, useValue: {} },
       ],
     });
-    const fixture = TestBed.createComponent(FacultyForm);
+    const fixture = TestBed.createComponent(FacultyFormComponent);
     fixture.componentRef.setInput('person', personWith());
     const form = new FormPage(fixture);
     await form.type('Full name', 'Typed');

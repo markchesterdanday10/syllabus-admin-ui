@@ -6,11 +6,11 @@ import { FormPage, openFormPage } from '../../../shared/forms/testing';
 import { TableQuery } from '../../../shared/interface/table.interface';
 import { findButton } from '../../../shared/testing';
 import { FacultyService } from '../faculty.service';
-import { FacultyList } from './faculty-list';
+import { FacultyListComponent } from './faculty-list.component';
 
-describe('FacultyList', () => {
+describe('FacultyListComponent', () => {
   const list = vi.fn<(query: TableQuery) => Promise<Page<User>>>();
-  let page: FormPage<FacultyList>;
+  let page: FormPage<FacultyListComponent>;
 
   async function open(role: Role, ...people: User[]): Promise<void> {
     list
@@ -19,7 +19,11 @@ describe('FacultyList', () => {
     TestBed.configureTestingModule({
       providers: [{ provide: FacultyService, useValue: { list } }],
     });
-    page = openFormPage(FacultyList, { user: signal<User | null>(testUser({ role })) }, {});
+    page = openFormPage(
+      FacultyListComponent,
+      { user: signal<User | null>(testUser({ role })) },
+      {},
+    );
     await page.settle();
   }
 

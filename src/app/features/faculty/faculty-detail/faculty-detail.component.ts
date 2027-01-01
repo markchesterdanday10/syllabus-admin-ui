@@ -28,9 +28,9 @@ import { FacultyService } from '../faculty.service';
     TableCell,
   ],
   selector: 'app-faculty-detail',
-  templateUrl: './faculty-detail.html',
+  templateUrl: './faculty-detail.component.html',
 })
-export class FacultyDetail {
+export class FacultyDetailComponent {
   private readonly auth = inject(AuthService);
   private readonly faculty = inject(FacultyService);
 
