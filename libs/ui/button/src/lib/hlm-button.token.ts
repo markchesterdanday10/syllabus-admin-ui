@@ -1,5 +1,5 @@
 import { InjectionToken, type ValueProvider, inject } from '@angular/core';
-import type { ButtonVariants } from './hlm-button';
+import type { ButtonVariants } from './hlm-button.type';
 
 export interface BrnButtonConfig {
   variant: ButtonVariants['variant'];
