@@ -3,6 +3,15 @@
 Every merge into `master`, newest first. The release workflow writes this file, and `RELEASE.md`
 explains how. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.4.3](https://github.com/markchesterdanday10/syllabus-admin-ui/compare/v0.4.2...v0.4.3) - 2027-01-01
+
+**Merged [#20](https://github.com/markchesterdanday10/syllabus-admin-ui/pull/20):** skill(angular): installed angular skills\
+Branch `agent/angular-skills` · Commit [`c2f1ebc`](https://github.com/markchesterdanday10/syllabus-admin-ui/commit/c2f1ebccb01d27b2a8d8d8abcd0f62cd62d45082af26d11c79239368c35658e8) · Author [@markchesterdanday10](https://github.com/markchesterdanday10)
+
+### Changed
+
+- **angular:** installed angular skills ([`c2f1ebc`](https://github.com/markchesterdanday10/syllabus-admin-ui/commit/c2f1ebccb01d27b2a8d8d8abcd0f62cd62d45082af26d11c79239368c35658e8))
+
 ## [0.4.2](https://github.com/markchesterdanday10/syllabus-admin-ui/compare/v0.4.1...v0.4.2) - 2027-01-01
 
 **Merged [#19](https://github.com/markchesterdanday10/syllabus-admin-ui/pull/19):** skill(supabase): installed supabase skills\
