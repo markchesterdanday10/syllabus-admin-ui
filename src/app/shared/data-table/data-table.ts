@@ -29,7 +29,7 @@ import { TableExport } from './table-export/table-export';
 import { TableFilterSelect } from './table-filter/table-filter';
 import { TablePager } from './table-pager/table-pager';
 import { readUrl, toUrl } from './table-params';
-import { TableSearch } from './table-search';
+import { TableSearch } from './table-search/table-search';
 
 /**
  * A list from the API with search, filters, sorting, paging and CSV export. All of its state lives
