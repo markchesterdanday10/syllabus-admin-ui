@@ -2,12 +2,12 @@ import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { Router, provideRouter } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
-import { AuthService } from '../core/auth/auth.service';
-import { User } from '../core/models';
-import { findButton, nameOf, press, pressEscape } from '../shared/testing';
-import { NotificationsService } from './notifications.service';
+import { AuthService } from '../../core/auth/auth.service';
+import { User } from '../../core/models';
+import { findButton, nameOf, press, pressEscape } from '../../shared/testing';
+import { NotificationsService } from '../notifications.service';
+import { testUser } from '../test-user';
 import { Shell } from './shell';
-import { testUser } from './test-user';
 
 @Component({ template: '<h1>Page</h1><button type="button">Filter</button>' })
 class Page {}

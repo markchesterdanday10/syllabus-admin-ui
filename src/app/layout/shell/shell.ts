@@ -17,10 +17,10 @@ import {
   RouterOutlet,
 } from '@angular/router';
 import { HlmSidebarService, HlmSidebarWrapper } from '@spartan-ng/helm/sidebar';
-import { AuthService } from '../core/auth/auth.service';
-import { User } from '../core/models';
-import { Header } from './header/header';
-import { Sidebar } from './sidebar/sidebar';
+import { AuthService } from '../../core/auth/auth.service';
+import { User } from '../../core/models';
+import { Header } from '../header/header';
+import { Sidebar } from '../sidebar/sidebar';
 
 /**
  * The frame around every signed-in page. It follows spartan's block "A sidebar with a sticky header":
@@ -29,33 +29,7 @@ import { Sidebar } from './sidebar/sidebar';
 @Component({
   imports: [CdkScrollable, Header, HlmSidebarWrapper, RouterOutlet, Sidebar],
   selector: 'app-shell',
-  template: `
-    @if (user(); as user) {
-      <a
-        class="bg-foreground text-background fixed start-2 top-2 z-10 rounded-md px-4 py-2 text-xs/relaxed font-medium not-focus:-translate-y-[200%]"
-        href="#main"
-        (click)="skipToMain($event)"
-        >Skip to main content</a
-      >
-      <div hlmSidebarWrapper class="h-dvh flex-col [--header-height:--spacing(14)]">
-        <app-header />
-        <div class="flex min-h-0 flex-1">
-          <app-sidebar [user]="user" (closed)="sidebarClosed()" />
-          <!-- Only the page scrolls. The header stays in sight, and never covers the focused element.
-               Focused from code only, to move screen readers and the Tab order to a new page. -->
-          <main
-            #main
-            cdkScrollable
-            class="relative min-w-0 flex-1 overflow-auto p-4 outline-none sm:p-6"
-            id="main"
-            tabindex="-1"
-          >
-            <router-outlet />
-          </main>
-        </div>
-      </div>
-    }
-  `,
+  templateUrl: './shell.html',
 })
 export class Shell {
   private readonly auth = inject(AuthService);
