@@ -31,7 +31,7 @@ module.exports = defineConfig([
     },
   },
   {
-    // Copied from spartan. It stays as it comes, so that updates are easy to compare.
+    // Copied from spartan. The names stay spartan's own, so that its documentation still fits.
     files: ['libs/ui/**/*.ts'],
     rules: {
       '@angular-eslint/component-selector': 'off',
