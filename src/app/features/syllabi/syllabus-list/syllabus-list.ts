@@ -10,20 +10,7 @@ import { SyllabusTable } from './syllabus-table/syllabus-table';
 @Component({
   imports: [HlmButton, PageHeader, RouterLink, SyllabusTable],
   selector: 'app-syllabus-list',
-  template: `
-    <app-page-header heading="Syllabi">
-      @if (isAdmin()) {
-        <a hlmBtn [routerLink]="[areaPath(), 'new']">Add syllabus</a>
-      }
-    </app-page-header>
-    <app-syllabus-table
-      label="Syllabi"
-      emptyMessage="No syllabi yet."
-      [areaPath]="areaPath()"
-      [load]="load"
-      [exportName]="isAdmin() ? 'syllabi' : undefined"
-    />
-  `,
+  templateUrl: './syllabus-list.html',
 })
 export class SyllabusList {
   private readonly auth = inject(AuthService);
