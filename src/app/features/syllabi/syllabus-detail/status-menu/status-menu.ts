@@ -9,49 +9,16 @@ import {
   SYLLABUS_STATUS_LABELS,
   Syllabus,
   SyllabusStatus,
-} from '../../../core/models';
-import { NotifyService } from '../../../core/notify/notify.service';
-import { SyllabiService } from '../syllabi.service';
+} from '../../../../core/models';
+import { NotifyService } from '../../../../core/notify/notify.service';
+import { SyllabiService } from '../../syllabi.service';
 
 /** For reviewers. Choosing a status saves it at once. */
 @Component({
   imports: [HlmButton, HlmDropdownMenuImports, HlmSpinner, NgIcon],
   providers: [provideIcons({ lucideChevronDown })],
   selector: 'app-status-menu',
-  template: `
-    <!-- While saving it stays focusable. It has no menu then, because a menu ignores aria-disabled. -->
-    <button
-      hlmBtn
-      variant="outline"
-      type="button"
-      align="end"
-      [attr.aria-disabled]="saving() || null"
-      [hlmDropdownMenuTrigger]="saving() ? null : menu"
-    >
-      Set status
-      @if (saving()) {
-        <hlm-spinner aria-label="Please wait" data-icon="inline-end" />
-      } @else {
-        <ng-icon name="lucideChevronDown" data-icon="inline-end" />
-      }
-    </button>
-    <ng-template #menu>
-      <hlm-dropdown-menu aria-label="Status">
-        @for (status of statuses; track status) {
-          <button
-            hlmDropdownMenuRadio
-            type="button"
-            [checked]="status === syllabus().status"
-            [keepOpen]="false"
-            (triggered)="choose(status)"
-          >
-            {{ labels[status] }}
-            <hlm-dropdown-menu-radio-indicator />
-          </button>
-        }
-      </hlm-dropdown-menu>
-    </ng-template>
-  `,
+  templateUrl: './status-menu.html',
 })
 export class StatusMenu {
   private readonly destroyRef = inject(DestroyRef);
