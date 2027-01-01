@@ -20,19 +20,7 @@ import { HlmSelectScrollUp } from './hlm-select-scroll-up';
   imports: [HlmSelectScrollUp, HlmSelectScrollDown, BrnSelectList],
   changeDetection: ChangeDetectionStrategy.OnPush,
   hostDirectives: [BrnSelectContent],
-  template: `
-    @if (showScroll()) {
-      <hlm-select-scroll-up />
-    }
-
-    <div brnSelectList [class]="_computedListboxClasses()">
-      <ng-content />
-    </div>
-
-    @if (showScroll()) {
-      <hlm-select-scroll-down />
-    }
-  `,
+  templateUrl: './hlm-select-content.html',
 })
 export class HlmSelectContent {
   // Ours: the list scrolls instead of the box around it, unless the box has scroll buttons. Something that
