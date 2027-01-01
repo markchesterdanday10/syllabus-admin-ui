@@ -1,0 +1,38 @@
+<app-page-header [heading]="loaded()?.title ?? 'Subject'">
+  @if (isAdmin() && loaded(); as subject) {
+    <a hlmBtn variant="outline" [routerLink]="['/subjects', subject.id, 'edit']">Edit</a>
+    <button hlmBtn variant="outline" type="button" (click)="delete(subject)">Delete</button>
+  }
+</app-page-header>
+<app-load-state
+  [loading]="subject.isLoading()"
+  [error]="subject.error()"
+  (retry)="subject.reload()"
+/>
+@if (loaded(); as subject) {
+  <dl appDetailList class="max-w-270">
+    <div>
+      <dt>Course code</dt>
+      <dd>{{ subject.courseCode }}</dd>
+    </div>
+    <div>
+      <dt>Credit units</dt>
+      <dd>{{ subject.creditUnits }}</dd>
+    </div>
+    <div class="col-span-full max-w-160">
+      <dt>Description</dt>
+      <dd class="whitespace-pre-wrap">{{ subject.description }}</dd>
+    </div>
+  </dl>
+  <h2 class="mt-8 mb-3 text-base font-semibold">Syllabi</h2>
+  <app-data-table
+    label="Syllabi"
+    emptyMessage="No syllabi for this subject yet."
+    [config]="syllabiConfig"
+    [load]="loadSyllabi()"
+  >
+    <ng-template appTableCell="status" let-syllabus>
+      <app-status-chip [status]="syllabus.status" />
+    </ng-template>
+  </app-data-table>
+}
