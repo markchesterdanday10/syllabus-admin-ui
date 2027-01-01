@@ -1,9 +1,4 @@
-// Not Angular's `formatDate`, which would add 11 kB to the initial bundle.
-const dateFormat = new Intl.DateTimeFormat('en-US', { dateStyle: 'medium' });
-const dateTimeFormat = new Intl.DateTimeFormat('en-US', {
-  dateStyle: 'medium',
-  timeStyle: 'short',
-});
+import { dateFormat, dateTimeFormat } from './format.constant';
 
 /** "Aug 1, 2026", in the user's time zone. For timestamps, not for calendar dates. */
 export function formatDate(timestamp: string): string {
