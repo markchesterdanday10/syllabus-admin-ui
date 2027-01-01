@@ -15,50 +15,7 @@ import { AccountService } from '../account.service';
   host: { class: 'mt-8 block border-t' },
   imports: [DetailList, FormField, HlmFieldImports, HlmInput, SelectField, SubmitButton],
   selector: 'app-profile-form',
-  template: `
-    <h2 class="mt-8 mb-3 text-base font-semibold">Profile</h2>
-    <form class="mt-4 flex flex-col gap-4" novalidate (submit)="submit($event)">
-      <div hlmField>
-        <label hlmFieldLabel for="profile-employeeId">Employee ID</label>
-        <input
-          hlmInput
-          id="profile-employeeId"
-          autocomplete="off"
-          spellcheck="false"
-          [formField]="form.employeeId"
-        />
-        <hlm-field-error>{{ form.employeeId().errors()[0]?.message }}</hlm-field-error>
-      </div>
-
-      <div hlmField>
-        <label hlmFieldLabel for="profile-name">Full name</label>
-        <input hlmInput id="profile-name" autocomplete="name" [formField]="form.name" />
-        <hlm-field-error>{{ form.name().errors()[0]?.message }}</hlm-field-error>
-      </div>
-
-      @if (canChangeDepartment()) {
-        <app-select-field
-          label="Department"
-          [options]="departmentOptions"
-          [formField]="form.department"
-        />
-      } @else {
-        <dl appDetailList>
-          <div class="col-span-full">
-            <dt>Department</dt>
-            <dd>{{ departmentLabels[user().department] }}</dd>
-            <dd class="text-xs/relaxed text-muted-foreground">
-              Only an administrator can change your department.
-            </dd>
-          </div>
-        </dl>
-      }
-
-      <app-submit-button class="self-start" [pending]="form().submitting()">
-        Save profile
-      </app-submit-button>
-    </form>
-  `,
+  templateUrl: './profile-form.html',
 })
 export class ProfileForm {
   private readonly account = inject(AccountService);
