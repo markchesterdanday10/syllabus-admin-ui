@@ -79,10 +79,10 @@ describe('mock API on the server', () => {
   it('leaves requests outside /api alone', async () => {
     const init = { headers: { Accept: 'text/plain' } };
 
-    const response = await fetch('http://localhost:4200/main.js', init);
+    const response = await fetch('http://localhost:4200/favicon.png', init);
 
     expect(await response.text()).toBe('not the mock');
-    expect(otherFetch).toHaveBeenCalledExactlyOnceWith('http://localhost:4200/main.js', init);
+    expect(otherFetch).toHaveBeenCalledExactlyOnceWith('http://localhost:4200/favicon.png', init);
   });
 
   it('fails an /api request that has no handler', async () => {
