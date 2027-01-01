@@ -3,14 +3,14 @@ import { LoadState } from '../../../shared/load-state/load-state';
 import { PageHeader } from '../../../shared/page-header/page-header';
 import { SchoolYearsService } from '../../school-years/school-years.service';
 import { SubjectsService } from '../../subjects/subjects.service';
-import { SyllabusForm } from '../syllabus-form/syllabus-form';
+import { SyllabusFormComponent } from '../syllabus-form/syllabus-form.component';
 
 @Component({
-  imports: [LoadState, PageHeader, SyllabusForm],
+  imports: [LoadState, PageHeader, SyllabusFormComponent],
   selector: 'app-syllabus-new',
-  templateUrl: './syllabus-new.html',
+  templateUrl: './syllabus-new.component.html',
 })
-export class SyllabusNew {
+export class SyllabusNewComponent {
   private readonly schoolYears = inject(SchoolYearsService);
   private readonly subjects = inject(SubjectsService);
 

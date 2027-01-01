@@ -18,9 +18,9 @@ import { SyllabiService } from '../syllabi.service';
   host: { class: 'block' },
   imports: [FormActions, FormField, HlmFieldImports, HlmInput, HlmTextarea, SelectField],
   selector: 'app-syllabus-form',
-  templateUrl: './syllabus-form.html',
+  templateUrl: './syllabus-form.component.html',
 })
-export class SyllabusForm {
+export class SyllabusFormComponent {
   private readonly notify = inject(NotifyService);
   private readonly router = inject(Router);
   private readonly syllabi = inject(SyllabiService);

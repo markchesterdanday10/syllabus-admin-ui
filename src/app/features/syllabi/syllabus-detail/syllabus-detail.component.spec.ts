@@ -18,7 +18,7 @@ import {
 } from '../../../shared/testing';
 import { SyllabiService } from '../syllabi.service';
 import { syllabusWith, userWith } from '../testing';
-import { SyllabusDetail } from './syllabus-detail';
+import { SyllabusDetailComponent } from './syllabus-detail.component';
 
 @Component({ template: '' })
 class AnyPage {}
@@ -27,7 +27,7 @@ const author = userWith();
 const administrator = userWith({ id: 'u1', role: 'administrator' });
 const chair = userWith({ id: 'u2', role: 'area-chair' });
 
-describe('SyllabusDetail', () => {
+describe('SyllabusDetailComponent', () => {
   const get = vi.fn();
   const deleteSyllabus = vi.fn();
   const setStatus = vi.fn();
@@ -60,12 +60,12 @@ describe('SyllabusDetail', () => {
             {
               path: 'syllabi/:id',
               data: { areaPath: '/syllabi' },
-              component: SyllabusDetail,
+              component: SyllabusDetailComponent,
             },
             {
               path: 'my-files/:id',
               data: { areaPath: '/my-files' },
-              component: SyllabusDetail,
+              component: SyllabusDetailComponent,
             },
             { path: '**', component: AnyPage },
           ],

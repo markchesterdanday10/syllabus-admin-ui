@@ -11,9 +11,9 @@ import { MAX_LENGTH } from './comment-form.constant';
 @Component({
   imports: [FormField, HlmFieldImports, HlmTextarea, SubmitButton],
   selector: 'app-comment-form',
-  templateUrl: './comment-form.html',
+  templateUrl: './comment-form.component.html',
 })
-export class CommentForm {
+export class CommentFormComponent {
   private readonly notify = inject(NotifyService);
 
   /** Posts the text. The form is emptied once this succeeds. */

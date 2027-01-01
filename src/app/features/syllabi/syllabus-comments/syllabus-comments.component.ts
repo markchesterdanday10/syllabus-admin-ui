@@ -4,16 +4,16 @@ import { NotifyService } from '../../../core/notify/notify.service';
 import { formatDateTime } from '../../../shared/format';
 import { LoadState } from '../../../shared/load-state/load-state';
 import { SyllabiService } from '../syllabi.service';
-import { CommentForm } from './comment-form/comment-form';
+import { CommentFormComponent } from './comment-form/comment-form.component';
 
 /** The comments on a syllabus, newest first, and a form to add one. */
 @Component({
   host: { class: 'block max-w-160' },
-  imports: [CommentForm, LoadState],
+  imports: [CommentFormComponent, LoadState],
   selector: 'app-syllabus-comments',
-  templateUrl: './syllabus-comments.html',
+  templateUrl: './syllabus-comments.component.html',
 })
-export class SyllabusComments {
+export class SyllabusCommentsComponent {
   private readonly notify = inject(NotifyService);
   private readonly syllabi = inject(SyllabiService);
 

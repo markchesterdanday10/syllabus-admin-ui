@@ -20,9 +20,9 @@ import { syllabusColumns } from '../syllabus-columns';
 @Component({
   imports: [DataTable, LoadState, StatusChip, TableCell],
   selector: 'app-syllabus-table',
-  templateUrl: './syllabus-table.html',
+  templateUrl: './syllabus-table.component.html',
 })
-export class SyllabusTable {
+export class SyllabusTableComponent {
   private readonly schoolYears = inject(SchoolYearsService);
   private readonly subjects = inject(SubjectsService);
 

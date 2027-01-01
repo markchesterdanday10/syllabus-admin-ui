@@ -9,14 +9,14 @@ import { SchoolYearsService } from '../../school-years/school-years.service';
 import { SubjectsService } from '../../subjects/subjects.service';
 import { SyllabiService } from '../syllabi.service';
 import { canEditSyllabus } from '../syllabus-access';
-import { SyllabusForm } from '../syllabus-form/syllabus-form';
+import { SyllabusFormComponent } from '../syllabus-form/syllabus-form.component';
 
 @Component({
-  imports: [HlmButton, LoadState, PageHeader, RouterLink, SyllabusForm],
+  imports: [HlmButton, LoadState, PageHeader, RouterLink, SyllabusFormComponent],
   selector: 'app-syllabus-edit',
-  templateUrl: './syllabus-edit.html',
+  templateUrl: './syllabus-edit.component.html',
 })
-export class SyllabusEdit {
+export class SyllabusEditComponent {
   private readonly auth = inject(AuthService);
   private readonly schoolYears = inject(SchoolYearsService);
   private readonly subjects = inject(SubjectsService);

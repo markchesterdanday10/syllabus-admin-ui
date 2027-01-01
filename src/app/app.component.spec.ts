@@ -35,9 +35,9 @@ describe('AppComponent', () => {
         import('./features/subjects/subjects.routes'),
         import('./features/subjects/subject-new/subject-new.component'),
         import('./features/syllabi/syllabi.routes'),
-        import('./features/syllabi/my-files/my-files'),
-        import('./features/syllabi/syllabus-edit/syllabus-edit'),
-        import('./features/syllabi/syllabus-new/syllabus-new'),
+        import('./features/syllabi/my-files/my-files.component'),
+        import('./features/syllabi/syllabus-edit/syllabus-edit.component'),
+        import('./features/syllabi/syllabus-new/syllabus-new.component'),
       ]),
     30_000,
   );

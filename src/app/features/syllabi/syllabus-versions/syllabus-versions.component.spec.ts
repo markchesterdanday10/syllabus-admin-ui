@@ -3,7 +3,7 @@ import { SyllabusVersion } from '../../../core/models';
 import { formatDate } from '../../../shared/format';
 import { apiFailure } from '../../../shared/forms/testing';
 import { SyllabiService } from '../syllabi.service';
-import { SyllabusVersions } from './syllabus-versions';
+import { SyllabusVersionsComponent } from './syllabus-versions.component';
 
 function versionWith(changes: Partial<SyllabusVersion> = {}): SyllabusVersion {
   return {
@@ -29,9 +29,9 @@ function deferred<T>() {
   return { promise, resolve };
 }
 
-describe('SyllabusVersions', () => {
+describe('SyllabusVersionsComponent', () => {
   const listVersions = vi.fn();
-  let fixture: ComponentFixture<SyllabusVersions>;
+  let fixture: ComponentFixture<SyllabusVersionsComponent>;
   let element: HTMLElement;
 
   beforeEach(() => {
@@ -40,7 +40,7 @@ describe('SyllabusVersions', () => {
     TestBed.configureTestingModule({
       providers: [{ provide: SyllabiService, useValue: { listVersions } }],
     });
-    fixture = TestBed.createComponent(SyllabusVersions);
+    fixture = TestBed.createComponent(SyllabusVersionsComponent);
     fixture.componentRef.setInput('syllabusId', 'x1');
     element = fixture.nativeElement as HTMLElement;
   });

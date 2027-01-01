@@ -6,13 +6,13 @@ import { FormPage } from '../../../shared/forms/testing';
 import { ListApi, openList, pageOf, SCHOOL_YEARS, SUBJECTS } from '../syllabus-list/testing';
 import { syllabusWith, userWith } from '../testing';
 
-describe('MyFiles', () => {
+describe('MyFilesComponent', () => {
   const list = vi.fn<ListApi['list']>();
   let page: FormPage<unknown>;
   let user: WritableSignal<User | null>;
 
   // The first load can outlast a test's own waiting time on a busy machine.
-  beforeAll(() => import('./my-files'), 30_000);
+  beforeAll(() => import('./my-files.component'), 30_000);
 
   beforeEach(() => list.mockReset().mockResolvedValue(pageOf(syllabusWith())));
 
