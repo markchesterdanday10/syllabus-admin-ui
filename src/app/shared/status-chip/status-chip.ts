@@ -8,7 +8,7 @@ import { SYLLABUS_STATUS_LABELS, SyllabusStatus } from '../../core/models';
     '[style.color]': 'token("text")',
   },
   selector: 'app-status-chip',
-  template: `{{ label() }}`,
+  templateUrl: './status-chip.html',
 })
 export class StatusChip {
   readonly status = input.required<SyllabusStatus>();
