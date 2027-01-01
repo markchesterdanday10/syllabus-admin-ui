@@ -1,0 +1,20 @@
+<app-load-state
+  [loading]="options.isLoading()"
+  [error]="options.error()"
+  (retry)="options.reload()"
+/>
+<!-- The table ignores a filter in the address that is not among the options yet. -->
+@if (config(); as config) {
+  <app-data-table
+    searchLabel="Search syllabi"
+    [label]="label()"
+    [emptyMessage]="emptyMessage()"
+    [config]="config"
+    [load]="load()"
+    [exportName]="exportName()"
+  >
+    <ng-template appTableCell="status" let-syllabus>
+      <app-status-chip [status]="syllabus.status" />
+    </ng-template>
+  </app-data-table>
+}

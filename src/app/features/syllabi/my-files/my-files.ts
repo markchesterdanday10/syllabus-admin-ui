@@ -5,7 +5,7 @@ import { AuthService } from '../../../core/auth/auth.service';
 import { TableQuery } from '../../../shared/interface/table.interface';
 import { PageHeader } from '../../../shared/page-header/page-header';
 import { SyllabiService } from '../syllabi.service';
-import { SyllabusTable } from '../syllabus-list/syllabus-table';
+import { SyllabusTable } from '../syllabus-list/syllabus-table/syllabus-table';
 
 @Component({
   imports: [HlmButton, PageHeader, RouterLink, SyllabusTable],
