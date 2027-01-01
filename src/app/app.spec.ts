@@ -22,7 +22,7 @@ describe('App', () => {
   beforeAll(
     () =>
       Promise.all([
-        import('./layout/shell'),
+        import('./layout/shell/shell'),
         import('./features/auth/login/login'),
         import('./features/account/account'),
         import('./features/dashboard/dashboard'),
