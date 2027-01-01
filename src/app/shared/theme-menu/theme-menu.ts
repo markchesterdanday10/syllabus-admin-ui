@@ -4,7 +4,8 @@ import { lucideMonitor, lucideMoon, lucideSun } from '@ng-icons/lucide';
 import { HlmButton } from '@spartan-ng/helm/button';
 import { HlmDropdownMenuImports } from '@spartan-ng/helm/dropdown-menu';
 import { HlmTooltip } from '@spartan-ng/helm/tooltip';
-import { ThemePreference, ThemeService } from '../../core/theme/theme.service';
+import { ThemeService } from '../../core/theme/theme.service';
+import { ThemePreference } from '../type/theme-preference.type';
 
 interface ThemeOption {
   value: ThemePreference;

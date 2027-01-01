@@ -1,5 +1,6 @@
 import { TestBed } from '@angular/core/testing';
-import { THEME_STORAGE_KEY, ThemeService } from './theme.service';
+import { ThemeService } from './theme.service';
+import { THEME_STORAGE_KEY } from './theme.service.constant';
 
 describe('ThemeService', () => {
   const root = document.documentElement;

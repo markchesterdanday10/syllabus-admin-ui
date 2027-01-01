@@ -1,10 +1,7 @@
 import { DOCUMENT, Service, inject, signal } from '@angular/core';
-
-export const THEME_PREFERENCES = ['light', 'dark', 'system'] as const;
-export type ThemePreference = (typeof THEME_PREFERENCES)[number];
-
-/** Also read by the inline script in index.html, which applies the theme before the first paint. */
-export const THEME_STORAGE_KEY = 'theme-preference';
+import { THEME_PREFERENCES } from '../../shared/constant/theme.constant';
+import { ThemePreference } from '../../shared/type/theme-preference.type';
+import { THEME_STORAGE_KEY } from './theme.service.constant';
 
 @Service()
 export class ThemeService {
