@@ -1,26 +1,7 @@
-import { type BooleanInput } from '@angular/cdk/coercion';
-import { CdkMenuItem, CdkMenuItemRadio, CdkMenuItemSelectable } from '@angular/cdk/menu';
-import { Directive, booleanAttribute, inject, input } from '@angular/core';
+import { Directive, inject } from '@angular/core';
 import { classes } from '@spartan-ng/helm/utils';
 import { HlmDropdownMenuFocusOnHover } from './hlm-dropdown-menu-focus-on-hover';
-
-/** @internal. Use HlmDropdownMenuRadio instead. */
-@Directive({
-  selector: '[hlmDropdownMenuRadioCdk]',
-  exportAs: 'hlmDropdownMenuRadioCdk',
-  providers: [
-    { provide: CdkMenuItemRadio, useExisting: HlmDropdownMenuRadioCdk },
-    { provide: CdkMenuItemSelectable, useExisting: HlmDropdownMenuRadioCdk },
-    { provide: CdkMenuItem, useExisting: CdkMenuItemSelectable },
-  ],
-})
-export class HlmDropdownMenuRadioCdk extends CdkMenuItemRadio {
-  public readonly keepOpen = input<boolean, BooleanInput>(true, { transform: booleanAttribute });
-
-  public override trigger(options?: { keepOpen: boolean }) {
-    super.trigger({ ...options, keepOpen: this.keepOpen() });
-  }
-}
+import { HlmDropdownMenuRadioCdk } from './hlm-dropdown-menu-radio-cdk';
 
 @Directive({
   selector: '[hlmDropdownMenuRadio]',
