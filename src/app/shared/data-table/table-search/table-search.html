@@ -1,0 +1,13 @@
+<label hlmLabel for="table-search">{{ label() }}</label>
+<div hlmInputGroup>
+  <input
+    #box
+    hlmInputGroupInput
+    id="table-search"
+    type="search"
+    autocomplete="off"
+    [value]="text()"
+    (input)="type(box.value)"
+  />
+  <div hlmInputGroupAddon><ng-icon name="lucideSearch" /></div>
+</div>

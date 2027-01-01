@@ -14,8 +14,7 @@ import { NgIcon, provideIcons } from '@ng-icons/core';
 import { lucideSearch } from '@ng-icons/lucide';
 import { HlmInputGroupImports } from '@spartan-ng/helm/input-group';
 import { HlmLabel } from '@spartan-ng/helm/label';
-
-const SEARCH_DELAY_MS = 300;
+import { SEARCH_DELAY_MS } from './table-search.constant';
 
 /** Search box that reports what was typed after a short pause. */
 @Component({
@@ -23,21 +22,7 @@ const SEARCH_DELAY_MS = 300;
   imports: [HlmInputGroupImports, HlmLabel, NgIcon],
   providers: [provideIcons({ lucideSearch })],
   selector: 'app-table-search',
-  template: `
-    <label hlmLabel for="table-search">{{ label() }}</label>
-    <div hlmInputGroup>
-      <input
-        #box
-        hlmInputGroupInput
-        id="table-search"
-        type="search"
-        autocomplete="off"
-        [value]="text()"
-        (input)="type(box.value)"
-      />
-      <div hlmInputGroupAddon><ng-icon name="lucideSearch" /></div>
-    </div>
-  `,
+  templateUrl: './table-search.html',
 })
 export class TableSearch {
   private readonly box = viewChild.required<ElementRef<HTMLInputElement>>('box');
