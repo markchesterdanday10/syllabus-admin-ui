@@ -74,29 +74,37 @@ export const routes: Routes = [
     path: '',
     canActivate: [signedOutGuard],
     loadComponent: () =>
-      import('./features/auth/auth-layout/auth-layout').then((m) => m.AuthLayout),
+      import('./features/auth/auth-layout/auth-layout.component').then(
+        (m) => m.AuthLayoutComponent,
+      ),
     children: [
       {
         path: 'login',
         title: 'Log in',
-        loadComponent: () => import('./features/auth/login/login').then((m) => m.Login),
+        loadComponent: () =>
+          import('./features/auth/login/login.component').then((m) => m.LoginComponent),
       },
       {
         path: 'signup',
         title: 'Sign up',
-        loadComponent: () => import('./features/auth/signup/signup').then((m) => m.Signup),
+        loadComponent: () =>
+          import('./features/auth/signup/signup.component').then((m) => m.SignupComponent),
       },
       {
         path: 'forgot-password',
         title: 'Forgot password',
         loadComponent: () =>
-          import('./features/auth/forgot-password/forgot-password').then((m) => m.ForgotPassword),
+          import('./features/auth/forgot-password/forgot-password.component').then(
+            (m) => m.ForgotPasswordComponent,
+          ),
       },
       {
         path: 'reset-password',
         title: 'Reset password',
         loadComponent: () =>
-          import('./features/auth/reset-password/reset-password').then((m) => m.ResetPassword),
+          import('./features/auth/reset-password/reset-password.component').then(
+            (m) => m.ResetPasswordComponent,
+          ),
       },
     ],
   },

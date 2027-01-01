@@ -23,9 +23,9 @@ import { PasswordField } from '../../../shared/password-field/password-field';
 @Component({
   imports: [FormField, HlmButton, PasswordField, RouterLink, SubmitButton],
   selector: 'app-reset-password',
-  templateUrl: './reset-password.html',
+  templateUrl: './reset-password.component.html',
 })
-export class ResetPassword {
+export class ResetPasswordComponent {
   private readonly auth = inject(AuthService);
   private readonly notify = inject(NotifyService);
   private readonly router = inject(Router);

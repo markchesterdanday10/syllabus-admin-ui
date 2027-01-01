@@ -30,9 +30,9 @@ import { SelectField } from '../../../shared/select-field/select-field';
     SubmitButton,
   ],
   selector: 'app-signup',
-  templateUrl: './signup.html',
+  templateUrl: './signup.component.html',
 })
-export class Signup {
+export class SignupComponent {
   private readonly auth = inject(AuthService);
   private readonly notify = inject(NotifyService);
   private readonly router = inject(Router);

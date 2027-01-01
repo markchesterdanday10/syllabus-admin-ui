@@ -1,9 +1,9 @@
 import { TestBed } from '@angular/core/testing';
 import { Router } from '@angular/router';
 import { FormPage, apiFailure, openFormPage } from '../../../shared/forms/testing';
-import { ResetPassword } from './reset-password';
+import { ResetPasswordComponent } from './reset-password.component';
 
-describe('ResetPassword', () => {
+describe('ResetPasswordComponent', () => {
   const resetPassword = vi.fn();
   const apiError = vi.fn();
   const success = vi.fn();
@@ -13,17 +13,22 @@ describe('ResetPassword', () => {
     resetPassword.mockResolvedValue(undefined);
   });
 
-  function openReset(token?: string): FormPage<ResetPassword> {
-    return openFormPage(ResetPassword, { resetPassword }, { apiError, success }, { token });
+  function openReset(token?: string): FormPage<ResetPasswordComponent> {
+    return openFormPage(
+      ResetPasswordComponent,
+      { resetPassword },
+      { apiError, success },
+      { token },
+    );
   }
 
-  async function savePassword(page: FormPage<ResetPassword>): Promise<void> {
+  async function savePassword(page: FormPage<ResetPasswordComponent>): Promise<void> {
     await page.type('New password', 'correct-horse');
     await page.type('Confirm new password', 'correct-horse');
     await page.submit();
   }
 
-  function expectLinkProblem(page: FormPage<ResetPassword>): void {
+  function expectLinkProblem(page: FormPage<ResetPasswordComponent>): void {
     expect(page.element.querySelector('form')).toBeNull();
     expect(page.element.querySelector('h1')?.textContent.trim()).toBe('This link does not work');
     expect(page.element.querySelector('a[href="/forgot-password"]')).not.toBeNull();

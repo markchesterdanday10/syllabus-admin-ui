@@ -1,15 +1,15 @@
 import { FormPage, apiFailure, openFormPage } from '../../../shared/forms/testing';
-import { ForgotPassword } from './forgot-password';
+import { ForgotPasswordComponent } from './forgot-password.component';
 
-describe('ForgotPassword', () => {
+describe('ForgotPasswordComponent', () => {
   const forgotPassword = vi.fn();
   const apiError = vi.fn();
-  let page: FormPage<ForgotPassword>;
+  let page: FormPage<ForgotPasswordComponent>;
 
   beforeEach(() => {
     vi.resetAllMocks();
     forgotPassword.mockResolvedValue(undefined);
-    page = openFormPage(ForgotPassword, { forgotPassword }, { apiError });
+    page = openFormPage(ForgotPasswordComponent, { forgotPassword }, { apiError });
   });
 
   it('needs a valid email', async () => {

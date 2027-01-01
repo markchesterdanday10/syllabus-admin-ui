@@ -2,9 +2,9 @@ import { TestBed } from '@angular/core/testing';
 import { Router } from '@angular/router';
 import { Role, User } from '../../../core/models';
 import { FormPage, apiFailure, openFormPage } from '../../../shared/forms/testing';
-import { Login } from './login';
+import { LoginComponent } from './login.component';
 
-describe('Login', () => {
+describe('LoginComponent', () => {
   const login = vi.fn();
   const apiError = vi.fn();
 
@@ -25,17 +25,17 @@ describe('Login', () => {
     };
   }
 
-  function openLogin(inputs: Record<string, unknown> = {}): FormPage<Login> {
-    return openFormPage(Login, { login }, { apiError }, inputs);
+  function openLogin(inputs: Record<string, unknown> = {}): FormPage<LoginComponent> {
+    return openFormPage(LoginComponent, { login }, { apiError }, inputs);
   }
 
-  async function logIn(page: FormPage<Login>): Promise<void> {
+  async function logIn(page: FormPage<LoginComponent>): Promise<void> {
     await page.type('Email', 'rowan@example.com');
     await page.type('Password', 'secret');
     await page.submit();
   }
 
-  const alertText = (page: FormPage<Login>) =>
+  const alertText = (page: FormPage<LoginComponent>) =>
     page.element.querySelector('[role=alert]')?.textContent.trim();
 
   it('shows no errors before a field is touched', async () => {
