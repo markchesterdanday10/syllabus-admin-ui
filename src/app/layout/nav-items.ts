@@ -1,5 +1,5 @@
-import { REVIEWER_ROLES } from '../core/auth/access';
 import { Role } from '../core/models';
+import { REVIEWER_ROLES } from '../shared/constant/role.constant';
 
 export interface NavItem {
   path: string;

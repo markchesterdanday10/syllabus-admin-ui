@@ -1,11 +1,11 @@
 import { Component, computed, inject, input, resource } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { HlmButton } from '@spartan-ng/helm/button';
-import { REVIEWER_ROLES } from '../../../core/auth/access';
 import { AuthService } from '../../../core/auth/auth.service';
 import { DEPARTMENT_LABELS, Syllabus } from '../../../core/models';
 import { NotifyService } from '../../../core/notify/notify.service';
 import { ConfirmService } from '../../../shared/confirm-dialog/confirm.service';
+import { REVIEWER_ROLES } from '../../../shared/constant/role.constant';
 import { DetailList } from '../../../shared/detail-list/detail-list';
 import { formatDateTime } from '../../../shared/format';
 import { LoadState } from '../../../shared/load-state/load-state';
