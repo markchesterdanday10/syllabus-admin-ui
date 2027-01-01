@@ -12,9 +12,9 @@ import { SelectOption } from '../interface/select-option.interface';
   host: { class: 'block' },
   imports: [FormField, HlmFieldImports, HlmSelectImports],
   selector: 'app-select-field',
-  templateUrl: './select-field.html',
+  templateUrl: './select-field.component.html',
 })
-export class SelectField<T extends string> {
+export class SelectFieldComponent<T extends string> {
   readonly formField = input.required<FieldTree<T>>();
   readonly label = input.required<string>();
   readonly options = input.required<readonly SelectOption<T>[]>();

@@ -3,12 +3,12 @@ import { RouterLink } from '@angular/router';
 import { HlmButton } from '@spartan-ng/helm/button';
 import { AuthService } from '../../../core/auth/auth.service';
 import { TableQuery } from '../../../shared/interface/table.interface';
-import { PageHeader } from '../../../shared/page-header/page-header';
+import { PageHeaderComponent } from '../../../shared/page-header/page-header.component';
 import { SyllabiService } from '../syllabi.service';
 import { SyllabusTableComponent } from '../syllabus-list/syllabus-table/syllabus-table.component';
 
 @Component({
-  imports: [HlmButton, PageHeader, RouterLink, SyllabusTableComponent],
+  imports: [HlmButton, PageHeaderComponent, RouterLink, SyllabusTableComponent],
   selector: 'app-my-files',
   templateUrl: './my-files.component.html',
 })

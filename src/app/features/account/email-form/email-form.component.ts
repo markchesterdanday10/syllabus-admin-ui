@@ -4,15 +4,15 @@ import { HlmFieldImports } from '@spartan-ng/helm/field';
 import { HlmInput } from '@spartan-ng/helm/input';
 import { NotifyService } from '../../../core/notify/notify.service';
 import { requiredEmail } from '../../../shared/forms/rules';
-import { SubmitButton } from '../../../shared/forms/submit-button/submit-button';
-import { PasswordField } from '../../../shared/password-field/password-field';
+import { SubmitButtonComponent } from '../../../shared/forms/submit-button/submit-button.component';
+import { PasswordFieldComponent } from '../../../shared/password-field/password-field.component';
 import { AccountService } from '../account.service';
 import { submitAndEmpty } from '../submit-and-empty';
 import { EMPTY } from './email-form.constant';
 
 @Component({
   host: { class: 'mt-8 block border-t' },
-  imports: [FormField, HlmFieldImports, HlmInput, PasswordField, SubmitButton],
+  imports: [FormField, HlmFieldImports, HlmInput, PasswordFieldComponent, SubmitButtonComponent],
   selector: 'app-email-form',
   templateUrl: './email-form.component.html',
 })

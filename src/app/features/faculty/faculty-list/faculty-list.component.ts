@@ -1,15 +1,15 @@
 import { Component, computed, inject } from '@angular/core';
 import { AuthService } from '../../../core/auth/auth.service';
 import { User } from '../../../core/models';
-import { DataTable } from '../../../shared/data-table/data-table';
-import { TableCell } from '../../../shared/data-table/table-cell';
+import { DataTableComponent } from '../../../shared/data-table/data-table.component';
+import { TableCellDirective } from '../../../shared/data-table/table-cell.directive';
 import { TableConfig, TableQuery } from '../../../shared/interface/table.interface';
-import { PageHeader } from '../../../shared/page-header/page-header';
+import { PageHeaderComponent } from '../../../shared/page-header/page-header.component';
 import { FacultyService } from '../faculty.service';
 import { COLUMNS, DEPARTMENT_FILTER, ROLE_FILTER } from './faculty-list.constant';
 
 @Component({
-  imports: [DataTable, PageHeader, TableCell],
+  imports: [DataTableComponent, PageHeaderComponent, TableCellDirective],
   selector: 'app-faculty-list',
   templateUrl: './faculty-list.component.html',
 })

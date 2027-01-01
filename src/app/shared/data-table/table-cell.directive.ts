@@ -6,7 +6,7 @@ import { Directive, TemplateRef, inject, input } from '@angular/core';
  * gets exported.
  */
 @Directive({ selector: 'ng-template[appTableCell]' })
-export class TableCell {
+export class TableCellDirective {
   readonly key = input.required<string>({ alias: 'appTableCell' });
   readonly template = inject<TemplateRef<{ $implicit: unknown }>>(TemplateRef);
 }

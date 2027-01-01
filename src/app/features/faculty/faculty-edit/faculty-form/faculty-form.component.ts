@@ -15,17 +15,17 @@ import {
 } from '../../../../core/models';
 import { NotifyService } from '../../../../core/notify/notify.service';
 import { ConfirmService } from '../../../../shared/confirm-dialog/confirm.service';
-import { FormActions } from '../../../../shared/forms/form-actions/form-actions';
+import { FormActionsComponent } from '../../../../shared/forms/form-actions/form-actions.component';
 import { requiredText } from '../../../../shared/forms/rules';
 import { submitForm } from '../../../../shared/forms/submit-form';
-import { SelectField } from '../../../../shared/select-field/select-field';
+import { SelectFieldComponent } from '../../../../shared/select-field/select-field.component';
 import { canOpenFaculty } from '../../faculty-access';
 import { FacultyService } from '../../faculty.service';
 import { LOSSES } from './faculty-form.constant';
 
 /** Edits a person. Administrators can also open it for themselves. */
 @Component({
-  imports: [FormActions, FormField, HlmFieldImports, HlmInput, SelectField],
+  imports: [FormActionsComponent, FormField, HlmFieldImports, HlmInput, SelectFieldComponent],
   selector: 'app-faculty-form',
   templateUrl: './faculty-form.component.html',
 })

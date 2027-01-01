@@ -2,7 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { Page } from '../../../core/models';
 import { NotifyService } from '../../../core/notify/notify.service';
 import { TableQuery } from '../../interface/table.interface';
-import { TableExport } from './table-export';
+import { TableExportComponent } from './table-export.component';
 
 interface Row {
   name: string;
@@ -17,12 +17,12 @@ const query: TableQuery = {
   filters: { role: 'faculty' },
 };
 
-describe('TableExport', () => {
+describe('TableExportComponent', () => {
   const notify = { apiError: vi.fn() };
   const load = vi.fn<(query: TableQuery) => Promise<Page<Row>>>();
   let files: Blob[];
   let names: string[];
-  let fixture: ComponentFixture<TableExport<Row>>;
+  let fixture: ComponentFixture<TableExportComponent<Row>>;
   let button: HTMLButtonElement;
 
   beforeEach(async () => {
@@ -45,7 +45,7 @@ describe('TableExport', () => {
     });
 
     TestBed.configureTestingModule({ providers: [{ provide: NotifyService, useValue: notify }] });
-    fixture = TestBed.createComponent<TableExport<Row>>(TableExport);
+    fixture = TestBed.createComponent<TableExportComponent<Row>>(TableExportComponent);
     fixture.componentRef.setInput('name', 'faculty');
     fixture.componentRef.setInput('columns', [
       { key: 'name', header: 'Name', value: ({ name }: Row) => name },

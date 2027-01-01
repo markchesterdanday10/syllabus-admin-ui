@@ -13,9 +13,9 @@ import { initials } from './initials';
   imports: [NgIcon],
   providers: [provideIcons({ lucideUser })],
   selector: 'app-avatar',
-  templateUrl: './avatar.html',
+  templateUrl: './avatar.component.html',
 })
-export class Avatar {
+export class AvatarComponent {
   readonly name = input.required<string>();
 
   protected readonly letters = computed(() => initials(this.name()));

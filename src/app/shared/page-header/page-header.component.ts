@@ -4,8 +4,8 @@ import { Component, input } from '@angular/core';
 @Component({
   host: { class: 'mb-6 flex flex-wrap items-center justify-between gap-x-4 gap-y-2' },
   selector: 'app-page-header',
-  templateUrl: './page-header.html',
+  templateUrl: './page-header.component.html',
 })
-export class PageHeader {
+export class PageHeaderComponent {
   readonly heading = input.required<string>();
 }

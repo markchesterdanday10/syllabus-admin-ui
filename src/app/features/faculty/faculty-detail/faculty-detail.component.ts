@@ -3,29 +3,29 @@ import { RouterLink } from '@angular/router';
 import { HlmButton } from '@spartan-ng/helm/button';
 import { AuthService } from '../../../core/auth/auth.service';
 import { DEPARTMENT_LABELS, ROLE_LABELS, Syllabus } from '../../../core/models';
-import { Avatar } from '../../../shared/avatar/avatar';
-import { DataTable } from '../../../shared/data-table/data-table';
-import { TableCell } from '../../../shared/data-table/table-cell';
-import { DetailList } from '../../../shared/detail-list/detail-list';
+import { AvatarComponent } from '../../../shared/avatar/avatar.component';
+import { DataTableComponent } from '../../../shared/data-table/data-table.component';
+import { TableCellDirective } from '../../../shared/data-table/table-cell.directive';
+import { DetailListDirective } from '../../../shared/detail-list/detail-list.directive';
 import { formatDate } from '../../../shared/format';
 import { TableConfig, TableQuery } from '../../../shared/interface/table.interface';
-import { LoadState } from '../../../shared/load-state/load-state';
-import { PageHeader } from '../../../shared/page-header/page-header';
-import { StatusChip } from '../../../shared/status-chip/status-chip';
+import { LoadStateComponent } from '../../../shared/load-state/load-state.component';
+import { PageHeaderComponent } from '../../../shared/page-header/page-header.component';
+import { StatusChipComponent } from '../../../shared/status-chip/status-chip.component';
 import { syllabusColumns } from '../../syllabi/syllabus-list/syllabus-columns';
 import { FacultyService } from '../faculty.service';
 
 @Component({
   imports: [
-    Avatar,
-    DataTable,
-    DetailList,
+    AvatarComponent,
+    DataTableComponent,
+    DetailListDirective,
     HlmButton,
-    LoadState,
-    PageHeader,
+    LoadStateComponent,
+    PageHeaderComponent,
     RouterLink,
-    StatusChip,
-    TableCell,
+    StatusChipComponent,
+    TableCellDirective,
   ],
   selector: 'app-faculty-detail',
   templateUrl: './faculty-detail.component.html',

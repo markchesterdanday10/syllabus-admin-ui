@@ -1,15 +1,15 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { TableSearch } from './table-search';
+import { TableSearchComponent } from './table-search.component';
 
-describe('TableSearch', () => {
-  let fixture: ComponentFixture<TableSearch>;
+describe('TableSearchComponent', () => {
+  let fixture: ComponentFixture<TableSearchComponent>;
   let box: HTMLInputElement;
   const changed = vi.fn<(search: string) => void>();
 
   beforeEach(() => {
     vi.useFakeTimers();
     changed.mockReset();
-    fixture = TestBed.createComponent(TableSearch);
+    fixture = TestBed.createComponent(TableSearchComponent);
     fixture.componentRef.setInput('label', 'Search subjects');
     setValue('');
     fixture.componentInstance.valueChange.subscribe(changed);

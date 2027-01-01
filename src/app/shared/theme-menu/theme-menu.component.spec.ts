@@ -1,8 +1,8 @@
 import { TestBed } from '@angular/core/testing';
 import { ThemeService } from '../../core/theme/theme.service';
-import { ThemeMenu } from './theme-menu';
+import { ThemeMenuComponent } from './theme-menu.component';
 
-describe('ThemeMenu', () => {
+describe('ThemeMenuComponent', () => {
   beforeEach(() => localStorage.clear());
 
   afterEach(() => {
@@ -12,7 +12,7 @@ describe('ThemeMenu', () => {
   });
 
   it('changes the theme and names the current choice', async () => {
-    const fixture = TestBed.createComponent(ThemeMenu);
+    const fixture = TestBed.createComponent(ThemeMenuComponent);
     await fixture.whenStable();
     const trigger = (fixture.nativeElement as HTMLElement).querySelector('button');
     expect(trigger?.getAttribute('aria-label')).toBe('Theme: System');

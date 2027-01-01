@@ -3,13 +3,13 @@ import { RouterLink } from '@angular/router';
 import { HlmButton } from '@spartan-ng/helm/button';
 import { AuthService } from '../../../core/auth/auth.service';
 import { Subject } from '../../../core/models';
-import { DataTable } from '../../../shared/data-table/data-table';
+import { DataTableComponent } from '../../../shared/data-table/data-table.component';
 import { TableConfig, TableQuery } from '../../../shared/interface/table.interface';
-import { PageHeader } from '../../../shared/page-header/page-header';
+import { PageHeaderComponent } from '../../../shared/page-header/page-header.component';
 import { SubjectsService } from '../subjects.service';
 
 @Component({
-  imports: [DataTable, HlmButton, PageHeader, RouterLink],
+  imports: [DataTableComponent, HlmButton, PageHeaderComponent, RouterLink],
   selector: 'app-subject-list',
   templateUrl: './subject-list.component.html',
 })

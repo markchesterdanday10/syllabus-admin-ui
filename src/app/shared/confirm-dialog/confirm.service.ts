@@ -20,7 +20,7 @@ export class ConfirmService {
     }
     this.isOpen = true;
     try {
-      const { openConfirmDialog } = await import('./confirm-dialog');
+      const { openConfirmDialog } = await import('./confirm-dialog.component');
       return await openConfirmDialog(this.injector, options);
     } catch (error) {
       this.notify.apiError(error);

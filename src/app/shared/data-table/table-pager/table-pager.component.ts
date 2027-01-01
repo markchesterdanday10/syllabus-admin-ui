@@ -28,9 +28,9 @@ import { PAGE_SIZES } from './table-pager.constant';
     }),
   ],
   selector: 'app-table-pager',
-  templateUrl: './table-pager.html',
+  templateUrl: './table-pager.component.html',
 })
-export class TablePager {
+export class TablePagerComponent {
   /** 1-based. */
   readonly page = input.required<number>();
   readonly pageSize = input.required<number>();

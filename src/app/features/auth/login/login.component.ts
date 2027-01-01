@@ -10,12 +10,19 @@ import { toApiError } from '../../../core/http/api-error';
 import { LoginRequest } from '../../../core/models';
 import { NotifyService } from '../../../core/notify/notify.service';
 import { requiredEmail } from '../../../shared/forms/rules';
-import { SubmitButton } from '../../../shared/forms/submit-button/submit-button';
+import { SubmitButtonComponent } from '../../../shared/forms/submit-button/submit-button.component';
 import { submitForm } from '../../../shared/forms/submit-form';
-import { PasswordField } from '../../../shared/password-field/password-field';
+import { PasswordFieldComponent } from '../../../shared/password-field/password-field.component';
 
 @Component({
-  imports: [FormField, HlmFieldImports, HlmInput, PasswordField, RouterLink, SubmitButton],
+  imports: [
+    FormField,
+    HlmFieldImports,
+    HlmInput,
+    PasswordFieldComponent,
+    RouterLink,
+    SubmitButtonComponent,
+  ],
   selector: 'app-login',
   templateUrl: './login.component.html',
 })

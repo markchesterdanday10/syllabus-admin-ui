@@ -5,12 +5,12 @@ import { HlmButton } from '@spartan-ng/helm/button';
 import { NotifyService } from '../../../core/notify/notify.service';
 import { ConfirmService } from '../../../shared/confirm-dialog/confirm.service';
 import { submitForm } from '../../../shared/forms/submit-form';
-import { PasswordField } from '../../../shared/password-field/password-field';
+import { PasswordFieldComponent } from '../../../shared/password-field/password-field.component';
 import { AccountService } from '../account.service';
 
 @Component({
   host: { class: 'mt-8 block border-t' },
-  imports: [FormField, HlmButton, PasswordField],
+  imports: [FormField, HlmButton, PasswordFieldComponent],
   selector: 'app-delete-account',
   templateUrl: './delete-account.component.html',
 })

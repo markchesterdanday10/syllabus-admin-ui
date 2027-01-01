@@ -1,12 +1,12 @@
 import { Component, inject, input, resource } from '@angular/core';
-import { LoadState } from '../../../shared/load-state/load-state';
-import { PageHeader } from '../../../shared/page-header/page-header';
+import { LoadStateComponent } from '../../../shared/load-state/load-state.component';
+import { PageHeaderComponent } from '../../../shared/page-header/page-header.component';
 import { SchoolYearsService } from '../../school-years/school-years.service';
 import { SubjectsService } from '../../subjects/subjects.service';
 import { SyllabusFormComponent } from '../syllabus-form/syllabus-form.component';
 
 @Component({
-  imports: [LoadState, PageHeader, SyllabusFormComponent],
+  imports: [LoadStateComponent, PageHeaderComponent, SyllabusFormComponent],
   selector: 'app-syllabus-new',
   templateUrl: './syllabus-new.component.html',
 })

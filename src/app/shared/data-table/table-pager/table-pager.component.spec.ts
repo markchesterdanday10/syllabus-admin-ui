@@ -1,16 +1,16 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormPage } from '../../forms/testing';
 import { findButton } from '../../testing';
-import { TablePager } from './table-pager';
+import { TablePagerComponent } from './table-pager.component';
 
 // Moving between pages is covered by the spec of the table.
-describe('TablePager', () => {
-  let fixture: ComponentFixture<TablePager>;
+describe('TablePagerComponent', () => {
+  let fixture: ComponentFixture<TablePagerComponent>;
   const changed = vi.fn<(page: number) => void>();
 
   beforeEach(() => {
     changed.mockReset();
-    fixture = TestBed.createComponent(TablePager);
+    fixture = TestBed.createComponent(TablePagerComponent);
     fixture.componentInstance.pageChange.subscribe(changed);
   });
 

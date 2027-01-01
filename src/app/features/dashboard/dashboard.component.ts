@@ -5,15 +5,22 @@ import { AuthService } from '../../core/auth/auth.service';
 import { DashboardSummary, DEPARTMENT_LABELS, SYLLABUS_STATUS_LABELS } from '../../core/models';
 import { formatDate } from '../../shared/format';
 import { ChartRow } from '../../shared/interface/chart.interface';
-import { LoadState } from '../../shared/load-state/load-state';
-import { PageHeader } from '../../shared/page-header/page-header';
-import { StatusChip } from '../../shared/status-chip/status-chip';
+import { LoadStateComponent } from '../../shared/load-state/load-state.component';
+import { PageHeaderComponent } from '../../shared/page-header/page-header.component';
+import { StatusChipComponent } from '../../shared/status-chip/status-chip.component';
 import { ChartCardComponent } from './chart-card/chart-card.component';
 import { TOP_SUBJECTS } from './dashboard.constant';
 import { DashboardService } from './dashboard.service';
 
 @Component({
-  imports: [ChartCardComponent, HlmCardImports, LoadState, PageHeader, RouterLink, StatusChip],
+  imports: [
+    ChartCardComponent,
+    HlmCardImports,
+    LoadStateComponent,
+    PageHeaderComponent,
+    RouterLink,
+    StatusChipComponent,
+  ],
   selector: 'app-dashboard',
   templateUrl: './dashboard.component.html',
 })

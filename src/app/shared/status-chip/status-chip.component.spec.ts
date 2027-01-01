@@ -1,9 +1,9 @@
 import { TestBed } from '@angular/core/testing';
-import { StatusChip } from './status-chip';
+import { StatusChipComponent } from './status-chip.component';
 
-describe('StatusChip', () => {
+describe('StatusChipComponent', () => {
   it('names the status and uses its own pair of colors', async () => {
-    const fixture = TestBed.createComponent(StatusChip);
+    const fixture = TestBed.createComponent(StatusChipComponent);
     const chip = fixture.nativeElement as HTMLElement;
     fixture.componentRef.setInput('status', 'needs-review');
     await fixture.whenStable();

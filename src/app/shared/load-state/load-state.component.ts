@@ -9,9 +9,9 @@ import { toApiError } from '../../core/http/api-error';
   host: { class: 'block outline-none', tabindex: '-1' },
   imports: [HlmButton, HlmSpinner],
   selector: 'app-load-state',
-  templateUrl: './load-state.html',
+  templateUrl: './load-state.component.html',
 })
-export class LoadState {
+export class LoadStateComponent {
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
 
   readonly loading = input.required<boolean>();

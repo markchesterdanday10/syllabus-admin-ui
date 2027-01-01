@@ -38,7 +38,7 @@ describe('SyllabusDetailComponent', () => {
   let harness: RouterTestingHarness;
 
   // The first load can outlast a test's own waiting time on a busy machine.
-  beforeAll(() => import('../../../shared/confirm-dialog/confirm-dialog'), 30_000);
+  beforeAll(() => import('../../../shared/confirm-dialog/confirm-dialog.component'), 30_000);
 
   beforeEach(() => {
     vi.resetAllMocks();

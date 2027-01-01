@@ -1,12 +1,12 @@
 import { Component, inject, input, resource } from '@angular/core';
-import { DetailList } from '../../../shared/detail-list/detail-list';
-import { LoadState } from '../../../shared/load-state/load-state';
-import { PageHeader } from '../../../shared/page-header/page-header';
+import { DetailListDirective } from '../../../shared/detail-list/detail-list.directive';
+import { LoadStateComponent } from '../../../shared/load-state/load-state.component';
+import { PageHeaderComponent } from '../../../shared/page-header/page-header.component';
 import { FacultyService } from '../faculty.service';
 import { FacultyFormComponent } from './faculty-form/faculty-form.component';
 
 @Component({
-  imports: [DetailList, FacultyFormComponent, LoadState, PageHeader],
+  imports: [DetailListDirective, FacultyFormComponent, LoadStateComponent, PageHeaderComponent],
   selector: 'app-faculty-edit',
   templateUrl: './faculty-edit.component.html',
 })

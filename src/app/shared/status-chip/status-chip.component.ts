@@ -8,9 +8,9 @@ import { SYLLABUS_STATUS_LABELS, SyllabusStatus } from '../../core/models';
     '[style.color]': 'token("text")',
   },
   selector: 'app-status-chip',
-  templateUrl: './status-chip.html',
+  templateUrl: './status-chip.component.html',
 })
-export class StatusChip {
+export class StatusChipComponent {
   readonly status = input.required<SyllabusStatus>();
 
   protected readonly label = computed(() => SYLLABUS_STATUS_LABELS[this.status()]);

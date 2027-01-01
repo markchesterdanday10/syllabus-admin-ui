@@ -6,11 +6,11 @@ import { DEPARTMENT_LABELS, Syllabus } from '../../../core/models';
 import { NotifyService } from '../../../core/notify/notify.service';
 import { ConfirmService } from '../../../shared/confirm-dialog/confirm.service';
 import { REVIEWER_ROLES } from '../../../shared/constant/role.constant';
-import { DetailList } from '../../../shared/detail-list/detail-list';
+import { DetailListDirective } from '../../../shared/detail-list/detail-list.directive';
 import { formatDateTime } from '../../../shared/format';
-import { LoadState } from '../../../shared/load-state/load-state';
-import { PageHeader } from '../../../shared/page-header/page-header';
-import { StatusChip } from '../../../shared/status-chip/status-chip';
+import { LoadStateComponent } from '../../../shared/load-state/load-state.component';
+import { PageHeaderComponent } from '../../../shared/page-header/page-header.component';
+import { StatusChipComponent } from '../../../shared/status-chip/status-chip.component';
 import { canOpenFaculty } from '../../faculty/faculty-access';
 import { SyllabiService } from '../syllabi.service';
 import { canEditSyllabus } from '../syllabus-access';
@@ -21,12 +21,12 @@ import { StatusMenuComponent } from './status-menu/status-menu.component';
 
 @Component({
   imports: [
-    DetailList,
+    DetailListDirective,
     HlmButton,
-    LoadState,
-    PageHeader,
+    LoadStateComponent,
+    PageHeaderComponent,
     RouterLink,
-    StatusChip,
+    StatusChipComponent,
     StatusMenuComponent,
     SyllabusCommentsComponent,
     SyllabusVersionsComponent,

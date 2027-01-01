@@ -22,9 +22,9 @@ import { SEARCH_DELAY_MS } from './table-search.constant';
   imports: [HlmInputGroupImports, HlmLabel, NgIcon],
   providers: [provideIcons({ lucideSearch })],
   selector: 'app-table-search',
-  templateUrl: './table-search.html',
+  templateUrl: './table-search.component.html',
 })
-export class TableSearch {
+export class TableSearchComponent {
   private readonly box = viewChild.required<ElementRef<HTMLInputElement>>('box');
   private timer?: ReturnType<typeof setTimeout>;
 

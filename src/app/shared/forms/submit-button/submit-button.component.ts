@@ -7,8 +7,8 @@ import { HlmSpinner } from '@spartan-ng/helm/spinner';
   host: { class: 'block' },
   imports: [HlmButton, HlmSpinner],
   selector: 'app-submit-button',
-  templateUrl: './submit-button.html',
+  templateUrl: './submit-button.component.html',
 })
-export class SubmitButton {
+export class SubmitButtonComponent {
   readonly pending = input.required<boolean>();
 }

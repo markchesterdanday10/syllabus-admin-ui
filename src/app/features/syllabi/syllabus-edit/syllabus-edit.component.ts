@@ -3,8 +3,8 @@ import { RouterLink } from '@angular/router';
 import { HlmButton } from '@spartan-ng/helm/button';
 import { AuthService } from '../../../core/auth/auth.service';
 import { SYLLABUS_STATUS_LABELS, Syllabus } from '../../../core/models';
-import { LoadState } from '../../../shared/load-state/load-state';
-import { PageHeader } from '../../../shared/page-header/page-header';
+import { LoadStateComponent } from '../../../shared/load-state/load-state.component';
+import { PageHeaderComponent } from '../../../shared/page-header/page-header.component';
 import { SchoolYearsService } from '../../school-years/school-years.service';
 import { SubjectsService } from '../../subjects/subjects.service';
 import { SyllabiService } from '../syllabi.service';
@@ -12,7 +12,7 @@ import { canEditSyllabus } from '../syllabus-access';
 import { SyllabusFormComponent } from '../syllabus-form/syllabus-form.component';
 
 @Component({
-  imports: [HlmButton, LoadState, PageHeader, RouterLink, SyllabusFormComponent],
+  imports: [HlmButton, LoadStateComponent, PageHeaderComponent, RouterLink, SyllabusFormComponent],
   selector: 'app-syllabus-edit',
   templateUrl: './syllabus-edit.component.html',
 })

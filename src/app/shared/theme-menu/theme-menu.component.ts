@@ -11,9 +11,9 @@ import { THEME_OPTIONS } from './theme-menu.constant';
   imports: [HlmButton, HlmDropdownMenuImports, HlmTooltip, NgIcon],
   providers: [provideIcons({ lucideMonitor, lucideMoon, lucideSun })],
   selector: 'app-theme-menu',
-  templateUrl: './theme-menu.html',
+  templateUrl: './theme-menu.component.html',
 })
-export class ThemeMenu {
+export class ThemeMenuComponent {
   protected readonly theme = inject(ThemeService);
   protected readonly options = THEME_OPTIONS;
   protected readonly selected = computed(

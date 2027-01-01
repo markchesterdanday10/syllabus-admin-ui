@@ -1,9 +1,9 @@
 import { Component } from '@angular/core';
-import { PageHeader } from '../../../shared/page-header/page-header';
+import { PageHeaderComponent } from '../../../shared/page-header/page-header.component';
 import { SubjectFormComponent } from '../subject-form/subject-form.component';
 
 @Component({
-  imports: [PageHeader, SubjectFormComponent],
+  imports: [PageHeaderComponent, SubjectFormComponent],
   selector: 'app-subject-new',
   templateUrl: './subject-new.component.html',
 })

@@ -4,12 +4,12 @@ import { HlmFieldImports } from '@spartan-ng/helm/field';
 import { HlmTextarea } from '@spartan-ng/helm/textarea';
 import { NotifyService } from '../../../../core/notify/notify.service';
 import { requiredText } from '../../../../shared/forms/rules';
-import { SubmitButton } from '../../../../shared/forms/submit-button/submit-button';
+import { SubmitButtonComponent } from '../../../../shared/forms/submit-button/submit-button.component';
 import { submitForm } from '../../../../shared/forms/submit-form';
 import { MAX_LENGTH } from './comment-form.constant';
 
 @Component({
-  imports: [FormField, HlmFieldImports, HlmTextarea, SubmitButton],
+  imports: [FormField, HlmFieldImports, HlmTextarea, SubmitButtonComponent],
   selector: 'app-comment-form',
   templateUrl: './comment-form.component.html',
 })

@@ -1,10 +1,10 @@
 import { Component, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormField, form, required } from '@angular/forms/signals';
-import { PasswordField } from './password-field';
+import { PasswordFieldComponent } from './password-field.component';
 
 @Component({
-  imports: [FormField, PasswordField],
+  imports: [FormField, PasswordFieldComponent],
   selector: 'app-password-host',
   template: `
     <app-password-field
@@ -20,7 +20,7 @@ class PasswordHost {
   readonly form = form(this.model, (path) => required(path.password, { message: 'Enter it.' }));
 }
 
-describe('PasswordField', () => {
+describe('PasswordFieldComponent', () => {
   let fixture: ComponentFixture<PasswordHost>;
   let input: HTMLInputElement;
   let toggle: HTMLButtonElement;
