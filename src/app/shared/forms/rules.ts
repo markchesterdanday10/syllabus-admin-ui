@@ -1,10 +1,8 @@
 import { SchemaPath, email, required, validate } from '@angular/forms/signals';
+import { MAX_PASSWORD_LENGTH, MIN_PASSWORD_LENGTH } from '../constant/password.constant';
 
 // Validation rules that match the limits in docs/openapi.yaml. Lengths are checked with `validate`
 // because `maxLength` also sets the native attribute, which silently cuts off a pasted value.
-
-export const MIN_PASSWORD_LENGTH = 8;
-export const MAX_PASSWORD_LENGTH = 128;
 
 /** Required text. The API trims it, so spaces alone do not count. */
 export function requiredText(path: SchemaPath<string>, message: string, maxLength: number): void {

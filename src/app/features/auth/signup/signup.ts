@@ -7,8 +7,8 @@ import { homePath } from '../../../core/auth/access';
 import { AuthService } from '../../../core/auth/auth.service';
 import { DEPARTMENTS, DEPARTMENT_LABELS, Department } from '../../../core/models';
 import { NotifyService } from '../../../core/notify/notify.service';
+import { MIN_PASSWORD_LENGTH } from '../../../shared/constant/password.constant';
 import {
-  MIN_PASSWORD_LENGTH,
   newPassword,
   passwordConfirmation,
   requiredEmail,
