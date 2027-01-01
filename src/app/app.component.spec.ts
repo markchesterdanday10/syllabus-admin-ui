@@ -33,7 +33,7 @@ describe('AppComponent', () => {
         import('./features/school-years/school-years.routes'),
         import('./features/school-years/school-year-new/school-year-new.component'),
         import('./features/subjects/subjects.routes'),
-        import('./features/subjects/subject-new/subject-new'),
+        import('./features/subjects/subject-new/subject-new.component'),
         import('./features/syllabi/syllabi.routes'),
         import('./features/syllabi/my-files/my-files'),
         import('./features/syllabi/syllabus-edit/syllabus-edit'),

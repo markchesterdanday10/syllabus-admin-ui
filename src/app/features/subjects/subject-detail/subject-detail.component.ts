@@ -28,9 +28,9 @@ import { SubjectsService } from '../subjects.service';
     TableCell,
   ],
   selector: 'app-subject-detail',
-  templateUrl: './subject-detail.html',
+  templateUrl: './subject-detail.component.html',
 })
-export class SubjectDetail {
+export class SubjectDetailComponent {
   private readonly auth = inject(AuthService);
   private readonly confirm = inject(ConfirmService);
   private readonly notify = inject(NotifyService);

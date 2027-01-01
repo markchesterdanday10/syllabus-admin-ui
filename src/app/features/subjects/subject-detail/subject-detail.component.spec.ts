@@ -12,9 +12,9 @@ import { SyllabiService } from '../../syllabi/syllabi.service';
 import { syllabusWith } from '../../syllabi/testing';
 import { SubjectsService } from '../subjects.service';
 import { subjectWith } from '../testing';
-import { SubjectDetail } from './subject-detail';
+import { SubjectDetailComponent } from './subject-detail.component';
 
-describe('SubjectDetail', () => {
+describe('SubjectDetailComponent', () => {
   const get = vi.fn();
   const deleteSubject = vi.fn();
   const listSyllabi = vi.fn<(query: TableQuery) => Promise<Page<Syllabus>>>();
@@ -47,7 +47,7 @@ describe('SubjectDetail', () => {
       ],
     });
     page = openFormPage(
-      SubjectDetail,
+      SubjectDetailComponent,
       { user: signal<User | null>(testUser({ role })) },
       { apiError, success },
       { id: 's1' },
@@ -113,7 +113,7 @@ describe('SubjectDetail', () => {
     TestBed.configureTestingModule({
       providers: [
         provideRouter(
-          [{ path: 'subjects/:id', component: SubjectDetail }],
+          [{ path: 'subjects/:id', component: SubjectDetailComponent }],
           withComponentInputBinding(),
         ),
         { provide: AuthService, useValue: { user: signal(testUser()) } },

@@ -7,11 +7,11 @@ import { TableQuery } from '../../../shared/interface/table.interface';
 import { findButton } from '../../../shared/testing';
 import { SubjectsService } from '../subjects.service';
 import { subjectWith } from '../testing';
-import { SubjectList } from './subject-list';
+import { SubjectListComponent } from './subject-list.component';
 
-describe('SubjectList', () => {
+describe('SubjectListComponent', () => {
   const list = vi.fn<(query: TableQuery) => Promise<Page<Subject>>>();
-  let page: FormPage<SubjectList>;
+  let page: FormPage<SubjectListComponent>;
 
   async function open(role: Role): Promise<void> {
     list.mockReset().mockResolvedValue({
@@ -23,7 +23,11 @@ describe('SubjectList', () => {
     TestBed.configureTestingModule({
       providers: [{ provide: SubjectsService, useValue: { list } }],
     });
-    page = openFormPage(SubjectList, { user: signal<User | null>(testUser({ role })) }, {});
+    page = openFormPage(
+      SubjectListComponent,
+      { user: signal<User | null>(testUser({ role })) },
+      {},
+    );
     await page.settle();
   }
 

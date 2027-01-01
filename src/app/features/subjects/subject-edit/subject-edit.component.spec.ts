@@ -3,17 +3,17 @@ import { Router, provideRouter } from '@angular/router';
 import { Subject } from '../../../core/models';
 import { NotifyService } from '../../../core/notify/notify.service';
 import { FormPage, apiFailure } from '../../../shared/forms/testing';
-import { SubjectForm } from '../subject-form/subject-form';
+import { SubjectFormComponent } from '../subject-form/subject-form.component';
 import { SubjectsService } from '../subjects.service';
 import { subjectWith } from '../testing';
-import { SubjectEdit } from './subject-edit';
+import { SubjectEditComponent } from './subject-edit.component';
 
-describe('SubjectEdit', () => {
+describe('SubjectEditComponent', () => {
   const get = vi.fn<(id: string) => Promise<Subject>>();
   const update = vi.fn();
   const success = vi.fn();
-  let fixture: ComponentFixture<SubjectEdit>;
-  let page: FormPage<SubjectEdit>;
+  let fixture: ComponentFixture<SubjectEditComponent>;
+  let page: FormPage<SubjectEditComponent>;
 
   beforeEach(() => {
     vi.resetAllMocks();
@@ -26,7 +26,7 @@ describe('SubjectEdit', () => {
         { provide: SubjectsService, useValue: { get, update } },
       ],
     });
-    fixture = TestBed.createComponent(SubjectEdit);
+    fixture = TestBed.createComponent(SubjectEditComponent);
     fixture.componentRef.setInput('id', 's1');
     page = new FormPage(fixture);
   });
@@ -84,7 +84,7 @@ describe('SubjectEdit', () => {
   });
 });
 
-describe('SubjectForm', () => {
+describe('SubjectFormComponent', () => {
   it('keeps what was typed when the same subject arrives again', async () => {
     TestBed.configureTestingModule({
       providers: [
@@ -93,7 +93,7 @@ describe('SubjectForm', () => {
         { provide: SubjectsService, useValue: {} },
       ],
     });
-    const fixture = TestBed.createComponent(SubjectForm);
+    const fixture = TestBed.createComponent(SubjectFormComponent);
     fixture.componentRef.setInput('subject', subjectWith());
     const form = new FormPage(fixture);
     await form.type('Title', 'Typed');

@@ -11,9 +11,9 @@ import { SubjectsService } from '../subjects.service';
 @Component({
   imports: [DataTable, HlmButton, PageHeader, RouterLink],
   selector: 'app-subject-list',
-  templateUrl: './subject-list.html',
+  templateUrl: './subject-list.component.html',
 })
-export class SubjectList {
+export class SubjectListComponent {
   private readonly auth = inject(AuthService);
   private readonly subjects = inject(SubjectsService);
 
