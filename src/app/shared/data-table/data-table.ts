@@ -25,7 +25,7 @@ import { LoadState } from '../load-state/load-state';
 import { SORT_ICONS } from './data-table.constant';
 import { Loaded } from './data-table.interface';
 import { TableCell } from './table-cell';
-import { TableExport } from './table-export';
+import { TableExport } from './table-export/table-export';
 import { TableFilterSelect } from './table-filter';
 import { TablePager } from './table-pager';
 import { readUrl, toUrl } from './table-params';
