@@ -1,0 +1,16 @@
+<div hlmField>
+  <label hlmFieldLabel [for]="id()">{{ label() }}</label>
+  <hlm-select [formField]="textField()" [itemToString]="labelOf()">
+    <hlm-select-trigger class="w-full" [buttonId]="id()" [aria-required]="formField()().required()">
+      <hlm-select-value />
+    </hlm-select-trigger>
+    <hlm-select-content *hlmSelectPortal>
+      <hlm-select-group>
+        @for (option of options(); track option.value) {
+          <hlm-select-item [value]="option.value">{{ option.label }}</hlm-select-item>
+        }
+      </hlm-select-group>
+    </hlm-select-content>
+  </hlm-select>
+  <hlm-field-error>{{ formField()().errors()[0]?.message }}</hlm-field-error>
+</div>
