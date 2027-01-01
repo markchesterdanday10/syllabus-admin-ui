@@ -11,9 +11,9 @@ import {
   type Signal,
   signal,
 } from '@angular/core';
+import { NON_TEXT_INPUT_TYPES } from './hlm-sidebar.service.constant';
+import type { SidebarVariant } from './hlm-sidebar.service.type';
 import { injectHlmSidebarConfig } from './hlm-sidebar.token';
-
-export type SidebarVariant = 'sidebar' | 'floating' | 'inset';
 
 @Injectable({ providedIn: 'root' })
 export class HlmSidebarService {
@@ -144,20 +144,6 @@ export class HlmSidebarService {
 function originalTarget(event: Event): EventTarget | null {
   return event.composedPath?.()[0] ?? event.target;
 }
-
-/** Input types that do not take text, so they have no use for Ctrl/Cmd+B. */
-const NON_TEXT_INPUT_TYPES = new Set([
-  'button',
-  'checkbox',
-  'color',
-  'file',
-  'hidden',
-  'image',
-  'radio',
-  'range',
-  'reset',
-  'submit',
-]);
 
 /** The element itself, or its nearest HTML ancestor for e.g. an svg, which has no `isContentEditable`. */
 function nearestHtmlElement(target: EventTarget | null): HTMLElement | null {

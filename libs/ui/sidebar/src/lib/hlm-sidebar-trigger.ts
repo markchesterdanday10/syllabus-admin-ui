@@ -19,10 +19,7 @@ import { HlmSidebarService } from './hlm-sidebar.service';
     'data-sidebar': 'trigger',
     '(click)': '_onClick()',
   },
-  template: `
-    <ng-icon name="lucidePanelLeft" />
-    <span class="sr-only">{{ srOnlyText() }}</span>
-  `,
+  templateUrl: './hlm-sidebar-trigger.html',
 })
 export class HlmSidebarTrigger {
   private readonly _sidebarService = inject(HlmSidebarService);
