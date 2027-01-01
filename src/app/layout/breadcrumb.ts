@@ -18,7 +18,7 @@ interface Crumb {
   template: `
     @if (crumbs(); as crumbs) {
       <nav hlmBreadcrumb aria-label="Breadcrumb">
-        <ol hlmBreadcrumbList>
+        <ol hlmBreadcrumbList class="text-sm">
           @for (parent of crumbs.parents; track parent.path) {
             <!-- A phone only has room for the page above this one. -->
             @let hidden = $last ? '' : 'max-sm:hidden';

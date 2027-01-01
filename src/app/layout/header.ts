@@ -39,6 +39,7 @@ import { NotificationsMenu } from './notifications-menu';
       <div hlmInputGroup class="max-sm:hidden sm:w-58">
         <input
           hlmInputGroupInput
+          class="md:text-sm"
           type="search"
           autocomplete="off"
           aria-label="Search the app"

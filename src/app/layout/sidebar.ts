@@ -84,7 +84,7 @@ import { UserMenu } from './user-menu';
                          drop the fill, so they get a border. -->
                       <a
                         hlmSidebarMenuButton
-                        class="aria-[current=page]:bg-sidebar-primary aria-[current=page]:text-sidebar-primary-foreground aria-[current=page]:font-medium pointer-coarse:min-h-11 forced-colors:aria-[current=page]:border-2"
+                        class="text-sm aria-[current=page]:bg-sidebar-primary aria-[current=page]:text-sidebar-primary-foreground aria-[current=page]:font-medium pointer-coarse:min-h-11 forced-colors:aria-[current=page]:border-2"
                         routerLinkActive="active"
                         ariaCurrentWhenActive="page"
                         [routerLink]="item.path"
