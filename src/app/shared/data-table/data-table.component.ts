@@ -20,6 +20,7 @@ import { HlmButton } from '@spartan-ng/helm/button';
 import { HlmProgressImports } from '@spartan-ng/helm/progress';
 import { HlmTableImports } from '@spartan-ng/helm/table';
 import { Page } from '../../core/models';
+import { handedOver } from '../handed-over';
 import { TableConfig, TableQuery } from '../interface/table.interface';
 import { LoadStateComponent } from '../load-state/load-state.component';
 import { SORT_ICONS } from './data-table.constant';
@@ -82,6 +83,7 @@ export class DataTableComponent<T> {
 
   /** Drops the answer to an earlier query, however late it arrives. */
   protected readonly list = resource({
+    id: handedOver('table-rows'),
     params: () => ({ query: this.query(), load: this.load(), reloads: this.reloads() }),
     loader: async ({ params: { query, load } }): Promise<Loaded<T>> => ({
       ...(await load(query)),

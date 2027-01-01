@@ -1,7 +1,9 @@
 import { CdkMenu } from '@angular/cdk/menu';
 import {
+  ApplicationRef,
   Component,
   DOCUMENT,
+  afterNextRender,
   afterRenderEffect,
   computed,
   inject,
@@ -71,8 +73,10 @@ export class NotificationsMenuComponent {
     merge(pageChanges, returnsToTab)
       .pipe(takeUntilDestroyed())
       .subscribe(() => void this.load());
-    // The navigation that opened the first page has already ended.
-    void this.load();
+    // The navigation that opened the first page has already ended. Only in the browser, and after the
+    // rest of the page: until the app is idle, Angular holds back the clicks made before it started.
+    const app = inject(ApplicationRef);
+    afterNextRender(() => void app.whenStable().then(() => this.load()));
     afterRenderEffect(() => {
       this.notifications();
       this.keepFocusInMenu();

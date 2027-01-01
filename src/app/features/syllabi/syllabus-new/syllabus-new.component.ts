@@ -1,4 +1,5 @@
 import { Component, inject, input, resource } from '@angular/core';
+import { handedOver } from '../../../shared/handed-over';
 import { LoadStateComponent } from '../../../shared/load-state/load-state.component';
 import { PageHeaderComponent } from '../../../shared/page-header/page-header.component';
 import { SchoolYearsService } from '../../school-years/school-years.service';
@@ -18,6 +19,7 @@ export class SyllabusNewComponent {
   readonly areaPath = input.required<string>();
 
   protected readonly options = resource({
+    id: handedOver('syllabus-options'),
     loader: async () => {
       const [subjects, schoolYears] = await Promise.all([
         this.subjects.listAll(),

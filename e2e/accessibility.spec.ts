@@ -112,9 +112,12 @@ test('hidden sidebar stays hidden on reload', async ({ page }) => {
   await expect(sidebar).not.toBeInViewport();
   await expectNoViolations(page);
 
+  // The page comes from the server before the app can hear a key. It loads these once it can.
+  const appIsReady = page.waitForResponse('**/api/notifications');
   await page.reload();
   await expectHeading(page, 'Subjects');
   await expect(sidebar).not.toBeInViewport();
+  await appIsReady;
   await page.keyboard.press('Control+b');
   await expect(sidebar).toBeInViewport();
 });

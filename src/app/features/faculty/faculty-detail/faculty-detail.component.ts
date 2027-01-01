@@ -8,6 +8,7 @@ import { DataTableComponent } from '../../../shared/data-table/data-table.compon
 import { TableCellDirective } from '../../../shared/data-table/table-cell.directive';
 import { DetailListDirective } from '../../../shared/detail-list/detail-list.directive';
 import { formatDate } from '../../../shared/format';
+import { handedOver } from '../../../shared/handed-over';
 import { TableConfig, TableQuery } from '../../../shared/interface/table.interface';
 import { LoadStateComponent } from '../../../shared/load-state/load-state.component';
 import { PageHeaderComponent } from '../../../shared/page-header/page-header.component';
@@ -43,6 +44,7 @@ export class FacultyDetailComponent {
 
   protected readonly isAdmin = computed(() => this.auth.user()?.role === 'administrator');
   protected readonly person = resource({
+    id: handedOver('faculty'),
     params: () => this.id(),
     loader: ({ params: id }) => this.faculty.get(id),
   });

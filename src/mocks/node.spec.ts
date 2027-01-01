@@ -1,8 +1,8 @@
 import { Session } from '../app/core/models';
+import { SESSION_COOKIE } from '../app/shared/constant/session.constant';
 import { startServerMockApi } from './node';
 import { setLatency } from './route';
 import { SEED_IDS } from './seed';
-import { SESSION_COOKIE } from './session';
 
 const SESSION_URL = 'http://localhost:4200/api/auth/session';
 

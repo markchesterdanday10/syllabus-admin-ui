@@ -39,6 +39,8 @@ describe('NotificationsMenuComponent', () => {
     // As in the app, where the header appears after the first navigation.
     await TestBed.inject(Router).navigateByUrl('/first');
     fixture = TestBed.createComponent(NotificationsMenuComponent);
+    // It waits for the rest of the page first.
+    await vi.waitFor(() => expect(service.list).toHaveBeenCalled());
     await fixture.whenStable();
   }
 

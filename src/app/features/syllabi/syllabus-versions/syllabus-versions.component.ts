@@ -1,6 +1,7 @@
 import { Component, computed, inject, input, resource } from '@angular/core';
 import { DetailListDirective } from '../../../shared/detail-list/detail-list.directive';
 import { formatDate } from '../../../shared/format';
+import { handedOver } from '../../../shared/handed-over';
 import { LoadStateComponent } from '../../../shared/load-state/load-state.component';
 import { StatusChipComponent } from '../../../shared/status-chip/status-chip.component';
 import { SyllabiService } from '../syllabi.service';
@@ -20,6 +21,7 @@ export class SyllabusVersionsComponent {
   protected readonly formatDate = formatDate;
 
   protected readonly versions = resource({
+    id: handedOver('syllabus-versions'),
     params: () => this.syllabusId(),
     loader: ({ params: id }) => this.syllabi.listVersions(id),
   });

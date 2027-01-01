@@ -8,6 +8,7 @@ import { ConfirmService } from '../../../shared/confirm-dialog/confirm.service';
 import { DataTableComponent } from '../../../shared/data-table/data-table.component';
 import { TableCellDirective } from '../../../shared/data-table/table-cell.directive';
 import { DetailListDirective } from '../../../shared/detail-list/detail-list.directive';
+import { handedOver } from '../../../shared/handed-over';
 import { TableConfig, TableQuery } from '../../../shared/interface/table.interface';
 import { LoadStateComponent } from '../../../shared/load-state/load-state.component';
 import { PageHeaderComponent } from '../../../shared/page-header/page-header.component';
@@ -43,6 +44,7 @@ export class SubjectDetailComponent {
 
   protected readonly isAdmin = computed(() => this.auth.user()?.role === 'administrator');
   protected readonly subject = resource({
+    id: handedOver('subject'),
     params: () => this.id(),
     loader: ({ params: id }) => this.subjects.get(id),
   });
