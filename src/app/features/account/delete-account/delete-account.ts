@@ -12,23 +12,7 @@ import { AccountService } from '../account.service';
   host: { class: 'mt-8 block border-t' },
   imports: [FormField, HlmButton, PasswordField],
   selector: 'app-delete-account',
-  template: `
-    <h2 class="mt-8 mb-3 text-base font-semibold">Delete account</h2>
-    <p>Your syllabi and comments are kept. You will not be able to log in again.</p>
-    <form class="mt-4 flex flex-col gap-4" novalidate (submit)="submit($event)">
-      <!-- Tells password managers whose password this is. -->
-      <input hidden readonly autocomplete="username" [value]="email()" />
-
-      <app-password-field
-        label="Password to delete account"
-        autocomplete="current-password"
-        [formField]="form.currentPassword"
-      />
-
-      <!-- The dialog shows the progress. -->
-      <button hlmBtn class="self-start" variant="outline" type="submit">Delete account</button>
-    </form>
-  `,
+  templateUrl: './delete-account.html',
 })
 export class DeleteAccount {
   private readonly account = inject(AccountService);
