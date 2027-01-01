@@ -12,9 +12,9 @@ import { submitForm } from '../../../shared/forms/submit-form';
 @Component({
   imports: [FormField, HlmFieldImports, HlmInput, RouterLink, SubmitButton],
   selector: 'app-forgot-password',
-  templateUrl: './forgot-password.html',
+  templateUrl: './forgot-password.component.html',
 })
-export class ForgotPassword {
+export class ForgotPasswordComponent {
   private readonly auth = inject(AuthService);
   private readonly notify = inject(NotifyService);
 

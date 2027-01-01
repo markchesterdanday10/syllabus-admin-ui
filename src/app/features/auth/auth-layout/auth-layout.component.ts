@@ -8,6 +8,6 @@ import { ThemeMenu } from '../../../shared/theme-menu/theme-menu';
   host: { class: 'flex min-h-dvh flex-col' },
   imports: [HlmCardImports, NgOptimizedImage, RouterOutlet, ThemeMenu],
   selector: 'app-auth-layout',
-  templateUrl: './auth-layout.html',
+  templateUrl: './auth-layout.component.html',
 })
-export class AuthLayout {}
+export class AuthLayoutComponent {}

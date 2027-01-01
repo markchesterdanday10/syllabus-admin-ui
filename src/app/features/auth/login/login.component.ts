@@ -17,9 +17,9 @@ import { PasswordField } from '../../../shared/password-field/password-field';
 @Component({
   imports: [FormField, HlmFieldImports, HlmInput, PasswordField, RouterLink, SubmitButton],
   selector: 'app-login',
-  templateUrl: './login.html',
+  templateUrl: './login.component.html',
 })
-export class Login {
+export class LoginComponent {
   private readonly auth = inject(AuthService);
   private readonly notify = inject(NotifyService);
   private readonly router = inject(Router);

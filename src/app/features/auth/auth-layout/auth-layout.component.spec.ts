@@ -1,11 +1,11 @@
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import { AuthLayout } from './auth-layout';
+import { AuthLayoutComponent } from './auth-layout.component';
 
-describe('AuthLayout', () => {
+describe('AuthLayoutComponent', () => {
   it('shows the app name, a decorative logo and the theme menu around the page', async () => {
     TestBed.configureTestingModule({ providers: [provideRouter([])] });
-    const fixture = TestBed.createComponent(AuthLayout);
+    const fixture = TestBed.createComponent(AuthLayoutComponent);
     await fixture.whenStable();
     const element = fixture.nativeElement as HTMLElement;
 

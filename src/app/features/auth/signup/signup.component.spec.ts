@@ -1,17 +1,17 @@
 import { TestBed } from '@angular/core/testing';
 import { Router } from '@angular/router';
 import { FormPage, apiFailure, openFormPage } from '../../../shared/forms/testing';
-import { Signup } from './signup';
+import { SignupComponent } from './signup.component';
 
-describe('Signup', () => {
+describe('SignupComponent', () => {
   const signup = vi.fn();
   const apiError = vi.fn();
-  let page: FormPage<Signup>;
+  let page: FormPage<SignupComponent>;
 
   beforeEach(() => {
     vi.resetAllMocks();
     signup.mockResolvedValue({ role: 'faculty' });
-    page = openFormPage(Signup, { signup }, { apiError });
+    page = openFormPage(SignupComponent, { signup }, { apiError });
   });
 
   async function fillIn(): Promise<void> {
