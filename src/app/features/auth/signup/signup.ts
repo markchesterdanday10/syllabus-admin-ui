@@ -14,7 +14,7 @@ import {
   requiredEmail,
   requiredText,
 } from '../../../shared/forms/rules';
-import { SubmitButton } from '../../../shared/forms/submit-button';
+import { SubmitButton } from '../../../shared/forms/submit-button/submit-button';
 import { submitForm } from '../../../shared/forms/submit-form';
 import { PasswordField } from '../../../shared/password-field/password-field';
 import { SelectField } from '../../../shared/select-field/select-field';

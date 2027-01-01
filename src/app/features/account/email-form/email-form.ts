@@ -4,7 +4,7 @@ import { HlmFieldImports } from '@spartan-ng/helm/field';
 import { HlmInput } from '@spartan-ng/helm/input';
 import { NotifyService } from '../../../core/notify/notify.service';
 import { requiredEmail } from '../../../shared/forms/rules';
-import { SubmitButton } from '../../../shared/forms/submit-button';
+import { SubmitButton } from '../../../shared/forms/submit-button/submit-button';
 import { PasswordField } from '../../../shared/password-field/password-field';
 import { AccountService } from '../account.service';
 import { submitAndEmpty } from '../submit-and-empty';
