@@ -11,7 +11,8 @@ import {
 import { HlmSheetImports } from '@spartan-ng/helm/sheet';
 import { classes, hlm } from '@spartan-ng/helm/utils';
 import type { ClassValue } from 'cn';
-import { HlmSidebarService, type SidebarVariant } from './hlm-sidebar.service';
+import { HlmSidebarService } from './hlm-sidebar.service';
+import type { SidebarVariant } from './hlm-sidebar.service.type';
 import { injectHlmSidebarConfig } from './hlm-sidebar.token';
 
 @Component({
@@ -26,57 +27,7 @@ import { injectHlmSidebarConfig } from './hlm-sidebar.token';
     '[attr.data-variant]': '_dataVariant()',
     '[attr.data-side]': '_dataSide()',
   },
-  template: `
-    <ng-template #contentContainer>
-      <ng-content />
-    </ng-template>
-
-    @if (collapsible() === 'none') {
-      <ng-container *ngTemplateOutlet="contentContainer"></ng-container>
-    } @else if (_sidebarService.isMobile()) {
-      <hlm-sheet
-        [side]="side()"
-        [state]="_sidebarService.openMobile() ? 'open' : 'closed'"
-        (stateChanged)="_sidebarService.setOpenMobile($event === 'open')"
-        (closed)="mobileClosed.emit()"
-      >
-        <!-- The widths with a side are ours. Without them, those of the sheet win. -->
-        <hlm-sheet-content
-          *hlmSheetPortal="let ctx"
-          data-slot="sidebar"
-          data-sidebar="sidebar"
-          data-mobile="true"
-          class="bg-sidebar text-sidebar-foreground h-svh data-[side=left]:w-(--sidebar-width) data-[side=right]:w-(--sidebar-width) p-0 [&>button]:hidden"
-          [style.--sidebar-width]="sidebarWidthMobile()"
-        >
-          <hlm-sheet-header class="sr-only">
-            <h2 hlmSheetTitle>{{ srOnlySheetTitle() }}</h2>
-            <p hlmSheetDescription>{{ srOnlySheetDescription() }}</p>
-          </hlm-sheet-header>
-          <div class="flex h-full w-full flex-col">
-            <ng-container *ngTemplateOutlet="contentContainer" />
-          </div>
-        </hlm-sheet-content>
-      </hlm-sheet>
-    } @else {
-      <!-- Sidebar gap on desktop -->
-      <div data-slot="sidebar-gap" [class]="_sidebarGapComputedClass()"></div>
-      <div
-        data-slot="sidebar-container"
-        [attr.data-side]="_dataSide()"
-        [attr.inert]="_isOffscreen() ? '' : null"
-        [class]="_sidebarContainerComputedClass()"
-      >
-        <div
-          data-sidebar="sidebar"
-          data-slot="sidebar-inner"
-          class="bg-sidebar group-data-[variant=floating]:ring-sidebar-border group-data-[variant=floating]:rounded-lg group-data-[variant=floating]:shadow-sm group-data-[variant=floating]:ring-1 flex size-full flex-col"
-        >
-          <ng-container *ngTemplateOutlet="contentContainer" />
-        </div>
-      </div>
-    }
-  `,
+  templateUrl: './hlm-sidebar.html',
 })
 export class HlmSidebar {
   protected readonly _sidebarService = inject(HlmSidebarService);
