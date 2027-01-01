@@ -1,8 +1,10 @@
 import { HttpClient } from '@angular/common/http';
-import { Service, inject, signal } from '@angular/core';
+import { REQUEST, Service, TransferState, inject, signal } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 import { environment } from '../../../environments/environment';
+import { SESSION_COOKIE } from '../../shared/constant/session.constant';
 import { toApiError } from '../http/api-error';
+import { readCookie } from '../http/cookies';
 import {
   ForgotPasswordRequest,
   LoginRequest,
@@ -12,12 +14,16 @@ import {
   User,
 } from '../models';
 import { NotifyService } from '../notify/notify.service';
+import { SESSION_STATE } from './auth.service.constant';
 
 /** Who is signed in. The session itself is an httpOnly cookie that scripts cannot read. */
 @Service()
 export class AuthService {
   private readonly http = inject(HttpClient);
   private readonly notify = inject(NotifyService);
+  /** The visitor's request while the server renders a page. Null in the browser. */
+  private readonly request = inject(REQUEST);
+  private readonly transferState = inject(TransferState);
   private readonly baseUrl = `${environment.apiUrl}/auth`;
   private readonly userState = signal<User | null>(null);
   private sessionLoad: Promise<void> | null = null;
@@ -75,14 +81,35 @@ export class AuthService {
   }
 
   private async fetchSession(): Promise<void> {
+    if (this.transferState.hasKey(SESSION_STATE)) {
+      this.userState.set(this.transferState.get(SESSION_STATE, null));
+      // Nobody should find the user here after they log out.
+      this.transferState.remove(SESSION_STATE);
+      return;
+    }
+    // Only the server can see that there is no session without asking the API.
+    if (this.request && !readCookie(this.request.headers.get('cookie'), SESSION_COOKIE)) {
+      this.handOver(null);
+      return;
+    }
     try {
-      this.startSession(await firstValueFrom(this.http.get<Session>(`${this.baseUrl}/session`)));
+      const session = await firstValueFrom(this.http.get<Session>(`${this.baseUrl}/session`));
+      this.handOver(this.startSession(session));
     } catch (error) {
-      if (toApiError(error).code !== 'unauthenticated') {
+      if (toApiError(error).code === 'unauthenticated') {
+        this.handOver(null);
+      } else {
         this.notify.apiError(error);
         // Not an answer about the session, so ask again on the next navigation.
         this.sessionLoad = null;
       }
+    }
+  }
+
+  /** Saves the browser from asking again. */
+  private handOver(user: User | null): void {
+    if (this.request) {
+      this.transferState.set(SESSION_STATE, user);
     }
   }
 

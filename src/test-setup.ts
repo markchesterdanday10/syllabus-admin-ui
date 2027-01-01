@@ -7,3 +7,6 @@ globalThis.ResizeObserver ??= class implements ResizeObserver {
   readonly unobserve = () => undefined;
   readonly disconnect = () => undefined;
 };
+
+// As in index.html. jsdom cannot send a form, and reports an error when it is asked to.
+addEventListener('submit', (event) => event.preventDefault(), { capture: true });

@@ -77,8 +77,7 @@ export class SchoolYearFormComponent {
     return `SY ${startDate.slice(0, 4)}-${endDate.slice(0, 4)}`;
   });
 
-  protected async submit(event: Event): Promise<void> {
-    event.preventDefault();
+  protected async submit(): Promise<void> {
     await submitForm(
       this.form,
       () => this.save(),

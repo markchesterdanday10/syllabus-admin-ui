@@ -50,8 +50,7 @@ export class LoginComponent {
     computation: () => null,
   });
 
-  protected async submit(event: Event): Promise<void> {
-    event.preventDefault();
+  protected async submit(): Promise<void> {
     await submitForm(
       this.form,
       async () => {

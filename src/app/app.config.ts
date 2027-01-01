@@ -5,6 +5,7 @@ import {
   provideAppInitializer,
   provideBrowserGlobalErrorListeners,
 } from '@angular/core';
+import { provideClientHydration } from '@angular/platform-browser';
 import { TitleStrategy, provideRouter, withComponentInputBinding } from '@angular/router';
 import { routes } from './app.routes';
 import { AppTitleStrategy } from './app.title-strategy';
@@ -15,6 +16,7 @@ export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
     provideHttpClient(withInterceptors([sessionExpiredInterceptor])),
+    provideClientHydration(),
     provideRouter(routes, withComponentInputBinding()),
     { provide: TitleStrategy, useExisting: AppTitleStrategy },
     provideAppInitializer(() => {

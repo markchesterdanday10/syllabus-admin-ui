@@ -62,8 +62,7 @@ export class FacultyFormComponent {
     { name: 'faculty' },
   );
 
-  protected async submit(event: Event): Promise<void> {
-    event.preventDefault();
+  protected async submit(): Promise<void> {
     if (this.form().valid() && !(await this.confirmOwnRole())) {
       return;
     }
