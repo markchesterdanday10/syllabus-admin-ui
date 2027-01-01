@@ -1,10 +1,9 @@
 import { HttpParams } from '@angular/common/http';
 import { ParamMap, Params } from '@angular/router';
 import { SortDirection } from '../../core/models';
+import { MAX_PAGE_SIZE } from '../constant/page-size.constant';
 import { TableConfig, TableQuery } from '../interface/table.interface';
-
-export const MAX_PAGE_SIZE = 100;
-const DEFAULT_PAGE_SIZE = 10;
+import { DEFAULT_PAGE_SIZE } from './table-params.constant';
 
 /** The query for the API. */
 export function toHttpParams(query: TableQuery): HttpParams {
