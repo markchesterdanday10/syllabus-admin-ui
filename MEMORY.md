@@ -15,7 +15,7 @@ For AI assistants. Holds only what the code does not make obvious. Not repeated 
 - Signup is open to anyone and always creates a faculty account. To be revisited.
 - Login is an httpOnly cookie plus an XSRF token. Never keep anything sensitive in localStorage.
 - State is signals in services and components. No NgRx.
-- The UI is spartan/ui: `mira` style, neutral greys with the app's blue, Lucide icons, Open Sans. Do not add Angular Material again; `@angular/cdk` stays, because spartan needs it. The frame around the signed-in pages copies its block `sidebar-sticky-header`.
+- The UI is spartan/ui: `mira` style, neutral greys with the app's blue, Lucide icons, and Geist, the font of spartan's own site. Do not add Angular Material again; `@angular/cdk` stays, because spartan needs it. The frame around the signed-in pages copies its block `sidebar-sticky-header`.
 - The breadcrumb in the header is the way back. Pages have no back link above their title.
 - Borders of fields stay as faint as spartan has them (1.26:1), although WCAG AA asks for 3:1.
 - `src/app/core/models/` is the source of truth for data shapes; `docs/openapi.yaml` and `src/mocks/` must match it. Change all three together.

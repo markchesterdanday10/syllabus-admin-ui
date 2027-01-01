@@ -84,7 +84,7 @@ export class BarChart {
     const bars = this.bars();
     const text = this.color('--muted-foreground');
     const line = this.color('--border');
-    const font = { family: "'Open Sans', sans-serif", size: 12 };
+    const font = { family: "'Geist', sans-serif", size: 12 };
     return {
       type: 'bar',
       data: {

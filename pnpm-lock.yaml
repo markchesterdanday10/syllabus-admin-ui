@@ -214,9 +214,9 @@ importers:
       '@angular/router':
         specifier: ^22.1.0
         version: 22.3.3(@angular/common@22.3.3(@angular/core@22.3.3(@angular/compiler@22.3.3)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.3(@angular/compiler@22.3.3)(rxjs@7.8.2))(@angular/platform-browser@22.3.3(@angular/common@22.3.3(@angular/core@22.3.3(@angular/compiler@22.3.3)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.3(@angular/compiler@22.3.3)(rxjs@7.8.2)))(rxjs@7.8.2)
-      '@fontsource-variable/open-sans':
-        specifier: ^6.0.1
-        version: 6.0.1
+      '@fontsource-variable/geist':
+        specifier: ^6.0.2
+        version: 6.0.2
       '@ng-icons/core':
         specifier: ^32.5.0
         version: 32.5.0(@angular/common@22.3.3(@angular/core@22.3.3(@angular/compiler@22.3.3)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.3(@angular/compiler@22.3.3)(rxjs@7.8.2))(rxjs@7.8.2)
@@ -1429,8 +1429,8 @@ packages:
       '@noble/hashes':
         optional: true
 
-  '@fontsource-variable/open-sans@6.0.1':
-    resolution: {integrity: sha512-/460Wy3IsJn72DwYyDsS1hIJcY/AGMl9cen26JfbKZJ7R81rnK9V6ub6ebLcwGmjy6K+G6+ITfXeuGwlY+cnDQ==}
+  '@fontsource-variable/geist@6.0.2':
+    resolution: {integrity: sha512-3yIXCMJPy8zaLUpfw8CryHR5iM+QsVJ56BkYwpU603p3d/9m8IigayEo14uWswYzgs13+pZ3Z22BHyWCj/AdXA==}
 
   '@harperfast/extended-iterable@1.0.5':
     resolution: {integrity: sha512-4ScXlphaKEa49RpHmqwATq9QI9aUTdWVYDlJkzxhsD7ShJP+pHCYLznMO9n/wREY8jPjRZ59wLJY6HM5yB5Gkw==}
@@ -6016,7 +6016,7 @@ snapshots:
 
   '@exodus/bytes@1.16.0': {}
 
-  '@fontsource-variable/open-sans@6.0.1': {}
+  '@fontsource-variable/geist@6.0.2': {}
 
   '@harperfast/extended-iterable@1.0.5':
     optional: true
