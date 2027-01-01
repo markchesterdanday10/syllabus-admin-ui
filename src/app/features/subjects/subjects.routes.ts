@@ -21,6 +21,7 @@ export const SUBJECT_ROUTES: Routes = [
   {
     path: ':id/edit',
     title: 'Edit subject',
+    data: { parentTitle: 'Subject' },
     canActivate: [roleGuard(['administrator'])],
     loadComponent: () => import('./subject-edit/subject-edit').then((m) => m.SubjectEdit),
   },

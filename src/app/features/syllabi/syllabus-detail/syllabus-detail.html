@@ -1,8 +1,4 @@
-<app-page-header
-  [heading]="loaded()?.title ?? 'Syllabus'"
-  [backLink]="areaPath()"
-  [backLabel]="areaName()"
->
+<app-page-header [heading]="loaded()?.title ?? 'Syllabus'">
   @if (loaded(); as syllabus) {
     @if (isReviewer()) {
       <app-status-menu [syllabus]="syllabus" (saved)="show($event)" />

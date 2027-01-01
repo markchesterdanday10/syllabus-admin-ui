@@ -6,7 +6,7 @@ import { SubjectForm } from '../subject-form/subject-form';
   imports: [PageHeader, SubjectForm],
   selector: 'app-subject-new',
   template: `
-    <app-page-header heading="Add subject" backLink="/subjects" backLabel="Subjects" />
+    <app-page-header heading="Add subject" />
     <app-subject-form />
   `,
 })

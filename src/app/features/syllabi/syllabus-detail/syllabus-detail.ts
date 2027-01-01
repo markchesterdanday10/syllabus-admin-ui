@@ -41,11 +41,10 @@ export class SyllabusDetail {
   private readonly router = inject(Router);
   private readonly syllabi = inject(SyllabiService);
 
-  /** From the route, like the two below. */
+  /** From the route, like the one below. */
   readonly id = input.required<string>();
   /** The list this page was opened from: every syllabus, or the user's own. */
   readonly areaPath = input.required<string>();
-  readonly areaName = input.required<string>();
 
   protected readonly departmentLabels = DEPARTMENT_LABELS;
   protected readonly formatDateTime = formatDateTime;

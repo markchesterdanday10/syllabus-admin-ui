@@ -59,12 +59,12 @@ describe('SyllabusDetail', () => {
           [
             {
               path: 'syllabi/:id',
-              data: { areaPath: '/syllabi', areaName: 'Syllabi' },
+              data: { areaPath: '/syllabi' },
               component: SyllabusDetail,
             },
             {
               path: 'my-files/:id',
-              data: { areaPath: '/my-files', areaName: 'My files' },
+              data: { areaPath: '/my-files' },
               component: SyllabusDetail,
             },
             { path: '**', component: AnyPage },
@@ -91,7 +91,7 @@ describe('SyllabusDetail', () => {
   const page = () => harness.fixture.nativeElement as HTMLElement;
   const heading = () => page().querySelector('h1')?.textContent;
   const currentUrl = () => TestBed.inject(Router).url;
-  /** The links and buttons around the heading, starting with the link back. */
+  /** The links and buttons beside the heading. */
   const actions = () => [...page().querySelectorAll('app-page-header :is(a, button)')].map(nameOf);
 
   /** What is listed under a term, one entry for each line. */
@@ -199,24 +199,22 @@ describe('SyllabusDetail', () => {
 
   describe('links and actions', () => {
     it.each([
-      ['an administrator', administrator, '/syllabi', 'Syllabi', true, true],
-      ['an administrator', administrator, '/my-files', 'My files', true, true],
-      ['a chair', chair, '/syllabi', 'Syllabi', true, false],
-      ['a chair', chair, '/my-files', 'My files', true, false],
-      ['a chair who is the author', { ...chair, id: 'u3' }, '/syllabi', 'Syllabi', true, true],
-      ['a chair who is the author', { ...chair, id: 'u3' }, '/my-files', 'My files', true, true],
-      ['the author, in faculty,', author, '/my-files', 'My files', false, true],
-    ])('shows %s in %3$s what they may use', async (_who, user, area, name, reviews, edits) => {
+      ['an administrator', administrator, '/syllabi', true, true],
+      ['an administrator', administrator, '/my-files', true, true],
+      ['a chair', chair, '/syllabi', true, false],
+      ['a chair', chair, '/my-files', true, false],
+      ['a chair who is the author', { ...chair, id: 'u3' }, '/syllabi', true, true],
+      ['a chair who is the author', { ...chair, id: 'u3' }, '/my-files', true, true],
+      ['the author, in faculty,', author, '/my-files', false, true],
+    ])('shows %s in %3$s what they may use', async (_who, user, area, reviews, edits) => {
       await open(user, `${area}/x1`);
 
-      expect(page().querySelector('app-page-header a')?.getAttribute('href')).toBe(area);
       const links = [...page().querySelectorAll('dl a')].map((link) => link.getAttribute('href'));
       expect(links).toEqual(reviews ? ['/faculty/u3', '/subjects/s1'] : []);
       expect(page().querySelector('a[href$="/edit"]')?.getAttribute('href')).toBe(
         edits ? `${area}/x1/edit` : undefined,
       );
       expect(actions()).toEqual([
-        name,
         ...(reviews ? ['Set status'] : []),
         ...(edits ? ['Edit', 'Delete'] : []),
       ]);
@@ -398,7 +396,7 @@ describe('SyllabusDetail', () => {
       expect(page().querySelector('[role=alert]')?.textContent).toContain(message);
       expect(heading()).toBe('Syllabus');
       expect(page().querySelector('dl, section')).toBeNull();
-      expect(actions()).toEqual(['My files']);
+      expect(actions()).toEqual([]);
     });
 
     it('loads again after a failure', async () => {

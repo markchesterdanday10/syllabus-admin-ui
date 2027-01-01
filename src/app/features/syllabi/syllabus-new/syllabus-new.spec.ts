@@ -9,8 +9,8 @@ import { SyllabiService } from '../syllabi.service';
 import { fileNote, linksNamed } from '../syllabus-form/testing';
 import { SyllabusNew } from './syllabus-new';
 
-const MY_FILES = { areaPath: '/my-files', areaName: 'My files' };
-const SYLLABI = { areaPath: '/syllabi', areaName: 'Syllabi' };
+const MY_FILES = { areaPath: '/my-files' };
+const SYLLABI = { areaPath: '/syllabi' };
 
 describe('SyllabusNew', () => {
   const create = vi.fn();
@@ -90,7 +90,7 @@ describe('SyllabusNew', () => {
     );
   });
 
-  it.each([MY_FILES, SYLLABI])('adds the syllabus and opens it in $areaName', async (area) => {
+  it.each([MY_FILES, SYLLABI])('adds the syllabus and opens it in $areaPath', async (area) => {
     const page = open(area);
     await fillIn(page);
     await page.submit();
@@ -105,11 +105,10 @@ describe('SyllabusNew', () => {
     expect(TestBed.inject(Router).url).toBe(`${area.areaPath}/x9`);
   });
 
-  it.each([MY_FILES, SYLLABI])('goes back to the list of $areaName', async (area) => {
+  it.each([MY_FILES, SYLLABI])('goes back to $areaPath', async (area) => {
     const page = open(area);
     await page.settle();
 
-    expect(linksNamed(page, area.areaName)).toEqual([area.areaPath]);
     expect(linksNamed(page, 'Cancel')).toEqual([area.areaPath]);
   });
 

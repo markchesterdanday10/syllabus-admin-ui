@@ -29,11 +29,7 @@ import { FacultyService } from '../faculty.service';
   ],
   selector: 'app-faculty-detail',
   template: `
-    <app-page-header
-      [heading]="loaded()?.name ?? 'Faculty member'"
-      backLink="/faculty"
-      backLabel="Faculty"
-    >
+    <app-page-header [heading]="loaded()?.name ?? 'Faculty member'">
       @if (isAdmin() && loaded(); as person) {
         <a hlmBtn variant="outline" [routerLink]="['/faculty', person.id, 'edit']">Edit</a>
       }

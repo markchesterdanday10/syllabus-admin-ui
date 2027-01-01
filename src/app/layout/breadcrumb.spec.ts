@@ -18,7 +18,12 @@ describe('Breadcrumb', () => {
             children: [
               { path: '', title: 'Subjects', component: Page },
               { path: ':id', title: 'Subject', component: Page },
-              { path: ':id/edit', title: 'Edit subject', component: Page },
+              {
+                path: ':id/edit',
+                title: 'Edit subject',
+                data: { parentTitle: 'Subject' },
+                component: Page,
+              },
             ],
           },
           { path: 'faculty', component: Page },
@@ -44,7 +49,15 @@ describe('Breadcrumb', () => {
     ['the page of a sidebar link', '/subjects', [], 'Subjects'],
     ['a filtered page', '/subjects?search=web', [], 'Subjects'],
     ['a page below it', '/subjects/1', [['Subjects', '/subjects']], 'Subject'],
-    ['a page further below', '/subjects/1/edit', [['Subjects', '/subjects']], 'Edit subject'],
+    [
+      'a page further below',
+      '/subjects/1/edit?from=list',
+      [
+        ['Subjects', '/subjects'],
+        ['Subject', '/subjects/1'],
+      ],
+      'Edit subject',
+    ],
     ['a page without a title', '/faculty', [], 'Faculty'],
     ['a page that only starts the same', '/faculty-news', [], 'News'],
   ])('shows where %s is', async (_case, url, parents, page) => {

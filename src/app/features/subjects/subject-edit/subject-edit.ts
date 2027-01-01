@@ -8,7 +8,7 @@ import { SubjectsService } from '../subjects.service';
   imports: [LoadState, PageHeader, SubjectForm],
   selector: 'app-subject-edit',
   template: `
-    <app-page-header heading="Edit subject" backLink="/subjects" backLabel="Subjects" />
+    <app-page-header heading="Edit subject" />
     <app-load-state
       [loading]="subject.isLoading()"
       [error]="subject.error()"

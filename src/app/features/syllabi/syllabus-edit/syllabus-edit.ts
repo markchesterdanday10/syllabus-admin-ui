@@ -15,7 +15,7 @@ import { SyllabusForm } from '../syllabus-form/syllabus-form';
   imports: [HlmButton, LoadState, PageHeader, RouterLink, SyllabusForm],
   selector: 'app-syllabus-edit',
   template: `
-    <app-page-header heading="Edit syllabus" [backLink]="syllabusLink()" backLabel="Syllabus" />
+    <app-page-header heading="Edit syllabus" />
     <app-load-state
       [loading]="loaded.isLoading()"
       [error]="loaded.error()"

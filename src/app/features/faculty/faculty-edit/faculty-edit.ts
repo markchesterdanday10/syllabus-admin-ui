@@ -9,7 +9,7 @@ import { FacultyForm } from './faculty-form';
   imports: [DetailList, FacultyForm, LoadState, PageHeader],
   selector: 'app-faculty-edit',
   template: `
-    <app-page-header heading="Edit faculty member" backLink="/faculty" backLabel="Faculty" />
+    <app-page-header heading="Edit faculty member" />
     <app-load-state
       [loading]="person.isLoading()"
       [error]="person.error()"

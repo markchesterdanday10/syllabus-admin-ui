@@ -16,6 +16,7 @@ For AI assistants. Holds only what the code does not make obvious. Not repeated 
 - Login is an httpOnly cookie plus an XSRF token. Never keep anything sensitive in localStorage.
 - State is signals in services and components. No NgRx.
 - The UI is spartan/ui: `mira` style, neutral greys with the app's blue, Lucide icons, Open Sans. Do not add Angular Material again; `@angular/cdk` stays, because spartan needs it. The frame around the signed-in pages copies its block `sidebar-sticky-header`.
+- The breadcrumb in the header is the way back. Pages have no back link above their title.
 - Borders of fields stay as faint as spartan has them (1.26:1), although WCAG AA asks for 3:1.
 - `src/app/core/models/` is the source of truth for data shapes; `docs/openapi.yaml` and `src/mocks/` must match it. Change all three together.
 - Seed data is made up. Never commit real records. The backend's `src/testing/seed.ts` holds the same records: change both together.
@@ -40,10 +41,10 @@ For AI assistants. Holds only what the code does not make obvious. Not repeated 
 
 ## Reuse before writing
 
-- **Examples to copy:** `features/subjects/` for list, detail, form and specs; `features/syllabi/` for one set of pages under two addresses (`areaPath`, `areaName` from route data).
+- **Examples to copy:** `features/subjects/` for list, detail, form and specs; `features/syllabi/` for one set of pages under two addresses (`areaPath` from route data).
 - **Lists:** `shared/data-table`. Its state lives in the URL. `[load]` must be a stable function, and filter options must exist before the table renders.
 - **Forms:** signal forms with `submitForm` (puts API `fieldErrors` on their fields), `rules.ts`, `FormActions`, `PasswordField`, `SelectField`. Copy the markup of a field from `subject-form.html`. A text area needs `field-sizing-fixed`, or it ignores `rows`.
-- **Pages:** `PageHeader` (the only h1), `LoadState`, `ConfirmService`, `NotifyService`, `DetailList`, `Avatar`, `StatusChip`, `format.ts`. Give every route a `title`: the breadcrumb is made of these and `layout/nav-items.ts`.
+- **Pages:** `PageHeader` (the only h1), `LoadState`, `ConfirmService`, `NotifyService`, `DetailList`, `Avatar`, `StatusChip`, `format.ts`. Give every route a `title`, and `parentTitle` when it is two levels below its sidebar link: the breadcrumb shows them.
 - **Charts:** `ChartCard` in `features/dashboard/` shows counts as bars and as a table. Never ship a chart without its table, because the canvas is hidden from screen readers.
 - **Browser tests:** `e2e/fixtures.ts` (`openAs`, `field`, `choose`, `expectMessage`). Add every new page to the list in `e2e/accessibility.spec.ts`.
 - **Specs:** `shared/testing.ts` (`press`, `openDialog`, `chooseMenuItem`: by role and name, never by a library's tags), `shared/forms/testing.ts` (`openFormPage`, `apiFailure`), `layout/test-user.ts`, `features/syllabi/testing.ts`, `mocks/testing.ts`, `stubCanvas` for charts.

@@ -64,7 +64,6 @@ describe('FacultyDetail', () => {
       'Faculty',
       'Jan 1, 2026',
     ]);
-    expect(page().querySelector('app-page-header a')?.getAttribute('href')).toBe('/faculty');
   });
 
   it('shows what the person typed as text', async () => {

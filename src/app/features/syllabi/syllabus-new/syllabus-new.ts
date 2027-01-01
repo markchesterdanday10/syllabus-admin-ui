@@ -9,7 +9,7 @@ import { SyllabusForm } from '../syllabus-form/syllabus-form';
   imports: [LoadState, PageHeader, SyllabusForm],
   selector: 'app-syllabus-new',
   template: `
-    <app-page-header heading="Add syllabus" [backLink]="areaPath()" [backLabel]="areaName()" />
+    <app-page-header heading="Add syllabus" />
     <app-load-state
       [loading]="options.isLoading()"
       [error]="options.error()"
@@ -30,8 +30,6 @@ export class SyllabusNew {
 
   /** From the route. */
   readonly areaPath = input.required<string>();
-  /** From the route. */
-  readonly areaName = input.required<string>();
 
   protected readonly options = resource({
     loader: async () => {
