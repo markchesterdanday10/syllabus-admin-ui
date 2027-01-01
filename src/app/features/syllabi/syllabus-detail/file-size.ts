@@ -1,4 +1,4 @@
-const UNITS = ['byte', 'kilobyte', 'megabyte', 'gigabyte'];
+import { UNITS } from './file-size.constant';
 
 /** "184.3 kB". Units are steps of 1,000, which is what these unit names mean. */
 export function formatFileSize(bytes: number): string {
