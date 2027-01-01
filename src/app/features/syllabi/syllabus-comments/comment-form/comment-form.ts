@@ -2,37 +2,16 @@ import { Component, computed, inject, input, signal } from '@angular/core';
 import { FormField, form, readonly } from '@angular/forms/signals';
 import { HlmFieldImports } from '@spartan-ng/helm/field';
 import { HlmTextarea } from '@spartan-ng/helm/textarea';
-import { NotifyService } from '../../../core/notify/notify.service';
-import { requiredText } from '../../../shared/forms/rules';
-import { SubmitButton } from '../../../shared/forms/submit-button/submit-button';
-import { submitForm } from '../../../shared/forms/submit-form';
-
-const MAX_LENGTH = 2000;
+import { NotifyService } from '../../../../core/notify/notify.service';
+import { requiredText } from '../../../../shared/forms/rules';
+import { SubmitButton } from '../../../../shared/forms/submit-button/submit-button';
+import { submitForm } from '../../../../shared/forms/submit-form';
+import { MAX_LENGTH } from './comment-form.constant';
 
 @Component({
   imports: [FormField, HlmFieldImports, HlmTextarea, SubmitButton],
   selector: 'app-comment-form',
-  template: `
-    <form class="flex flex-col gap-4" novalidate (submit)="submit($event)">
-      <div hlmField>
-        <label hlmFieldLabel for="body">Add a comment</label>
-        <textarea
-          hlmTextarea
-          id="body"
-          rows="3"
-          class="field-sizing-fixed resize-y"
-          [formField]="form.body"
-        ></textarea>
-        @if (!showsError()) {
-          <p hlmFieldDescription>Up to {{ maxLength }} characters</p>
-        }
-        <hlm-field-error>{{ form.body().errors()[0]?.message }}</hlm-field-error>
-      </div>
-      <app-submit-button class="self-start" [pending]="form().submitting()">
-        Post comment
-      </app-submit-button>
-    </form>
-  `,
+  templateUrl: './comment-form.html',
 })
 export class CommentForm {
   private readonly notify = inject(NotifyService);
