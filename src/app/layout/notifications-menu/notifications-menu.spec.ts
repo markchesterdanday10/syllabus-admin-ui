@@ -1,12 +1,12 @@
 import { Component } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { Router, provideRouter } from '@angular/router';
-import { AppNotification } from '../core/models';
-import { NotifyService } from '../core/notify/notify.service';
-import { chooseMenuItem, findMenu, menuItems, nameOf, pressEscape } from '../shared/testing';
+import { AppNotification } from '../../core/models';
+import { NotifyService } from '../../core/notify/notify.service';
+import { chooseMenuItem, findMenu, menuItems, nameOf, pressEscape } from '../../shared/testing';
+import { NotificationsService } from '../notifications.service';
+import { notificationWith } from '../test-notification';
 import { NotificationsMenu } from './notifications-menu';
-import { NotificationsService } from './notifications.service';
-import { notificationWith } from './test-notification';
 
 @Component({ template: '' })
 class Page {}
