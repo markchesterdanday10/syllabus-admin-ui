@@ -10,6 +10,7 @@ import { HlmFieldSet } from './lib/hlm-field-set';
 import { HlmFieldTitle } from './lib/hlm-field-title';
 
 export * from './lib/hlm-field';
+export * from './lib/hlm-field.type';
 export * from './lib/hlm-field-content';
 export * from './lib/hlm-field-description';
 export * from './lib/hlm-field-error';
