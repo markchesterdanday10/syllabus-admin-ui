@@ -2,7 +2,8 @@ import { Component, computed, input } from '@angular/core';
 import { Params, RouterLink } from '@angular/router';
 import { HlmCardImports } from '@spartan-ng/helm/card';
 import { HlmTableImports } from '@spartan-ng/helm/table';
-import { Bar, BarChart } from '../bar-chart/bar-chart';
+import { Bar } from '../../../shared/interface/chart.interface';
+import { BarChart } from '../bar-chart/bar-chart';
 
 export interface ChartRow extends Bar {
   /** Narrows the list at `listPath` down to what was counted. */

@@ -21,19 +21,12 @@ import {
 } from 'chart.js';
 import { map } from 'rxjs';
 import { ThemeService } from '../../../core/theme/theme.service';
+import { Bar } from '../../../shared/interface/chart.interface';
+import { AXIS_HEIGHT, LINE_HEIGHT, ROW_GAP } from './bar-chart.constant';
 import { wrapLabel } from './wrap-label';
 
 // Only what the chart uses, which keeps the rest of Chart.js out of the download.
 Chart.register(BarController, BarElement, CategoryScale, LinearScale, Tooltip);
-
-const LINE_HEIGHT = 14;
-const ROW_GAP = 18;
-const AXIS_HEIGHT = 32;
-
-export interface Bar {
-  label: string;
-  count: number;
-}
 
 /**
  * Horizontal bars, one for each count. Hidden from screen readers and in forced colors, which a
@@ -46,7 +39,7 @@ export interface Bar {
     class: 'relative block min-w-0 forced-colors:hidden',
   },
   selector: 'app-bar-chart',
-  template: `<canvas #canvas></canvas>`,
+  templateUrl: './bar-chart.html',
 })
 export class BarChart {
   private readonly document = inject(DOCUMENT);
