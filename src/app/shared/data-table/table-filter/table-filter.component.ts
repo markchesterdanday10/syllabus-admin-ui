@@ -8,9 +8,9 @@ import { TableFilter } from '../../interface/table.interface';
   host: { class: 'grid min-w-0 grid-cols-1 gap-2' },
   imports: [HlmLabel, HlmSelectImports],
   selector: 'app-table-filter',
-  templateUrl: './table-filter.html',
+  templateUrl: './table-filter.component.html',
 })
-export class TableFilterSelect {
+export class TableFilterComponent {
   private readonly select = viewChild.required(HlmSelect);
 
   readonly filter = input.required<TableFilter>();

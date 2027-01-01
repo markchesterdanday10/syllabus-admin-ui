@@ -6,14 +6,14 @@ import { HlmInput } from '@spartan-ng/helm/input';
 import { HlmTextarea } from '@spartan-ng/helm/textarea';
 import { Subject } from '../../../core/models';
 import { NotifyService } from '../../../core/notify/notify.service';
-import { FormActions } from '../../../shared/forms/form-actions/form-actions';
+import { FormActionsComponent } from '../../../shared/forms/form-actions/form-actions.component';
 import { requiredText } from '../../../shared/forms/rules';
 import { submitForm } from '../../../shared/forms/submit-form';
 import { SubjectsService } from '../subjects.service';
 
 /** Adds a subject, or edits the one it is given. */
 @Component({
-  imports: [FormActions, FormField, HlmFieldImports, HlmInput, HlmTextarea],
+  imports: [FormActionsComponent, FormField, HlmFieldImports, HlmInput, HlmTextarea],
   selector: 'app-subject-form',
   templateUrl: './subject-form.component.html',
 })

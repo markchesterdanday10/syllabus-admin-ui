@@ -3,12 +3,12 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormField, form, required } from '@angular/forms/signals';
 import { submitForm } from '../forms/submit-form';
 import { SelectOption } from '../interface/select-option.interface';
-import { SelectField } from './select-field';
+import { SelectFieldComponent } from './select-field.component';
 
 type Color = 'red' | 'blue';
 
 @Component({
-  imports: [FormField, SelectField],
+  imports: [FormField, SelectFieldComponent],
   selector: 'app-select-host',
   template: `
     <app-select-field label="Color" [options]="options" [formField]="form.color" />
@@ -24,7 +24,7 @@ class SelectHost {
   readonly form = form(this.model, (path) => required(path.color, { message: 'Choose a color.' }));
 }
 
-describe('SelectField', () => {
+describe('SelectFieldComponent', () => {
   let fixture: ComponentFixture<SelectHost>;
   let element: HTMLElement;
 

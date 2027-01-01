@@ -1,9 +1,9 @@
 import { TestBed } from '@angular/core/testing';
-import { Avatar } from './avatar';
+import { AvatarComponent } from './avatar.component';
 
-describe('Avatar', () => {
+describe('AvatarComponent', () => {
   async function render(name: string): Promise<HTMLElement> {
-    const fixture = TestBed.createComponent(Avatar);
+    const fixture = TestBed.createComponent(AvatarComponent);
     fixture.componentRef.setInput('name', name);
     await fixture.whenStable();
     return fixture.nativeElement as HTMLElement;

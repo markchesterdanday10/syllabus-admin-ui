@@ -4,14 +4,14 @@ import { HlmButton } from '@spartan-ng/helm/button';
 import { AuthService } from '../../../core/auth/auth.service';
 import { SCHOOL_YEAR_STATUSES, SchoolYear } from '../../../core/models';
 import { SCHOOL_YEAR_STATUS_LABELS } from '../../../shared/constant/school-year-status.constant';
-import { DataTable } from '../../../shared/data-table/data-table';
+import { DataTableComponent } from '../../../shared/data-table/data-table.component';
 import { TableConfig, TableQuery } from '../../../shared/interface/table.interface';
-import { PageHeader } from '../../../shared/page-header/page-header';
+import { PageHeaderComponent } from '../../../shared/page-header/page-header.component';
 import { SchoolYearsService } from '../school-years.service';
 import { dateFormat } from './school-year-list.constant';
 
 @Component({
-  imports: [DataTable, HlmButton, PageHeader, RouterLink],
+  imports: [DataTableComponent, HlmButton, PageHeaderComponent, RouterLink],
   selector: 'app-school-year-list',
   templateUrl: './school-year-list.component.html',
 })

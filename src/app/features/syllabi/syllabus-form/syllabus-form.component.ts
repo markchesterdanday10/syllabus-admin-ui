@@ -6,17 +6,24 @@ import { HlmInput } from '@spartan-ng/helm/input';
 import { HlmTextarea } from '@spartan-ng/helm/textarea';
 import { SaveSyllabusRequest, SchoolYear, Subject, Syllabus } from '../../../core/models';
 import { NotifyService } from '../../../core/notify/notify.service';
-import { FormActions } from '../../../shared/forms/form-actions/form-actions';
+import { FormActionsComponent } from '../../../shared/forms/form-actions/form-actions.component';
 import { requiredText } from '../../../shared/forms/rules';
 import { submitForm } from '../../../shared/forms/submit-form';
 import { SelectOption } from '../../../shared/interface/select-option.interface';
-import { SelectField } from '../../../shared/select-field/select-field';
+import { SelectFieldComponent } from '../../../shared/select-field/select-field.component';
 import { SyllabiService } from '../syllabi.service';
 
 /** Adds a syllabus, or edits the one it is given. */
 @Component({
   host: { class: 'block' },
-  imports: [FormActions, FormField, HlmFieldImports, HlmInput, HlmTextarea, SelectField],
+  imports: [
+    FormActionsComponent,
+    FormField,
+    HlmFieldImports,
+    HlmInput,
+    HlmTextarea,
+    SelectFieldComponent,
+  ],
   selector: 'app-syllabus-form',
   templateUrl: './syllabus-form.component.html',
 })

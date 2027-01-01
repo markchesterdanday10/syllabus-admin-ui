@@ -3,15 +3,15 @@ import { FormField, form, readonly, required } from '@angular/forms/signals';
 import { NotifyService } from '../../../core/notify/notify.service';
 import { MIN_PASSWORD_LENGTH } from '../../../shared/constant/password.constant';
 import { newPassword, passwordConfirmation } from '../../../shared/forms/rules';
-import { SubmitButton } from '../../../shared/forms/submit-button/submit-button';
-import { PasswordField } from '../../../shared/password-field/password-field';
+import { SubmitButtonComponent } from '../../../shared/forms/submit-button/submit-button.component';
+import { PasswordFieldComponent } from '../../../shared/password-field/password-field.component';
 import { AccountService } from '../account.service';
 import { submitAndEmpty } from '../submit-and-empty';
 import { EMPTY } from './password-form.constant';
 
 @Component({
   host: { class: 'mt-8 block border-t' },
-  imports: [FormField, PasswordField, SubmitButton],
+  imports: [FormField, PasswordFieldComponent, SubmitButtonComponent],
   selector: 'app-password-form',
   templateUrl: './password-form.component.html',
 })

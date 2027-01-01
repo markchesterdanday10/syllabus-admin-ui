@@ -15,9 +15,9 @@ import { loadAll } from '../load-all';
   imports: [HlmButton, HlmSpinner, NgIcon],
   providers: [provideIcons({ lucideDownload })],
   selector: 'app-table-export',
-  templateUrl: './table-export.html',
+  templateUrl: './table-export.component.html',
 })
-export class TableExport<T> {
+export class TableExportComponent<T> {
   private readonly destroyRef = inject(DestroyRef);
   private readonly document = inject(DOCUMENT);
   private readonly notify = inject(NotifyService);

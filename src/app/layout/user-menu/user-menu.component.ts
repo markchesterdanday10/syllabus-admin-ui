@@ -6,12 +6,12 @@ import { HlmDropdownMenuImports } from '@spartan-ng/helm/dropdown-menu';
 import { HlmSidebarMenuButton, HlmSidebarService } from '@spartan-ng/helm/sidebar';
 import { AuthService } from '../../core/auth/auth.service';
 import { ROLE_LABELS, User } from '../../core/models';
-import { Avatar } from '../../shared/avatar/avatar';
+import { AvatarComponent } from '../../shared/avatar/avatar.component';
 import { ConfirmService } from '../../shared/confirm-dialog/confirm.service';
 
 /** The signed-in user, at the bottom of the sidebar. */
 @Component({
-  imports: [Avatar, HlmDropdownMenuImports, HlmSidebarMenuButton, NgIcon, RouterLink],
+  imports: [AvatarComponent, HlmDropdownMenuImports, HlmSidebarMenuButton, NgIcon, RouterLink],
   providers: [provideIcons({ lucideChevronsUpDown, lucideCircleUser, lucideLogOut })],
   selector: 'app-user-menu',
   templateUrl: './user-menu.component.html',

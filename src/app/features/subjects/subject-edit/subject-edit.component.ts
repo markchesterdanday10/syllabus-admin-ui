@@ -1,11 +1,11 @@
 import { Component, inject, input, resource } from '@angular/core';
-import { LoadState } from '../../../shared/load-state/load-state';
-import { PageHeader } from '../../../shared/page-header/page-header';
+import { LoadStateComponent } from '../../../shared/load-state/load-state.component';
+import { PageHeaderComponent } from '../../../shared/page-header/page-header.component';
 import { SubjectFormComponent } from '../subject-form/subject-form.component';
 import { SubjectsService } from '../subjects.service';
 
 @Component({
-  imports: [LoadState, PageHeader, SubjectFormComponent],
+  imports: [LoadStateComponent, PageHeaderComponent, SubjectFormComponent],
   selector: 'app-subject-edit',
   templateUrl: './subject-edit.component.html',
 })

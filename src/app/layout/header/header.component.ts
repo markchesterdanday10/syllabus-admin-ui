@@ -4,7 +4,7 @@ import { lucideSearch } from '@ng-icons/lucide';
 import { HlmInputGroupImports } from '@spartan-ng/helm/input-group';
 import { HlmSeparator } from '@spartan-ng/helm/separator';
 import { HlmSidebarService, HlmSidebarTrigger } from '@spartan-ng/helm/sidebar';
-import { ThemeMenu } from '../../shared/theme-menu/theme-menu';
+import { ThemeMenuComponent } from '../../shared/theme-menu/theme-menu.component';
 import { BreadcrumbComponent } from '../breadcrumb/breadcrumb.component';
 import { LoadingBarComponent } from '../loading-bar/loading-bar.component';
 import { NotificationsMenuComponent } from '../notifications-menu/notifications-menu.component';
@@ -18,7 +18,7 @@ import { NotificationsMenuComponent } from '../notifications-menu/notifications-
     LoadingBarComponent,
     NgIcon,
     NotificationsMenuComponent,
-    ThemeMenu,
+    ThemeMenuComponent,
   ],
   providers: [provideIcons({ lucideSearch })],
   selector: 'app-header',

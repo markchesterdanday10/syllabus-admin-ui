@@ -1,14 +1,14 @@
 import { Component, computed, inject, input, resource } from '@angular/core';
-import { DetailList } from '../../../shared/detail-list/detail-list';
+import { DetailListDirective } from '../../../shared/detail-list/detail-list.directive';
 import { formatDate } from '../../../shared/format';
-import { LoadState } from '../../../shared/load-state/load-state';
-import { StatusChip } from '../../../shared/status-chip/status-chip';
+import { LoadStateComponent } from '../../../shared/load-state/load-state.component';
+import { StatusChipComponent } from '../../../shared/status-chip/status-chip.component';
 import { SyllabiService } from '../syllabi.service';
 
 /** What a syllabus looked like before each edit, newest first. */
 @Component({
   host: { class: 'block max-w-160' },
-  imports: [DetailList, LoadState, StatusChip],
+  imports: [DetailListDirective, LoadStateComponent, StatusChipComponent],
   selector: 'app-syllabus-versions',
   templateUrl: './syllabus-versions.component.html',
 })

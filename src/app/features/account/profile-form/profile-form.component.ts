@@ -4,16 +4,23 @@ import { HlmFieldImports } from '@spartan-ng/helm/field';
 import { HlmInput } from '@spartan-ng/helm/input';
 import { DEPARTMENTS, DEPARTMENT_LABELS, User } from '../../../core/models';
 import { NotifyService } from '../../../core/notify/notify.service';
-import { DetailList } from '../../../shared/detail-list/detail-list';
+import { DetailListDirective } from '../../../shared/detail-list/detail-list.directive';
 import { requiredText } from '../../../shared/forms/rules';
-import { SubmitButton } from '../../../shared/forms/submit-button/submit-button';
+import { SubmitButtonComponent } from '../../../shared/forms/submit-button/submit-button.component';
 import { submitForm } from '../../../shared/forms/submit-form';
-import { SelectField } from '../../../shared/select-field/select-field';
+import { SelectFieldComponent } from '../../../shared/select-field/select-field.component';
 import { AccountService } from '../account.service';
 
 @Component({
   host: { class: 'mt-8 block border-t' },
-  imports: [DetailList, FormField, HlmFieldImports, HlmInput, SelectField, SubmitButton],
+  imports: [
+    DetailListDirective,
+    FormField,
+    HlmFieldImports,
+    HlmInput,
+    SelectFieldComponent,
+    SubmitButtonComponent,
+  ],
   selector: 'app-profile-form',
   templateUrl: './profile-form.component.html',
 })

@@ -14,9 +14,9 @@ import { ConfirmOptions } from '../interface/confirm-options.interface';
   host: { class: 'grid gap-4' },
   imports: [HlmButton, HlmDialogImports, HlmSpinner],
   selector: 'app-confirm-dialog',
-  templateUrl: './confirm-dialog.html',
+  templateUrl: './confirm-dialog.component.html',
 })
-export class ConfirmDialog {
+export class ConfirmDialogComponent {
   private readonly announcer = inject(LiveAnnouncer);
   private readonly dialogRef = inject(BrnDialogRef);
 
@@ -57,7 +57,7 @@ export async function openConfirmDialog(
   options: ConfirmOptions,
 ): Promise<boolean> {
   let outcome: Promise<unknown> | undefined;
-  const dialogRef = injector.get(HlmDialogService).open(ConfirmDialog, {
+  const dialogRef = injector.get(HlmDialogService).open(ConfirmDialogComponent, {
     context: { ...options, action: () => (outcome = options.action()) },
     disableClose: true,
     role: 'alertdialog',

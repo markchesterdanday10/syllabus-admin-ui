@@ -6,8 +6,8 @@ import { Page } from '../../core/models';
 import { FormPage, apiFailure } from '../forms/testing';
 import { TableConfig, TableQuery } from '../interface/table.interface';
 import { findButton, press, textOf } from '../testing';
-import { DataTable } from './data-table';
-import { TableCell } from './table-cell';
+import { DataTableComponent } from './data-table.component';
+import { TableCellDirective } from './table-cell.directive';
 
 interface Row {
   id: number;
@@ -18,7 +18,7 @@ interface Row {
 const load = vi.fn<(query: TableQuery) => Promise<Page<Row>>>();
 
 @Component({
-  imports: [DataTable, TableCell],
+  imports: [DataTableComponent, TableCellDirective],
   selector: 'app-list-page',
   template: `
     <app-data-table
@@ -36,7 +36,7 @@ const load = vi.fn<(query: TableQuery) => Promise<Page<Row>>>();
   `,
 })
 class ListPage {
-  readonly table = viewChild.required<DataTable<Row>>(DataTable);
+  readonly table = viewChild.required<DataTableComponent<Row>>(DataTableComponent);
   readonly searchLabel = signal<string | undefined>('Search subjects');
   readonly load = load;
   readonly config: TableConfig<Row> = {
@@ -74,7 +74,7 @@ const PAGE_SIZE = 'Items per page:';
 /** Generous, because a search waits for a pause and the machine may be busy. */
 const WAIT = { timeout: 10_000 };
 
-describe('DataTable', () => {
+describe('DataTableComponent', () => {
   let app: RouterTestingHarness;
   let fields: FormPage<unknown>;
   let page: ListPage;

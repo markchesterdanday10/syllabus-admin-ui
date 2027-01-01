@@ -1,9 +1,9 @@
 import { Component, computed, inject, linkedSignal } from '@angular/core';
 import { AuthService } from '../../core/auth/auth.service';
 import { ROLE_LABELS, User } from '../../core/models';
-import { Avatar } from '../../shared/avatar/avatar';
+import { AvatarComponent } from '../../shared/avatar/avatar.component';
 import { formatDate } from '../../shared/format';
-import { PageHeader } from '../../shared/page-header/page-header';
+import { PageHeaderComponent } from '../../shared/page-header/page-header.component';
 import { DeleteAccountComponent } from './delete-account/delete-account.component';
 import { EmailFormComponent } from './email-form/email-form.component';
 import { PasswordFormComponent } from './password-form/password-form.component';
@@ -13,10 +13,10 @@ import { ProfileFormComponent } from './profile-form/profile-form.component';
 @Component({
   host: { class: 'block max-w-160' },
   imports: [
-    Avatar,
+    AvatarComponent,
     DeleteAccountComponent,
     EmailFormComponent,
-    PageHeader,
+    PageHeaderComponent,
     PasswordFormComponent,
     ProfileFormComponent,
   ],

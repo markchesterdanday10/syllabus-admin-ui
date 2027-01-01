@@ -4,13 +4,13 @@ import { HlmButton } from '@spartan-ng/helm/button';
 import { SchoolYear } from '../../../core/models';
 import { NotifyService } from '../../../core/notify/notify.service';
 import { ConfirmService } from '../../../shared/confirm-dialog/confirm.service';
-import { LoadState } from '../../../shared/load-state/load-state';
-import { PageHeader } from '../../../shared/page-header/page-header';
+import { LoadStateComponent } from '../../../shared/load-state/load-state.component';
+import { PageHeaderComponent } from '../../../shared/page-header/page-header.component';
 import { SchoolYearFormComponent } from '../school-year-form/school-year-form.component';
 import { SchoolYearsService } from '../school-years.service';
 
 @Component({
-  imports: [HlmButton, LoadState, PageHeader, SchoolYearFormComponent],
+  imports: [HlmButton, LoadStateComponent, PageHeaderComponent, SchoolYearFormComponent],
   selector: 'app-school-year-edit',
   templateUrl: './school-year-edit.component.html',
 })

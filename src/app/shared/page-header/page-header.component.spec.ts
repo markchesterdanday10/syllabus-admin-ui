@@ -1,9 +1,9 @@
 import { Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { PageHeader } from './page-header';
+import { PageHeaderComponent } from './page-header.component';
 
 @Component({
-  imports: [PageHeader],
+  imports: [PageHeaderComponent],
   selector: 'app-header-host',
   template: `
     <app-page-header heading="Edit subject">
@@ -13,7 +13,7 @@ import { PageHeader } from './page-header';
 })
 class HeaderHost {}
 
-describe('PageHeader', () => {
+describe('PageHeaderComponent', () => {
   it('shows the heading and the actions', async () => {
     const fixture = TestBed.createComponent(HeaderHost);
     await fixture.whenStable();

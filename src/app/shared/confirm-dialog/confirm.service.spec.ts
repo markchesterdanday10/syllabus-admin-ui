@@ -17,7 +17,7 @@ describe('ConfirmService', () => {
   let fixture: ComponentFixture<Page>;
 
   // The first load can outlast a test's own waiting time on a busy machine.
-  beforeAll(() => import('./confirm-dialog'), 30_000);
+  beforeAll(() => import('./confirm-dialog.component'), 30_000);
 
   beforeEach(() => {
     notify.apiError.mockReset();

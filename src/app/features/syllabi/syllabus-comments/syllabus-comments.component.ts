@@ -2,14 +2,14 @@ import { Component, computed, inject, input, linkedSignal, resource } from '@ang
 import { DEPARTMENT_LABELS, SyllabusComment } from '../../../core/models';
 import { NotifyService } from '../../../core/notify/notify.service';
 import { formatDateTime } from '../../../shared/format';
-import { LoadState } from '../../../shared/load-state/load-state';
+import { LoadStateComponent } from '../../../shared/load-state/load-state.component';
 import { SyllabiService } from '../syllabi.service';
 import { CommentFormComponent } from './comment-form/comment-form.component';
 
 /** The comments on a syllabus, newest first, and a form to add one. */
 @Component({
   host: { class: 'block max-w-160' },
-  imports: [CommentFormComponent, LoadState],
+  imports: [CommentFormComponent, LoadStateComponent],
   selector: 'app-syllabus-comments',
   templateUrl: './syllabus-comments.component.html',
 })

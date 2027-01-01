@@ -5,27 +5,27 @@ import { AuthService } from '../../../core/auth/auth.service';
 import { Subject, Syllabus } from '../../../core/models';
 import { NotifyService } from '../../../core/notify/notify.service';
 import { ConfirmService } from '../../../shared/confirm-dialog/confirm.service';
-import { DataTable } from '../../../shared/data-table/data-table';
-import { TableCell } from '../../../shared/data-table/table-cell';
-import { DetailList } from '../../../shared/detail-list/detail-list';
+import { DataTableComponent } from '../../../shared/data-table/data-table.component';
+import { TableCellDirective } from '../../../shared/data-table/table-cell.directive';
+import { DetailListDirective } from '../../../shared/detail-list/detail-list.directive';
 import { TableConfig, TableQuery } from '../../../shared/interface/table.interface';
-import { LoadState } from '../../../shared/load-state/load-state';
-import { PageHeader } from '../../../shared/page-header/page-header';
-import { StatusChip } from '../../../shared/status-chip/status-chip';
+import { LoadStateComponent } from '../../../shared/load-state/load-state.component';
+import { PageHeaderComponent } from '../../../shared/page-header/page-header.component';
+import { StatusChipComponent } from '../../../shared/status-chip/status-chip.component';
 import { SyllabiService } from '../../syllabi/syllabi.service';
 import { syllabusColumns } from '../../syllabi/syllabus-list/syllabus-columns';
 import { SubjectsService } from '../subjects.service';
 
 @Component({
   imports: [
-    DataTable,
-    DetailList,
+    DataTableComponent,
+    DetailListDirective,
     HlmButton,
-    LoadState,
-    PageHeader,
+    LoadStateComponent,
+    PageHeaderComponent,
     RouterLink,
-    StatusChip,
-    TableCell,
+    StatusChipComponent,
+    TableCellDirective,
   ],
   selector: 'app-subject-detail',
   templateUrl: './subject-detail.component.html',

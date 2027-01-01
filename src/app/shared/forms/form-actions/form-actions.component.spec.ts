@@ -1,10 +1,10 @@
 import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import { FormActions } from './form-actions';
+import { FormActionsComponent } from './form-actions.component';
 
 @Component({
-  imports: [FormActions],
+  imports: [FormActionsComponent],
   selector: 'app-actions-host',
   template: `
     <form (submit)="submit($event)">
@@ -22,7 +22,7 @@ class ActionsHost {
   }
 }
 
-describe('FormActions', () => {
+describe('FormActionsComponent', () => {
   it('submits the form it is in, shows when that is pending, and links Cancel', async () => {
     TestBed.configureTestingModule({ providers: [provideRouter([])] });
     const fixture = TestBed.createComponent(ActionsHost);

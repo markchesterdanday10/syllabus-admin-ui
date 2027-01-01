@@ -7,18 +7,18 @@ import {
   SYLLABUS_STATUS_LABELS,
   SYLLABUS_STATUSES,
 } from '../../../../core/models';
-import { DataTable } from '../../../../shared/data-table/data-table';
-import { TableCell } from '../../../../shared/data-table/table-cell';
+import { DataTableComponent } from '../../../../shared/data-table/data-table.component';
+import { TableCellDirective } from '../../../../shared/data-table/table-cell.directive';
 import { TableConfig, TableFilter, TableQuery } from '../../../../shared/interface/table.interface';
-import { LoadState } from '../../../../shared/load-state/load-state';
-import { StatusChip } from '../../../../shared/status-chip/status-chip';
+import { LoadStateComponent } from '../../../../shared/load-state/load-state.component';
+import { StatusChipComponent } from '../../../../shared/status-chip/status-chip.component';
 import { SchoolYearsService } from '../../../school-years/school-years.service';
 import { SubjectsService } from '../../../subjects/subjects.service';
 import { syllabusColumns } from '../syllabus-columns';
 
 /** The table of `/syllabi` and `/my-files`. */
 @Component({
-  imports: [DataTable, LoadState, StatusChip, TableCell],
+  imports: [DataTableComponent, LoadStateComponent, StatusChipComponent, TableCellDirective],
   selector: 'app-syllabus-table',
   templateUrl: './syllabus-table.component.html',
 })

@@ -7,14 +7,14 @@ import { toApiError } from '../../../core/http/api-error';
 import { SCHOOL_YEAR_STATUSES, SaveSchoolYearRequest, SchoolYear } from '../../../core/models';
 import { NotifyService } from '../../../core/notify/notify.service';
 import { SCHOOL_YEAR_STATUS_LABELS } from '../../../shared/constant/school-year-status.constant';
-import { FormActions } from '../../../shared/forms/form-actions/form-actions';
+import { FormActionsComponent } from '../../../shared/forms/form-actions/form-actions.component';
 import { submitForm } from '../../../shared/forms/submit-form';
-import { SelectField } from '../../../shared/select-field/select-field';
+import { SelectFieldComponent } from '../../../shared/select-field/select-field.component';
 import { SchoolYearsService } from '../school-years.service';
 
 /** Adds a school year, or edits the one it is given. */
 @Component({
-  imports: [FormActions, FormField, HlmFieldImports, HlmInput, SelectField],
+  imports: [FormActionsComponent, FormField, HlmFieldImports, HlmInput, SelectFieldComponent],
   selector: 'app-school-year-form',
   templateUrl: './school-year-form.component.html',
 })

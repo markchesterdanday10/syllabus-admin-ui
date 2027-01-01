@@ -14,9 +14,9 @@ import { HlmInputGroupImports } from '@spartan-ng/helm/input-group';
   imports: [FormField, HlmFieldImports, HlmInputGroupImports, NgIcon],
   providers: [provideIcons({ lucideEye, lucideEyeOff })],
   selector: 'app-password-field',
-  templateUrl: './password-field.html',
+  templateUrl: './password-field.component.html',
 })
-export class PasswordField {
+export class PasswordFieldComponent {
   readonly formField = input.required<FieldTree<string>>();
   readonly label = input.required<string>();
   readonly autocomplete = input.required<'current-password' | 'new-password'>();

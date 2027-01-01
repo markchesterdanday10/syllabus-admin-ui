@@ -21,15 +21,15 @@ import { HlmProgressImports } from '@spartan-ng/helm/progress';
 import { HlmTableImports } from '@spartan-ng/helm/table';
 import { Page } from '../../core/models';
 import { TableConfig, TableQuery } from '../interface/table.interface';
-import { LoadState } from '../load-state/load-state';
+import { LoadStateComponent } from '../load-state/load-state.component';
 import { SORT_ICONS } from './data-table.constant';
 import { Loaded } from './data-table.interface';
-import { TableCell } from './table-cell';
-import { TableExport } from './table-export/table-export';
-import { TableFilterSelect } from './table-filter/table-filter';
-import { TablePager } from './table-pager/table-pager';
+import { TableCellDirective } from './table-cell.directive';
+import { TableExportComponent } from './table-export/table-export.component';
+import { TableFilterComponent } from './table-filter/table-filter.component';
+import { TablePagerComponent } from './table-pager/table-pager.component';
 import { readUrl, toUrl } from './table-params';
-import { TableSearch } from './table-search/table-search';
+import { TableSearchComponent } from './table-search/table-search.component';
 
 /**
  * A list from the API with search, filters, sorting, paging and CSV export. All of its state lives
@@ -41,25 +41,25 @@ import { TableSearch } from './table-search/table-search';
     HlmButton,
     HlmProgressImports,
     HlmTableImports,
-    LoadState,
+    LoadStateComponent,
     NgIcon,
     NgTemplateOutlet,
     RouterLink,
-    TableExport,
-    TableFilterSelect,
-    TablePager,
-    TableSearch,
+    TableExportComponent,
+    TableFilterComponent,
+    TablePagerComponent,
+    TableSearchComponent,
   ],
   providers: [provideIcons({ lucideArrowDown, lucideArrowUp, lucideArrowUpDown })],
   selector: 'app-data-table',
-  templateUrl: './data-table.html',
+  templateUrl: './data-table.component.html',
 })
-export class DataTable<T> {
+export class DataTableComponent<T> {
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
-  private readonly search = viewChild(TableSearch);
-  private readonly firstFilter = viewChild(TableFilterSelect);
-  private readonly cells = contentChildren(TableCell);
+  private readonly search = viewChild(TableSearchComponent);
+  private readonly firstFilter = viewChild(TableFilterComponent);
+  private readonly cells = contentChildren(TableCellDirective);
 
   /** Accessible name of the table, for example "Subjects". */
   readonly label = input.required<string>();

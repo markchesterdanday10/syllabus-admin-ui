@@ -6,11 +6,11 @@ import { HlmInput } from '@spartan-ng/helm/input';
 import { AuthService } from '../../../core/auth/auth.service';
 import { NotifyService } from '../../../core/notify/notify.service';
 import { requiredEmail } from '../../../shared/forms/rules';
-import { SubmitButton } from '../../../shared/forms/submit-button/submit-button';
+import { SubmitButtonComponent } from '../../../shared/forms/submit-button/submit-button.component';
 import { submitForm } from '../../../shared/forms/submit-form';
 
 @Component({
-  imports: [FormField, HlmFieldImports, HlmInput, RouterLink, SubmitButton],
+  imports: [FormField, HlmFieldImports, HlmInput, RouterLink, SubmitButtonComponent],
   selector: 'app-forgot-password',
   templateUrl: './forgot-password.component.html',
 })

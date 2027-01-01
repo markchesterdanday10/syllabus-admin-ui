@@ -14,20 +14,20 @@ import {
   requiredEmail,
   requiredText,
 } from '../../../shared/forms/rules';
-import { SubmitButton } from '../../../shared/forms/submit-button/submit-button';
+import { SubmitButtonComponent } from '../../../shared/forms/submit-button/submit-button.component';
 import { submitForm } from '../../../shared/forms/submit-form';
-import { PasswordField } from '../../../shared/password-field/password-field';
-import { SelectField } from '../../../shared/select-field/select-field';
+import { PasswordFieldComponent } from '../../../shared/password-field/password-field.component';
+import { SelectFieldComponent } from '../../../shared/select-field/select-field.component';
 
 @Component({
   imports: [
     FormField,
     HlmFieldImports,
     HlmInput,
-    PasswordField,
+    PasswordFieldComponent,
     RouterLink,
-    SelectField,
-    SubmitButton,
+    SelectFieldComponent,
+    SubmitButtonComponent,
   ],
   selector: 'app-signup',
   templateUrl: './signup.component.html',

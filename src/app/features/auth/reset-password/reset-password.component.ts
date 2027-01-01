@@ -16,12 +16,12 @@ import { toApiError } from '../../../core/http/api-error';
 import { NotifyService } from '../../../core/notify/notify.service';
 import { MIN_PASSWORD_LENGTH } from '../../../shared/constant/password.constant';
 import { newPassword, passwordConfirmation } from '../../../shared/forms/rules';
-import { SubmitButton } from '../../../shared/forms/submit-button/submit-button';
+import { SubmitButtonComponent } from '../../../shared/forms/submit-button/submit-button.component';
 import { submitForm } from '../../../shared/forms/submit-form';
-import { PasswordField } from '../../../shared/password-field/password-field';
+import { PasswordFieldComponent } from '../../../shared/password-field/password-field.component';
 
 @Component({
-  imports: [FormField, HlmButton, PasswordField, RouterLink, SubmitButton],
+  imports: [FormField, HlmButton, PasswordFieldComponent, RouterLink, SubmitButtonComponent],
   selector: 'app-reset-password',
   templateUrl: './reset-password.component.html',
 })

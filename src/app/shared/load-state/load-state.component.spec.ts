@@ -1,9 +1,9 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { apiFailure } from '../forms/testing';
-import { LoadState } from './load-state';
+import { LoadStateComponent } from './load-state.component';
 
-describe('LoadState', () => {
-  let fixture: ComponentFixture<LoadState>;
+describe('LoadStateComponent', () => {
+  let fixture: ComponentFixture<LoadStateComponent>;
   let element: HTMLElement;
 
   async function show(loading: boolean, error?: unknown): Promise<void> {
@@ -18,7 +18,7 @@ describe('LoadState', () => {
   const spinner = () => element.querySelector('[aria-label=Loading]');
 
   beforeEach(() => {
-    fixture = TestBed.createComponent(LoadState);
+    fixture = TestBed.createComponent(LoadStateComponent);
     element = fixture.nativeElement as HTMLElement;
   });
 
