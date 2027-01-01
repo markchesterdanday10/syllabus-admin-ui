@@ -1,0 +1,31 @@
+<div class="flex items-center gap-2">
+  <label hlmLabel for="table-page-size">Items per page:</label>
+  <hlm-select [value]="pageSize()" (valueChange)="pageSizeChange.emit($event ?? pageSize())">
+    <hlm-select-trigger buttonId="table-page-size"><hlm-select-value /></hlm-select-trigger>
+    <hlm-select-content *hlmSelectPortal>
+      <hlm-select-group>
+        @for (size of pageSizes(); track size) {
+          <hlm-select-item [value]="size">{{ size }}</hlm-select-item>
+        }
+      </hlm-select-group>
+    </hlm-select-content>
+  </hlm-select>
+</div>
+<p role="status">{{ range() }}</p>
+<div class="flex gap-1">
+  @for (step of steps(); track step.label) {
+    <!-- Only aria-disabled at the ends, because the last click there would drop the focus. -->
+    <button
+      hlmBtn
+      variant="ghost"
+      size="icon"
+      type="button"
+      [hlmTooltip]="step.label"
+      [attr.aria-label]="step.label"
+      [attr.aria-disabled]="step.page === page() || null"
+      (click)="goTo(step.page)"
+    >
+      <ng-icon [name]="step.icon" />
+    </button>
+  }
+</div>
