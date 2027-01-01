@@ -3,16 +3,16 @@ import { RouterLink } from '@angular/router';
 import { HlmCardImports } from '@spartan-ng/helm/card';
 import { HlmTableImports } from '@spartan-ng/helm/table';
 import { ChartRow } from '../../../shared/interface/chart.interface';
-import { BarChart } from '../bar-chart/bar-chart';
+import { BarChartComponent } from '../bar-chart/bar-chart.component';
 
 /** Counts as bars, and as a table for everyone who cannot use the bars. */
 @Component({
   host: { class: 'block min-w-0' },
-  imports: [BarChart, HlmCardImports, HlmTableImports, RouterLink],
+  imports: [BarChartComponent, HlmCardImports, HlmTableImports, RouterLink],
   selector: 'app-chart-card',
-  templateUrl: './chart-card.html',
+  templateUrl: './chart-card.component.html',
 })
-export class ChartCard {
+export class ChartCardComponent {
   readonly heading = input.required<string>();
   /** What the rows are, for example "Status". */
   readonly category = input.required<string>();

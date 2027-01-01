@@ -6,12 +6,12 @@ import { BehaviorSubject } from 'rxjs';
 import { ThemeService } from '../../../core/theme/theme.service';
 import { ThemePreference } from '../../../shared/type/theme-preference.type';
 import { stubCanvas } from '../testing-canvas';
-import { BarChart } from './bar-chart';
+import { BarChartComponent } from './bar-chart.component';
 
-describe('BarChart', () => {
+describe('BarChartComponent', () => {
   const preference = signal<ThemePreference>('system');
   const systemIsDark = new BehaviorSubject({ matches: false });
-  let fixture: ComponentFixture<BarChart>;
+  let fixture: ComponentFixture<BarChartComponent>;
 
   stubCanvas();
 
@@ -23,7 +23,7 @@ describe('BarChart', () => {
         { provide: ThemeService, useValue: { preference } },
       ],
     });
-    fixture = TestBed.createComponent(BarChart);
+    fixture = TestBed.createComponent(BarChartComponent);
     fixture.componentRef.setInput('measure', 'People');
     fixture.componentRef.setInput('bars', [
       { label: 'Web and Mobile Application Development', count: 4 },
@@ -83,9 +83,9 @@ describe('BarChart', () => {
   });
 });
 
-describe('BarChart with the real theme', () => {
+describe('BarChartComponent with the real theme', () => {
   const root = document.documentElement;
-  let fixture: ComponentFixture<BarChart>;
+  let fixture: ComponentFixture<BarChartComponent>;
   let changeSystem: (matches: boolean) => void;
 
   stubCanvas();
@@ -94,7 +94,7 @@ describe('BarChart with the real theme', () => {
     reset();
     changeSystem = stubSystem();
     stubColors();
-    fixture = TestBed.createComponent(BarChart);
+    fixture = TestBed.createComponent(BarChartComponent);
     fixture.componentRef.setInput('measure', 'People');
     fixture.componentRef.setInput('bars', [{ label: 'Business Analytics', count: 1 }]);
     await fixture.whenStable();

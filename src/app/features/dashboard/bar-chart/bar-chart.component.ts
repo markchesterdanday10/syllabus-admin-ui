@@ -39,9 +39,9 @@ Chart.register(BarController, BarElement, CategoryScale, LinearScale, Tooltip);
     class: 'relative block min-w-0 forced-colors:hidden',
   },
   selector: 'app-bar-chart',
-  templateUrl: './bar-chart.html',
+  templateUrl: './bar-chart.component.html',
 })
-export class BarChart {
+export class BarChartComponent {
   private readonly document = inject(DOCUMENT);
   private readonly theme = inject(ThemeService);
   private readonly canvas = viewChild.required<ElementRef<HTMLCanvasElement>>('canvas');

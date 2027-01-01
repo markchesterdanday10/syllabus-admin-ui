@@ -6,14 +6,14 @@ import { DashboardSummary, Role, User } from '../../core/models';
 import { testUser } from '../../layout/test-user';
 import { apiFailure } from '../../shared/forms/testing';
 import { syllabusWith } from '../syllabi/testing';
-import { Dashboard } from './dashboard';
+import { DashboardComponent } from './dashboard.component';
 import { DashboardService } from './dashboard.service';
 import { summaryWith } from './testing';
 import { stubCanvas } from './testing-canvas';
 
-describe('Dashboard', () => {
+describe('DashboardComponent', () => {
   const getSummary = vi.fn<() => Promise<DashboardSummary>>();
-  let fixture: ComponentFixture<Dashboard>;
+  let fixture: ComponentFixture<DashboardComponent>;
 
   stubCanvas();
 
@@ -25,7 +25,7 @@ describe('Dashboard', () => {
         { provide: DashboardService, useValue: { getSummary } },
       ],
     });
-    fixture = TestBed.createComponent(Dashboard);
+    fixture = TestBed.createComponent(DashboardComponent);
     await fixture.whenStable();
   }
 

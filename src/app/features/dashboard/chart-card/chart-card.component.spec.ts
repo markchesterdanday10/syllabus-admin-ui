@@ -2,16 +2,16 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { ChartRow } from '../../../shared/interface/chart.interface';
 import { stubCanvas } from '../testing-canvas';
-import { ChartCard } from './chart-card';
+import { ChartCardComponent } from './chart-card.component';
 
-describe('ChartCard', () => {
-  let fixture: ComponentFixture<ChartCard>;
+describe('ChartCardComponent', () => {
+  let fixture: ComponentFixture<ChartCardComponent>;
 
   stubCanvas();
 
   async function show(rows: ChartRow[], listPath?: string): Promise<void> {
     TestBed.configureTestingModule({ providers: [provideRouter([])] });
-    fixture = TestBed.createComponent(ChartCard);
+    fixture = TestBed.createComponent(ChartCardComponent);
     const inputs = {
       heading: 'Syllabi by status',
       category: 'Status',
