@@ -4,7 +4,7 @@ import { NotifyService } from '../../../core/notify/notify.service';
 import { formatDateTime } from '../../../shared/format';
 import { LoadState } from '../../../shared/load-state/load-state';
 import { SyllabiService } from '../syllabi.service';
-import { CommentForm } from './comment-form';
+import { CommentForm } from './comment-form/comment-form';
 
 /** The comments on a syllabus, newest first, and a form to add one. */
 @Component({
