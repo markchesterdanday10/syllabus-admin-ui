@@ -6,42 +6,21 @@ import {
   Syllabus,
   SYLLABUS_STATUS_LABELS,
   SYLLABUS_STATUSES,
-} from '../../../core/models';
-import { DataTable } from '../../../shared/data-table/data-table';
-import { TableCell } from '../../../shared/data-table/table-cell';
-import { TableConfig, TableFilter, TableQuery } from '../../../shared/interface/table.interface';
-import { LoadState } from '../../../shared/load-state/load-state';
-import { StatusChip } from '../../../shared/status-chip/status-chip';
-import { SchoolYearsService } from '../../school-years/school-years.service';
-import { SubjectsService } from '../../subjects/subjects.service';
-import { syllabusColumns } from './syllabus-columns';
+} from '../../../../core/models';
+import { DataTable } from '../../../../shared/data-table/data-table';
+import { TableCell } from '../../../../shared/data-table/table-cell';
+import { TableConfig, TableFilter, TableQuery } from '../../../../shared/interface/table.interface';
+import { LoadState } from '../../../../shared/load-state/load-state';
+import { StatusChip } from '../../../../shared/status-chip/status-chip';
+import { SchoolYearsService } from '../../../school-years/school-years.service';
+import { SubjectsService } from '../../../subjects/subjects.service';
+import { syllabusColumns } from '../syllabus-columns';
 
 /** The table of `/syllabi` and `/my-files`. */
 @Component({
   imports: [DataTable, LoadState, StatusChip, TableCell],
   selector: 'app-syllabus-table',
-  template: `
-    <app-load-state
-      [loading]="options.isLoading()"
-      [error]="options.error()"
-      (retry)="options.reload()"
-    />
-    <!-- The table ignores a filter in the address that is not among the options yet. -->
-    @if (config(); as config) {
-      <app-data-table
-        searchLabel="Search syllabi"
-        [label]="label()"
-        [emptyMessage]="emptyMessage()"
-        [config]="config"
-        [load]="load()"
-        [exportName]="exportName()"
-      >
-        <ng-template appTableCell="status" let-syllabus>
-          <app-status-chip [status]="syllabus.status" />
-        </ng-template>
-      </app-data-table>
-    }
-  `,
+  templateUrl: './syllabus-table.html',
 })
 export class SyllabusTable {
   private readonly schoolYears = inject(SchoolYearsService);
