@@ -4,6 +4,7 @@ import { HlmButton } from '@spartan-ng/helm/button';
 import { SchoolYear } from '../../../core/models';
 import { NotifyService } from '../../../core/notify/notify.service';
 import { ConfirmService } from '../../../shared/confirm-dialog/confirm.service';
+import { handedOver } from '../../../shared/handed-over';
 import { LoadStateComponent } from '../../../shared/load-state/load-state.component';
 import { PageHeaderComponent } from '../../../shared/page-header/page-header.component';
 import { SchoolYearFormComponent } from '../school-year-form/school-year-form.component';
@@ -24,6 +25,7 @@ export class SchoolYearEditComponent {
   readonly id = input.required<string>();
 
   protected readonly schoolYear = resource({
+    id: handedOver('school-year'),
     params: () => this.id(),
     loader: ({ params: id }) => this.schoolYears.get(id),
   });

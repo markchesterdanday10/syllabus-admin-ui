@@ -4,6 +4,7 @@ import { HlmCardImports } from '@spartan-ng/helm/card';
 import { AuthService } from '../../core/auth/auth.service';
 import { DashboardSummary, DEPARTMENT_LABELS, SYLLABUS_STATUS_LABELS } from '../../core/models';
 import { formatDate } from '../../shared/format';
+import { handedOver } from '../../shared/handed-over';
 import { ChartRow } from '../../shared/interface/chart.interface';
 import { LoadStateComponent } from '../../shared/load-state/load-state.component';
 import { PageHeaderComponent } from '../../shared/page-header/page-header.component';
@@ -32,7 +33,10 @@ export class DashboardComponent {
 
   /** Only administrators can filter the list of faculty by department. */
   protected readonly isAdmin = computed(() => this.auth.user()?.role === 'administrator');
-  protected readonly summary = resource({ loader: () => this.dashboard.getSummary() });
+  protected readonly summary = resource({
+    id: handedOver('dashboard'),
+    loader: () => this.dashboard.getSummary(),
+  });
   /** Reading the value of a failed resource throws. */
   protected readonly loaded = computed(() =>
     this.summary.hasValue() ? toRows(this.summary.value()) : undefined,

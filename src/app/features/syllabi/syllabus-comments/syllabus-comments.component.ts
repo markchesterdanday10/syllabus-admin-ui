@@ -2,6 +2,7 @@ import { Component, computed, inject, input, linkedSignal, resource } from '@ang
 import { DEPARTMENT_LABELS, SyllabusComment } from '../../../core/models';
 import { NotifyService } from '../../../core/notify/notify.service';
 import { formatDateTime } from '../../../shared/format';
+import { handedOver } from '../../../shared/handed-over';
 import { LoadStateComponent } from '../../../shared/load-state/load-state.component';
 import { SyllabiService } from '../syllabi.service';
 import { CommentFormComponent } from './comment-form/comment-form.component';
@@ -23,6 +24,7 @@ export class SyllabusCommentsComponent {
   protected readonly formatDateTime = formatDateTime;
 
   protected readonly list = resource({
+    id: handedOver('syllabus-comments'),
     params: () => this.syllabusId(),
     loader: ({ params: id }) => this.syllabi.listComments(id),
   });

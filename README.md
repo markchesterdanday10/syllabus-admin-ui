@@ -10,8 +10,8 @@ pnpm install
 pnpm start
 ```
 
-Open http://localhost:4200. `pnpm start` also starts the mock API in the browser. Its data is made
-up and resets when you reload the page.
+Open http://localhost:4200. `pnpm start` also starts the mock API, in the browser and on the server
+that renders the pages. Its data is made up and resets when you reload the page.
 
 | Role          | Email                 | Password      |
 | ------------- | --------------------- | ------------- |
@@ -27,6 +27,7 @@ These accounts exist only in the mock.
 | ------------------- | ----------------------------------------------- |
 | `pnpm start`        | Development server with the mock API            |
 | `pnpm build`        | Production build in `dist/`, without the mocks  |
+| `pnpm serve:ssr`    | Runs that build, see below                      |
 | `pnpm test`         | Unit tests (Vitest)                             |
 | `pnpm test:scripts` | Tests of `scripts/`                             |
 | `pnpm e2e`          | Browser tests (Playwright), see below           |
@@ -35,8 +36,26 @@ These accounts exist only in the mock.
 | `pnpm format`       | Format the code with Prettier                   |
 | `pnpm format:check` | Check formatting without changing files         |
 
+To run one folder of unit tests:
+`pnpm ng test --watch=false --include='src/app/features/faculty/**/*.spec.ts'`
+
 A push first runs `format:check`, `lint` and `type-check`, and stops when one fails. CI runs the unit
 tests and the build on every pull request, and both must pass before it can be merged.
+
+## Production server
+
+A Node server renders the first page of every visit, so static hosting is not enough. `pnpm serve:ssr`
+runs it after `pnpm build`. It takes its settings from the environment:
+
+| Setting            | What it is                                                             |
+| ------------------ | ---------------------------------------------------------------------- |
+| `API_ORIGIN`       | Required. Where this server reaches the API: `http://127.0.0.1:3000`   |
+| `NG_ALLOWED_HOSTS` | Required. Host names of the site, with commas. Others are answered 400 |
+| `PORT`             | 4000 unless set                                                        |
+| `TZ`               | Time zone of the users, such as `Asia/Manila`, for dates and times     |
+
+The browser asks the API at `/api` on the address of the site, so the host has to send `/api` to the
+API and everything else to this server.
 
 ## Browser tests
 
@@ -57,6 +76,7 @@ the app on port 4200, or starts it. To run some of the tests, add part of their 
 - `src/app/shared/`: reusable components and form helpers, and the constants, types and interfaces
   that several files use
 - `src/app/features/`: one lazy-loaded folder per feature
+- `src/server.ts`, `src/main.server.ts` and `src/app/app.*.server.ts`: what renders pages on the server
 - `src/mocks/`: the mock API, development only
 - `src/tailwind.css`: Tailwind and the spartan theme, with all colors
 - `src/fonts.css`: the self-hosted font

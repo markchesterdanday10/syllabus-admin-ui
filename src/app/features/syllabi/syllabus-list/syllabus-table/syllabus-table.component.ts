@@ -9,6 +9,7 @@ import {
 } from '../../../../core/models';
 import { DataTableComponent } from '../../../../shared/data-table/data-table.component';
 import { TableCellDirective } from '../../../../shared/data-table/table-cell.directive';
+import { handedOver } from '../../../../shared/handed-over';
 import { TableConfig, TableFilter, TableQuery } from '../../../../shared/interface/table.interface';
 import { LoadStateComponent } from '../../../../shared/load-state/load-state.component';
 import { StatusChipComponent } from '../../../../shared/status-chip/status-chip.component';
@@ -37,6 +38,7 @@ export class SyllabusTableComponent {
   readonly exportName = input<string>();
 
   protected readonly options = resource({
+    id: handedOver('syllabus-filters'),
     loader: () => Promise.all([this.schoolYears.listAll(), this.subjects.listAll()]),
   });
   protected readonly config = computed<TableConfig<Syllabus> | undefined>(() =>

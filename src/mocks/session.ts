@@ -1,14 +1,14 @@
 import { Role } from '../app/core/models';
+import { SESSION_COOKIE } from '../app/shared/constant/session.constant';
 import { db, UserRecord } from './db';
 import { forbidden, unauthenticated } from './errors';
 
 /**
- * Named like the real server's session cookie, and holds the user's ID. Scripts can read this one,
- * because a mock cannot set an httpOnly cookie. Nothing outside `src/mocks` may do so.
+ * The cookie holds the user's ID. Scripts can read it, because a mock cannot set an httpOnly one, but
+ * nothing outside `src/mocks` may do so.
+ *
+ * Works in the browser only. The server renders pages, which never starts or ends a session.
  */
-export const SESSION_COOKIE = 'sid';
-
-/** Works in the browser only. The server renders pages, which never starts or ends a session. */
 export function startSession(userId: string): void {
   document.cookie = `${SESSION_COOKIE}=${userId}; path=/; SameSite=Lax`;
 }

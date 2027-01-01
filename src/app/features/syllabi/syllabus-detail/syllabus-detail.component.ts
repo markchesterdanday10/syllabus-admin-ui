@@ -8,6 +8,7 @@ import { ConfirmService } from '../../../shared/confirm-dialog/confirm.service';
 import { REVIEWER_ROLES } from '../../../shared/constant/role.constant';
 import { DetailListDirective } from '../../../shared/detail-list/detail-list.directive';
 import { formatDateTime } from '../../../shared/format';
+import { handedOver } from '../../../shared/handed-over';
 import { LoadStateComponent } from '../../../shared/load-state/load-state.component';
 import { PageHeaderComponent } from '../../../shared/page-header/page-header.component';
 import { StatusChipComponent } from '../../../shared/status-chip/status-chip.component';
@@ -51,6 +52,7 @@ export class SyllabusDetailComponent {
   protected readonly formatFileSize = formatFileSize;
 
   protected readonly syllabus = resource({
+    id: handedOver('syllabus'),
     params: () => this.id(),
     loader: ({ params: id }) => this.syllabi.get(id),
   });

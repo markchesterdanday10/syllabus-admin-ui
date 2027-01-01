@@ -1,7 +1,7 @@
 import { delay, http, HttpHandler, HttpResponse, JsonBodyType } from 'msw';
 import { ApiErrorBody } from '../app/core/models';
+import { SESSION_COOKIE } from '../app/shared/constant/session.constant';
 import { ApiError, validationFailed } from './errors';
-import { SESSION_COOKIE } from './session';
 
 export interface RouteContext {
   /** The `:id` path segment; empty for routes without one. */

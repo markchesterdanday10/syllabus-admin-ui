@@ -1,5 +1,6 @@
 import { Component, inject, input, resource } from '@angular/core';
 import { DetailListDirective } from '../../../shared/detail-list/detail-list.directive';
+import { handedOver } from '../../../shared/handed-over';
 import { LoadStateComponent } from '../../../shared/load-state/load-state.component';
 import { PageHeaderComponent } from '../../../shared/page-header/page-header.component';
 import { FacultyService } from '../faculty.service';
@@ -17,6 +18,7 @@ export class FacultyEditComponent {
   readonly id = input.required<string>();
 
   protected readonly person = resource({
+    id: handedOver('faculty'),
     params: () => this.id(),
     loader: ({ params: id }) => this.faculty.get(id),
   });

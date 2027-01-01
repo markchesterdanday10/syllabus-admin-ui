@@ -3,6 +3,7 @@ import { RouterLink } from '@angular/router';
 import { HlmButton } from '@spartan-ng/helm/button';
 import { AuthService } from '../../../core/auth/auth.service';
 import { SYLLABUS_STATUS_LABELS, Syllabus } from '../../../core/models';
+import { handedOver } from '../../../shared/handed-over';
 import { LoadStateComponent } from '../../../shared/load-state/load-state.component';
 import { PageHeaderComponent } from '../../../shared/page-header/page-header.component';
 import { SchoolYearsService } from '../../school-years/school-years.service';
@@ -31,6 +32,7 @@ export class SyllabusEditComponent {
   protected readonly syllabusLink = computed(() => `${this.areaPath()}/${this.id()}`);
 
   protected readonly loaded = resource({
+    id: handedOver('syllabus-edit'),
     params: () => this.id(),
     loader: async ({ params: id }) => {
       const [syllabus, subjects, schoolYears] = await Promise.all([
