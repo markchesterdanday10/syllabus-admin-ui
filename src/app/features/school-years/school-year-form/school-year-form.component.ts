@@ -16,9 +16,9 @@ import { SchoolYearsService } from '../school-years.service';
 @Component({
   imports: [FormActions, FormField, HlmFieldImports, HlmInput, SelectField],
   selector: 'app-school-year-form',
-  templateUrl: './school-year-form.html',
+  templateUrl: './school-year-form.component.html',
 })
-export class SchoolYearForm {
+export class SchoolYearFormComponent {
   private readonly notify = inject(NotifyService);
   private readonly router = inject(Router);
   private readonly schoolYears = inject(SchoolYearsService);

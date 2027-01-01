@@ -6,19 +6,24 @@ export const SCHOOL_YEAR_ROUTES: Routes = [
     path: '',
     title: 'School years',
     loadComponent: () =>
-      import('./school-year-list/school-year-list').then((m) => m.SchoolYearList),
+      import('./school-year-list/school-year-list.component').then(
+        (m) => m.SchoolYearListComponent,
+      ),
   },
   {
     path: 'new',
     title: 'Add school year',
     canActivate: [roleGuard(['administrator'])],
-    loadComponent: () => import('./school-year-new/school-year-new').then((m) => m.SchoolYearNew),
+    loadComponent: () =>
+      import('./school-year-new/school-year-new.component').then((m) => m.SchoolYearNewComponent),
   },
   {
     path: ':id/edit',
     title: 'Edit school year',
     canActivate: [roleGuard(['administrator'])],
     loadComponent: () =>
-      import('./school-year-edit/school-year-edit').then((m) => m.SchoolYearEdit),
+      import('./school-year-edit/school-year-edit.component').then(
+        (m) => m.SchoolYearEditComponent,
+      ),
   },
 ];
