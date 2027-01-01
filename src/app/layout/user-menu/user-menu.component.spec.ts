@@ -12,12 +12,12 @@ import {
   pressEscape,
 } from '../../shared/testing';
 import { testUser } from '../test-user';
-import { UserMenu } from './user-menu';
+import { UserMenuComponent } from './user-menu.component';
 
-describe('UserMenu', () => {
+describe('UserMenuComponent', () => {
   const auth = { logout: vi.fn<() => Promise<void>>() };
   const notify = { apiError: vi.fn() };
-  let fixture: ComponentFixture<UserMenu>;
+  let fixture: ComponentFixture<UserMenuComponent>;
   let navigate: ReturnType<typeof vi.spyOn>;
 
   // The first load can outlast a test's own waiting time on a busy machine.
@@ -34,7 +34,7 @@ describe('UserMenu', () => {
       ],
     });
     navigate = vi.spyOn(TestBed.inject(Router), 'navigateByUrl').mockResolvedValue(true);
-    fixture = TestBed.createComponent(UserMenu);
+    fixture = TestBed.createComponent(UserMenuComponent);
     fixture.componentRef.setInput('user', testUser());
     await fixture.whenStable();
   });

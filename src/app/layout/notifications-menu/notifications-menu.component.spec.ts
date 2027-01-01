@@ -6,12 +6,12 @@ import { NotifyService } from '../../core/notify/notify.service';
 import { chooseMenuItem, findMenu, menuItems, nameOf, pressEscape } from '../../shared/testing';
 import { NotificationsService } from '../notifications.service';
 import { notificationWith } from '../test-notification';
-import { NotificationsMenu } from './notifications-menu';
+import { NotificationsMenuComponent } from './notifications-menu.component';
 
 @Component({ template: '' })
 class Page {}
 
-describe('NotificationsMenu', () => {
+describe('NotificationsMenuComponent', () => {
   const service = {
     list: vi.fn<() => Promise<AppNotification[]>>(),
     markRead: vi.fn<(id: string) => Promise<void>>(),
@@ -19,7 +19,7 @@ describe('NotificationsMenu', () => {
   };
   const notify = { apiError: vi.fn() };
   const read = notificationWith({ id: 'n2', syllabusId: 'x2', read: true });
-  let fixture: ComponentFixture<NotificationsMenu>;
+  let fixture: ComponentFixture<NotificationsMenuComponent>;
 
   beforeEach(() => {
     vi.resetAllMocks();
@@ -38,7 +38,7 @@ describe('NotificationsMenu', () => {
     });
     // As in the app, where the header appears after the first navigation.
     await TestBed.inject(Router).navigateByUrl('/first');
-    fixture = TestBed.createComponent(NotificationsMenu);
+    fixture = TestBed.createComponent(NotificationsMenuComponent);
     await fixture.whenStable();
   }
 

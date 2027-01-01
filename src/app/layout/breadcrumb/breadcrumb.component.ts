@@ -11,9 +11,9 @@ import { Crumb } from './breadcrumb.interface';
 @Component({
   imports: [HlmBreadcrumbImports],
   selector: 'app-breadcrumb',
-  templateUrl: './breadcrumb.html',
+  templateUrl: './breadcrumb.component.html',
 })
-export class Breadcrumb {
+export class BreadcrumbComponent {
   private readonly router = inject(Router);
 
   protected readonly crumbs = computed(() => {

@@ -16,7 +16,7 @@ import { HlmButton } from '@spartan-ng/helm/button';
 import { HlmSidebarImports, HlmSidebarService } from '@spartan-ng/helm/sidebar';
 import { User } from '../../core/models';
 import { navGroupsFor } from '../nav-items';
-import { UserMenu } from '../user-menu/user-menu';
+import { UserMenuComponent } from '../user-menu/user-menu.component';
 
 /** Beside the page on a wide screen, below the header. On a narrow screen it covers the page. */
 @Component({
@@ -27,7 +27,7 @@ import { UserMenu } from '../user-menu/user-menu';
     NgOptimizedImage,
     RouterLink,
     RouterLinkActive,
-    UserMenu,
+    UserMenuComponent,
   ],
   providers: [
     provideIcons({
@@ -42,9 +42,9 @@ import { UserMenu } from '../user-menu/user-menu';
     }),
   ],
   selector: 'app-sidebar',
-  templateUrl: './sidebar.html',
+  templateUrl: './sidebar.component.html',
 })
-export class Sidebar {
+export class SidebarComponent {
   protected readonly sidebar = inject(HlmSidebarService);
 
   readonly user = input.required<User>();

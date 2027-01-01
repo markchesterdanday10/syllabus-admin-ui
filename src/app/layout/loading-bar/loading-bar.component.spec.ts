@@ -1,13 +1,13 @@
 import { Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { Router, provideRouter } from '@angular/router';
-import { LoadingBar } from './loading-bar';
+import { LoadingBarComponent } from './loading-bar.component';
 import { LOADING_BAR_DELAY_MS } from './loading-bar.constant';
 
 @Component({ template: '' })
 class Page {}
 
-describe('LoadingBar', () => {
+describe('LoadingBarComponent', () => {
   beforeEach(() => vi.useFakeTimers());
   afterEach(() => vi.useRealTimers());
 
@@ -18,7 +18,7 @@ describe('LoadingBar', () => {
     TestBed.configureTestingModule({
       providers: [provideRouter([{ path: 'slow', loadComponent: () => page }])],
     });
-    const fixture = TestBed.createComponent(LoadingBar);
+    const fixture = TestBed.createComponent(LoadingBarComponent);
     fixture.autoDetectChanges();
     const navigation = TestBed.inject(Router).navigateByUrl('/slow');
     const element = fixture.nativeElement as HTMLElement;

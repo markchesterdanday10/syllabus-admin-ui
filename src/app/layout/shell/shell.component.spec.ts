@@ -7,7 +7,7 @@ import { User } from '../../core/models';
 import { findButton, nameOf, press, pressEscape } from '../../shared/testing';
 import { NotificationsService } from '../notifications.service';
 import { testUser } from '../test-user';
-import { Shell } from './shell';
+import { ShellComponent } from './shell.component';
 
 @Component({ template: '<h1>Page</h1><button type="button">Filter</button>' })
 class Page {}
@@ -15,7 +15,7 @@ class Page {}
 @Component({ template: '<button type="button">Log in</button>' })
 class LoginPage {}
 
-describe('Shell', () => {
+describe('ShellComponent', () => {
   const user = signal<User | null>(null);
   let screen: { resize: (to: { wide: boolean }) => void };
   let router: RouterTestingHarness;
@@ -48,7 +48,7 @@ describe('Shell', () => {
       providers: [
         provideRouter([
           { path: 'login', component: LoginPage },
-          { path: '', component: Shell, children: [{ path: '**', component: Page }] },
+          { path: '', component: ShellComponent, children: [{ path: '**', component: Page }] },
         ]),
         { provide: AuthService, useValue: { user } },
         { provide: NotificationsService, useValue: { list: () => Promise.resolve([]) } },
