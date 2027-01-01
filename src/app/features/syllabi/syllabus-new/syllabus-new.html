@@ -1,0 +1,13 @@
+<app-page-header heading="Add syllabus" />
+<app-load-state
+  [loading]="options.isLoading()"
+  [error]="options.error()"
+  (retry)="options.reload()"
+/>
+@if (options.hasValue()) {
+  <app-syllabus-form
+    [areaPath]="areaPath()"
+    [subjects]="options.value().subjects"
+    [schoolYears]="options.value().schoolYears"
+  />
+}

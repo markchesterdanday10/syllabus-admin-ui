@@ -8,21 +8,7 @@ import { SyllabusForm } from '../syllabus-form/syllabus-form';
 @Component({
   imports: [LoadState, PageHeader, SyllabusForm],
   selector: 'app-syllabus-new',
-  template: `
-    <app-page-header heading="Add syllabus" />
-    <app-load-state
-      [loading]="options.isLoading()"
-      [error]="options.error()"
-      (retry)="options.reload()"
-    />
-    @if (options.hasValue()) {
-      <app-syllabus-form
-        [areaPath]="areaPath()"
-        [subjects]="options.value().subjects"
-        [schoolYears]="options.value().schoolYears"
-      />
-    }
-  `,
+  templateUrl: './syllabus-new.html',
 })
 export class SyllabusNew {
   private readonly schoolYears = inject(SchoolYearsService);
