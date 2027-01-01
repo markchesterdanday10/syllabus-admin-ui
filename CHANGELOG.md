@@ -3,6 +3,21 @@
 Every merge into `master`, newest first. The release workflow writes this file, and `RELEASE.md`
 explains how. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.5.0](https://github.com/markchesterdanday10/syllabus-admin-ui/compare/v0.4.3...v0.5.0) - 2027-01-01
+
+**Merged [#21](https://github.com/markchesterdanday10/syllabus-admin-ui/pull/21):** feat(ssr): render every page on the server\
+Branch `feat/server-side-rendering` · Commit [`4c07889`](https://github.com/markchesterdanday10/syllabus-admin-ui/commit/4c078899930920d031db25ff2ad5f053071c1b8f6dae84f32cf87ee3e25b100b) · Author [@markchesterdanday10](https://github.com/markchesterdanday10)
+
+### Added
+
+- **ssr:** render the public pages on the server ([`13fcfa1`](https://github.com/markchesterdanday10/syllabus-admin-ui/commit/13fcfa150cc27c1e2c428b8abcedffd0db15c09fea238fab0b43e11ed7cde946))
+- **ssr:** render the pages of signed-in users on the server ([`82aa9a8`](https://github.com/markchesterdanday10/syllabus-admin-ui/commit/82aa9a8478d219ccdffc03fc31272e00ba4c80716bd54756b084b66d48f7076b))
+
+### Changed
+
+- **mocks:** let the mock API answer on the server too ([`1f46f82`](https://github.com/markchesterdanday10/syllabus-admin-ui/commit/1f46f82008fd45080eb59e4495c27e6583045b21d2285e69e88fabb714365aba))
+- **mocks:** ask for an image instead of a script ([`4c07889`](https://github.com/markchesterdanday10/syllabus-admin-ui/commit/4c078899930920d031db25ff2ad5f053071c1b8f6dae84f32cf87ee3e25b100b))
+
 ## [0.4.3](https://github.com/markchesterdanday10/syllabus-admin-ui/compare/v0.4.2...v0.4.3) - 2027-01-01
 
 **Merged [#20](https://github.com/markchesterdanday10/syllabus-admin-ui/pull/20):** skill(angular): installed angular skills\
