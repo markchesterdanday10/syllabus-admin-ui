@@ -53,6 +53,7 @@
     "msw": "^3.0.13",
     "postcss": "^8.5.35",
     "prettier": "^3.8.1",
+    "supabase": "^3.8.0",
     "tailwindcss": "^4.3.5",
     "tw-animate-css": "^1.5.0",
     "typescript": "~6.0.2",
