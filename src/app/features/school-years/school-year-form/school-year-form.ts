@@ -6,10 +6,10 @@ import { HlmInput } from '@spartan-ng/helm/input';
 import { toApiError } from '../../../core/http/api-error';
 import { SCHOOL_YEAR_STATUSES, SaveSchoolYearRequest, SchoolYear } from '../../../core/models';
 import { NotifyService } from '../../../core/notify/notify.service';
+import { SCHOOL_YEAR_STATUS_LABELS } from '../../../shared/constant/school-year-status.constant';
 import { FormActions } from '../../../shared/forms/form-actions/form-actions';
 import { submitForm } from '../../../shared/forms/submit-form';
 import { SelectField } from '../../../shared/select-field/select-field';
-import { SCHOOL_YEAR_STATUS_LABELS } from '../school-year-status';
 import { SchoolYearsService } from '../school-years.service';
 
 /** Adds a school year, or edits the one it is given. */
