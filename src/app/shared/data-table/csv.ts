@@ -1,10 +1,5 @@
 import { TableColumn } from '../interface/table.interface';
-
-/** A spreadsheet runs a cell that starts with one of these as a formula. */
-const FORMULA_START = /^[=+\-@\t\r\n]/;
-
-/** Without this mark, Excel does not read the file as UTF-8 and garbles names such as "Peña". */
-const BYTE_ORDER_MARK = '\uFEFF';
+import { BYTE_ORDER_MARK, FORMULA_START } from './csv.constant';
 
 export function toCsv<T>(columns: readonly TableColumn<T>[], rows: readonly T[]): string {
   const lines = [
