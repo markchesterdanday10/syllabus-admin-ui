@@ -13,13 +13,7 @@ import { initials } from './initials';
   imports: [NgIcon],
   providers: [provideIcons({ lucideUser })],
   selector: 'app-avatar',
-  template: `
-    @if (letters(); as letters) {
-      {{ letters }}
-    } @else {
-      <ng-icon name="lucideUser" class="text-base" />
-    }
-  `,
+  templateUrl: './avatar.html',
 })
 export class Avatar {
   readonly name = input.required<string>();
