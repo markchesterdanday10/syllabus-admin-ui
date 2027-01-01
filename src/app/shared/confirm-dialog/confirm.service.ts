@@ -1,16 +1,6 @@
 import { Injector, Service, inject } from '@angular/core';
 import { NotifyService } from '../../core/notify/notify.service';
-
-export interface ConfirmOptions {
-  title: string;
-  message: string;
-  /** Names the action, for example "Delete". */
-  confirmLabel: string;
-  /** Styles the confirm button as dangerous. Use it for what cannot be undone. */
-  destructive?: boolean;
-  /** Runs once the user confirms. The dialog shows progress and stays open until it settles. */
-  action: () => Promise<unknown>;
-}
+import { ConfirmOptions } from '../interface/confirm-options.interface';
 
 /** Asks before doing something. The dialog's code is only loaded the first time it opens. */
 @Service()
