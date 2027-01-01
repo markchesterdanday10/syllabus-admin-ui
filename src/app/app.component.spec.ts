@@ -1,7 +1,7 @@
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { DeferBlockBehavior, TestBed } from '@angular/core/testing';
 import { Router } from '@angular/router';
-import { App } from './app';
+import { AppComponent } from './app.component';
 import { appConfig } from './app.config';
 import { Role, User } from './core/models';
 
@@ -17,7 +17,7 @@ function userWith(role: Role): User {
   };
 }
 
-describe('App', () => {
+describe('AppComponent', () => {
   // The first load can outlast a test's own waiting time on a busy machine.
   beforeAll(
     () =>
@@ -52,7 +52,7 @@ describe('App', () => {
 
   /** Opens an address as a fresh page load, answering the session check. */
   async function open(url: string, role: Role | null): Promise<string> {
-    TestBed.createComponent(App);
+    TestBed.createComponent(AppComponent);
     const router = TestBed.inject(Router);
     const http = TestBed.inject(HttpTestingController);
     const navigation = router.navigateByUrl(url);
@@ -119,7 +119,7 @@ describe('App', () => {
   });
 
   it('shows the not-found page for an unknown address', async () => {
-    const fixture = TestBed.createComponent(App);
+    const fixture = TestBed.createComponent(AppComponent);
     await TestBed.inject(Router).navigateByUrl('/no-such-page');
     await fixture.whenStable();
 
