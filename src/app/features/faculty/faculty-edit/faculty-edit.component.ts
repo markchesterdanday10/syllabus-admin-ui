@@ -3,14 +3,14 @@ import { DetailList } from '../../../shared/detail-list/detail-list';
 import { LoadState } from '../../../shared/load-state/load-state';
 import { PageHeader } from '../../../shared/page-header/page-header';
 import { FacultyService } from '../faculty.service';
-import { FacultyForm } from './faculty-form/faculty-form';
+import { FacultyFormComponent } from './faculty-form/faculty-form.component';
 
 @Component({
-  imports: [DetailList, FacultyForm, LoadState, PageHeader],
+  imports: [DetailList, FacultyFormComponent, LoadState, PageHeader],
   selector: 'app-faculty-edit',
-  templateUrl: './faculty-edit.html',
+  templateUrl: './faculty-edit.component.html',
 })
-export class FacultyEdit {
+export class FacultyEditComponent {
   private readonly faculty = inject(FacultyService);
 
   /** From the route. */

@@ -9,9 +9,9 @@ import { apiFailure } from '../../../shared/forms/testing';
 import { TableQuery } from '../../../shared/interface/table.interface';
 import { syllabusWith, userWith } from '../../syllabi/testing';
 import { FacultyService } from '../faculty.service';
-import { FacultyDetail } from './faculty-detail';
+import { FacultyDetailComponent } from './faculty-detail.component';
 
-describe('FacultyDetail', () => {
+describe('FacultyDetailComponent', () => {
   const get = vi.fn<(id: string) => Promise<User>>();
   const listSyllabi = vi.fn<(id: string, query: TableQuery) => Promise<Page<Syllabus>>>();
   let harness: RouterTestingHarness;
@@ -34,7 +34,7 @@ describe('FacultyDetail', () => {
     TestBed.configureTestingModule({
       providers: [
         provideRouter(
-          [{ path: 'faculty/:id', component: FacultyDetail }],
+          [{ path: 'faculty/:id', component: FacultyDetailComponent }],
           withComponentInputBinding(),
         ),
         { provide: AuthService, useValue: { user: signal<User | null>(testUser({ role })) } },
