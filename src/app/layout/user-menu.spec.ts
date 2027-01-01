@@ -7,6 +7,7 @@ import {
   findDialog,
   findMenu,
   openDialog,
+  nameOf,
   press,
   pressEscape,
 } from '../shared/testing';
@@ -39,7 +40,12 @@ describe('UserMenu', () => {
   });
 
   const trigger = () => (fixture.nativeElement as HTMLElement).querySelector('button');
-  const icon = () => trigger()?.querySelector('app-avatar [aria-hidden=true]') ?? null;
+  const avatar = () => trigger()?.querySelector('app-avatar');
+  const icon = () => avatar()?.querySelector('[aria-hidden=true]') ?? null;
+  const triggerName = () => {
+    const button = trigger();
+    return button && nameOf(button);
+  };
 
   async function openMenu(): Promise<void> {
     trigger()?.focus();
@@ -60,10 +66,11 @@ describe('UserMenu', () => {
     await fixture.whenStable();
   }
 
-  it('shows the initials', () => {
-    expect(trigger()?.textContent.trim()).toBe('JC');
-    expect(trigger()?.getAttribute('aria-label')).toBe('JC Account menu');
+  it('shows the initials, the name and the email address', () => {
+    expect(avatar()?.textContent.trim()).toBe('JC');
     expect(icon()).toBeNull();
+    // The visible text is part of the name, so that people using voice control can say what they see.
+    expect(triggerName()).toMatch(/^Juan Dela Cruz, MSIT\s*juan@example\.com\s*Account menu$/);
   });
 
   it('shows an icon when the name has no initials', async () => {
@@ -71,7 +78,7 @@ describe('UserMenu', () => {
     await fixture.whenStable();
 
     expect(icon()).not.toBeNull();
-    expect(trigger()?.getAttribute('aria-label')).toBe('Account menu');
+    expect(triggerName()).toContain('Account menu');
   });
 
   it('shows who is signed in and names the menu after them', async () => {

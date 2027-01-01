@@ -1,8 +1,11 @@
 import { Component } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { Router, provideRouter } from '@angular/router';
+import { AuthService } from '../core/auth/auth.service';
 import { Role } from '../core/models';
+import { textOf } from '../shared/testing';
 import { Sidebar } from './sidebar';
+import { testUser } from './test-user';
 
 @Component({ template: '' })
 class Page {}
@@ -12,17 +15,27 @@ describe('Sidebar', () => {
 
   async function render(role: Role, url = '/'): Promise<HTMLElement> {
     TestBed.configureTestingModule({
-      providers: [provideRouter([{ path: '**', component: Page }])],
+      providers: [
+        provideRouter([{ path: '**', component: Page }]),
+        { provide: AuthService, useValue: {} },
+      ],
     });
     fixture = TestBed.createComponent(Sidebar);
-    fixture.componentRef.setInput('userRole', role);
+    fixture.componentRef.setInput('user', testUser({ role }));
     await TestBed.inject(Router).navigateByUrl(url);
     await fixture.whenStable();
     return fixture.nativeElement as HTMLElement;
   }
 
   const paths = (element: HTMLElement) =>
-    [...element.querySelectorAll('a')].map((link) => link.getAttribute('href'));
+    [...element.querySelectorAll('nav a')].map((link) => link.getAttribute('href'));
+
+  /** The name of each list, as a screen reader announces it. */
+  const groups = (element: HTMLElement) =>
+    [...element.querySelectorAll('nav ul')].map((list) => {
+      const label = element.querySelector(`[id="${list.getAttribute('aria-labelledby')}"]`);
+      return label && textOf(label);
+    });
 
   const currentLinks = (element: HTMLElement) =>
     [...element.querySelectorAll('[aria-current="page"]')].map((link) => link.getAttribute('href'));
@@ -41,6 +54,27 @@ describe('Sidebar', () => {
 
   it('shows faculty only their own pages', async () => {
     expect(paths(await render('faculty'))).toEqual(['/my-files', '/account']);
+  });
+
+  it('names its groups and leaves out an empty one', async () => {
+    const element = await render('administrator');
+    expect(groups(element)).toEqual(['Manage', 'Personal']);
+
+    fixture.componentRef.setInput('user', testUser({ role: 'faculty' }));
+    await fixture.whenStable();
+    expect(groups(element)).toEqual(['Personal']);
+  });
+
+  it('links the name of the app to the first page', async () => {
+    const home = (await render('faculty')).querySelector('a[href="/"]');
+
+    expect(home?.textContent).toContain('Syllabus Admin');
+  });
+
+  it('shows who is signed in', async () => {
+    const buttons = [...(await render('faculty')).querySelectorAll('button')].map(textOf);
+
+    expect(buttons).toEqual([expect.stringContaining('juan@example.com')]);
   });
 
   it.each([

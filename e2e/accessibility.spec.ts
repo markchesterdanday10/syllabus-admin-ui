@@ -94,9 +94,29 @@ test('open menus and dialogs', async ({ page }) => {
 test('open sidebar on a phone', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 640 });
   await openAs(page, 'admin', '/subjects');
-  await page.getByRole('button', { name: 'Open menu' }).click();
-  await expect(page.getByRole('button', { name: 'Close menu' })).toBeVisible();
+  await page.getByRole('button', { name: 'Toggle sidebar' }).click();
+  await expect(page.getByRole('button', { name: 'Close sidebar' })).toBeVisible();
   await expectNoViolations(page);
+
+  await page.getByRole('button', { name: 'Account menu' }).click();
+  await expect(page.getByRole('menu')).toBeVisible();
+  await expectNoViolations(page, { overlay: true });
+});
+
+test('hidden sidebar stays hidden on reload', async ({ page }) => {
+  await openAs(page, 'admin', '/subjects');
+  const sidebar = page.getByRole('navigation', { name: 'Main' });
+  await expect(sidebar).toBeInViewport();
+
+  await page.getByRole('button', { name: 'Toggle sidebar' }).click();
+  await expect(sidebar).not.toBeInViewport();
+  await expectNoViolations(page);
+
+  await page.reload();
+  await expectHeading(page, 'Subjects');
+  await expect(sidebar).not.toBeInViewport();
+  await page.keyboard.press('Control+b');
+  await expect(sidebar).toBeInViewport();
 });
 
 test('theme follows the system until one is chosen', async ({ page }) => {
