@@ -8,7 +8,7 @@ For AI assistants. Holds only what the code does not make obvious. Not repeated 
 
 - Rebuild of a React + Firebase admin panel. It runs on a mock API while the Express backend is built in the `syllabus-admin-api` repo.
 - Done: 1 foundation, 2 shell and login, 3 shared pieces, 4 subjects and school years, 5 syllabi and My files, 6 faculty and account, 7 dashboard and notifications, 8 browser tests per role and AXE. That completes the roadmap. Spartan/ui then replaced Angular Material on every page, and the frame around the pages took the design of its sidebar block.
-- Separate later sessions: file upload, preview and download, and avatars (people show as initials).
+- Separate later sessions: file upload, preview and download, avatars (people show as initials), and the search box in the header, which does nothing yet.
 
 ## Decisions
 
