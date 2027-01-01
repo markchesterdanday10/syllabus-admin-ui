@@ -9,78 +9,13 @@ import { LoadState } from '../../shared/load-state/load-state';
 import { PageHeader } from '../../shared/page-header/page-header';
 import { StatusChip } from '../../shared/status-chip/status-chip';
 import { ChartCard } from './chart-card/chart-card';
+import { TOP_SUBJECTS } from './dashboard.constant';
 import { DashboardService } from './dashboard.service';
-
-const TOP_SUBJECTS = 10;
 
 @Component({
   imports: [ChartCard, HlmCardImports, LoadState, PageHeader, RouterLink, StatusChip],
   selector: 'app-dashboard',
-  template: `
-    <app-page-header heading="Dashboard" />
-    <app-load-state
-      [loading]="summary.isLoading()"
-      [error]="summary.error()"
-      (retry)="summary.reload()"
-    />
-    @if (loaded(); as loaded) {
-      <!-- One column, or two where both fit. -->
-      <div
-        class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,max(--spacing(80),40%)),1fr))] gap-4"
-      >
-        <app-chart-card
-          heading="Syllabi by status"
-          category="Status"
-          measure="Syllabi"
-          listPath="/syllabi"
-          [rows]="loaded.statuses"
-        />
-        <section hlmCard>
-          <div hlmCardHeader>
-            <h2 hlmCardTitle>Recently updated syllabi</h2>
-          </div>
-          <div hlmCardContent>
-            <!-- Safari drops the list role when there are no markers. -->
-            <ul class="divide-y" role="list">
-              @for (syllabus of loaded.recentSyllabi; track syllabus.id) {
-                <li class="grid justify-items-start gap-1 py-3 wrap-anywhere first:pt-0 last:pb-0">
-                  <a [routerLink]="['/syllabi', syllabus.id]">{{ syllabus.title }}</a>
-                  <span class="text-muted-foreground">
-                    {{ syllabus.author.name }}, {{ formatDate(syllabus.updatedAt) }}
-                  </span>
-                  <app-status-chip [status]="syllabus.status" />
-                </li>
-              } @empty {
-                <li>No syllabi yet.</li>
-              }
-            </ul>
-          </div>
-        </section>
-        <app-chart-card
-          heading="People by department"
-          category="Department"
-          measure="People"
-          [listPath]="isAdmin() ? '/faculty' : undefined"
-          [rows]="loaded.departments"
-        />
-        <app-chart-card
-          heading="Syllabi by school year"
-          category="School year"
-          measure="Syllabi"
-          listPath="/syllabi"
-          [rows]="loaded.schoolYears"
-        />
-        <app-chart-card
-          class="col-span-full"
-          heading="Subjects with the most syllabi"
-          category="Subject"
-          measure="Syllabi"
-          listPath="/syllabi"
-          [rows]="loaded.subjects"
-        />
-      </div>
-    }
-  `,
+  templateUrl: './dashboard.html',
 })
 export class Dashboard {
   private readonly auth = inject(AuthService);
