@@ -14,11 +14,8 @@ import { HlmButton } from '@spartan-ng/helm/button';
 import { AuthService } from '../../../core/auth/auth.service';
 import { toApiError } from '../../../core/http/api-error';
 import { NotifyService } from '../../../core/notify/notify.service';
-import {
-  MIN_PASSWORD_LENGTH,
-  newPassword,
-  passwordConfirmation,
-} from '../../../shared/forms/rules';
+import { MIN_PASSWORD_LENGTH } from '../../../shared/constant/password.constant';
+import { newPassword, passwordConfirmation } from '../../../shared/forms/rules';
 import { SubmitButton } from '../../../shared/forms/submit-button/submit-button';
 import { submitForm } from '../../../shared/forms/submit-form';
 import { PasswordField } from '../../../shared/password-field/password-field';

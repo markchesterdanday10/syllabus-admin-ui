@@ -1,11 +1,8 @@
 import { Component, inject, input, signal } from '@angular/core';
 import { FormField, form, readonly, required } from '@angular/forms/signals';
 import { NotifyService } from '../../../core/notify/notify.service';
-import {
-  MIN_PASSWORD_LENGTH,
-  newPassword,
-  passwordConfirmation,
-} from '../../../shared/forms/rules';
+import { MIN_PASSWORD_LENGTH } from '../../../shared/constant/password.constant';
+import { newPassword, passwordConfirmation } from '../../../shared/forms/rules';
 import { SubmitButton } from '../../../shared/forms/submit-button/submit-button';
 import { PasswordField } from '../../../shared/password-field/password-field';
 import { AccountService } from '../account.service';
