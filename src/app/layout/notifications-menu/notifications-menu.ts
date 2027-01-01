@@ -15,10 +15,10 @@ import { lucideBell, lucideCheckCheck } from '@ng-icons/lucide';
 import { HlmButton } from '@spartan-ng/helm/button';
 import { HlmDropdownMenuImports } from '@spartan-ng/helm/dropdown-menu';
 import { distinctUntilChanged, filter, fromEvent, map, merge } from 'rxjs';
-import { AppNotification } from '../core/models';
-import { NotifyService } from '../core/notify/notify.service';
-import { formatDateTime } from '../shared/format';
-import { NotificationsService } from './notifications.service';
+import { AppNotification } from '../../core/models';
+import { NotifyService } from '../../core/notify/notify.service';
+import { formatDateTime } from '../../shared/format';
+import { NotificationsService } from '../notifications.service';
 
 /**
  * Looks for new notifications when the user does something, not on a timer. A timer would keep the
@@ -28,69 +28,7 @@ import { NotificationsService } from './notifications.service';
   imports: [HlmButton, HlmDropdownMenuImports, NgIcon, RouterLink],
   providers: [provideIcons({ lucideBell, lucideCheckCheck })],
   selector: 'app-notifications-menu',
-  template: `
-    <button
-      hlmBtn
-      variant="ghost"
-      size="icon-lg"
-      class="relative"
-      type="button"
-      align="end"
-      [attr.aria-label]="label()"
-      [hlmDropdownMenuTrigger]="menu"
-      (hlmDropdownMenuOpened)="load()"
-    >
-      <ng-icon name="lucideBell" />
-      @if (unread()) {
-        <span
-          class="bg-destructive text-background absolute -end-1 -top-1 min-w-4 rounded-full px-1 text-[0.625rem]/4 font-semibold"
-          aria-hidden="true"
-          >{{ unread() > 99 ? '99+' : unread() }}</span
-        >
-      }
-    </button>
-    <ng-template #menu>
-      <hlm-dropdown-menu class="w-64 sm:w-72" [attr.aria-label]="emptyMessage() ?? 'Notifications'">
-        @if (emptyMessage(); as message) {
-          <!-- Not a button: a disabled one cannot take the focus, and Escape would not close the menu. -->
-          <div
-            hlmDropdownMenuItem
-            disabled
-            class="text-muted-foreground focus:text-accent-foreground data-disabled:opacity-100"
-          >
-            {{ message }}
-          </div>
-        }
-        @if (unread()) {
-          <button hlmDropdownMenuItem type="button" (triggered)="markAllRead()">
-            <ng-icon name="lucideCheckCheck" />
-            Mark all as read
-          </button>
-          <hlm-dropdown-menu-separator />
-        }
-        <!-- Low enough for the menu to fit below its button. -->
-        <div class="max-h-[min(26rem,60dvh)] overflow-y-auto">
-          @for (notification of notifications(); track notification.id) {
-            <a
-              hlmDropdownMenuItem
-              class="flex-col items-start gap-0.5 py-1.5 wrap-anywhere"
-              [routerLink]="['/my-files', notification.syllabusId]"
-              (click)="markRead(notification)"
-            >
-              @if (!notification.read) {
-                <span class="text-primary font-medium">Unread</span>
-              }
-              <span class="font-medium">{{ notification.title }}</span>
-              <span>{{ notification.message }}</span>
-              <span class="text-muted-foreground">{{
-                formatDateTime(notification.createdAt)
-              }}</span>
-            </a>
-          }
-        </div>
-      </hlm-dropdown-menu>
-    </ng-template>
-  `,
+  templateUrl: './notifications-menu.html',
 })
 export class NotificationsMenu {
   private readonly document = inject(DOCUMENT);

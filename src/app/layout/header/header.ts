@@ -7,7 +7,7 @@ import { HlmSidebarService, HlmSidebarTrigger } from '@spartan-ng/helm/sidebar';
 import { ThemeMenu } from '../../shared/theme-menu/theme-menu';
 import { Breadcrumb } from '../breadcrumb/breadcrumb';
 import { LoadingBar } from '../loading-bar/loading-bar';
-import { NotificationsMenu } from '../notifications-menu';
+import { NotificationsMenu } from '../notifications-menu/notifications-menu';
 
 @Component({
   imports: [
