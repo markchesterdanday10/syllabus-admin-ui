@@ -1,8 +1,9 @@
 import { inject } from '@angular/core';
 import { Routes } from '@angular/router';
-import { homePath, REVIEWER_ROLES } from './core/auth/access';
+import { homePath } from './core/auth/access';
 import { roleGuard, signedInGuard, signedOutGuard } from './core/auth/auth.guards';
 import { AuthService } from './core/auth/auth.service';
+import { REVIEWER_ROLES } from './shared/constant/role.constant';
 
 /** Redirects are resolved before guards run, so this has to wait for the session itself. */
 async function redirectHome(): Promise<string> {
