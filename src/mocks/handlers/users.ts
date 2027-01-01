@@ -27,22 +27,24 @@ const USER_LIST: ListDefinition<User> = {
 };
 
 export const userHandlers = [
-  route('get', '/users', ({ query }) => {
-    const reader = requireRole('administrator', 'area-chair');
+  route('get', '/users', ({ query, sessionUserId }) => {
+    const reader = requireRole(sessionUserId, 'administrator', 'area-chair');
     const visible = db.users.filter((user) => canRead(reader, user)).map(toUser);
     return json<Page<User>>(listPage(visible, query, USER_LIST));
   }),
 
-  route('get', '/users/:id', ({ id }) => json<User>(toUser(requireReadableUser(id)))),
+  route('get', '/users/:id', ({ id, sessionUserId }) =>
+    json<User>(toUser(requireReadableUser(sessionUserId, id))),
+  ),
 
-  route('get', '/users/:id/syllabi', ({ id, query }) => {
-    const author = requireReadableUser(id);
+  route('get', '/users/:id/syllabi', ({ id, query, sessionUserId }) => {
+    const author = requireReadableUser(sessionUserId, id);
     const syllabi = db.syllabi.filter(({ authorId }) => authorId === author.id).map(toSyllabus);
     return json<Page<Syllabus>>(listPage(syllabi, query, SYLLABUS_LIST));
   }),
 
-  route('patch', '/users/:id', async ({ id, readBody }) => {
-    requireRole('administrator');
+  route('patch', '/users/:id', async ({ id, readBody, sessionUserId }) => {
+    requireRole(sessionUserId, 'administrator');
     const user = findUser(id);
     const changes = parsePatch<UpdateUserRequest>(await readBody(), {
       employeeId: text(LIMITS.employeeId),
@@ -68,8 +70,8 @@ function findUser(id: string): UserRecord {
   return user;
 }
 
-function requireReadableUser(id: string): UserRecord {
-  const reader = requireRole('administrator', 'area-chair');
+function requireReadableUser(sessionUserId: string | undefined, id: string): UserRecord {
+  const reader = requireRole(sessionUserId, 'administrator', 'area-chair');
   const user = findUser(id);
   if (!canRead(reader, user)) {
     throw forbidden();

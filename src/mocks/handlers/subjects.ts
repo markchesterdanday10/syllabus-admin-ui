@@ -19,18 +19,18 @@ const SUBJECT_LIST: ListDefinition<Subject> = {
 };
 
 export const subjectHandlers = [
-  route('get', '/subjects', ({ query }) => {
-    requireUser();
+  route('get', '/subjects', ({ query, sessionUserId }) => {
+    requireUser(sessionUserId);
     return json<Page<Subject>>(listPage(db.subjects, query, SUBJECT_LIST));
   }),
 
-  route('get', '/subjects/:id', ({ id }) => {
-    requireUser();
+  route('get', '/subjects/:id', ({ id, sessionUserId }) => {
+    requireUser(sessionUserId);
     return json<Subject>(findSubject(id));
   }),
 
-  route('post', '/subjects', async ({ readBody }) => {
-    requireRole('administrator');
+  route('post', '/subjects', async ({ readBody, sessionUserId }) => {
+    requireRole(sessionUserId, 'administrator');
     const values = parseSubject(await readBody());
     requireUniqueCourseCode(values.courseCode);
     const createdAt = timestamp();
@@ -39,8 +39,8 @@ export const subjectHandlers = [
     return json<Subject>(subject, 201);
   }),
 
-  route('put', '/subjects/:id', async ({ id, readBody }) => {
-    requireRole('administrator');
+  route('put', '/subjects/:id', async ({ id, readBody, sessionUserId }) => {
+    requireRole(sessionUserId, 'administrator');
     const subject = findSubject(id);
     const values = parseSubject(await readBody());
     requireUniqueCourseCode(values.courseCode, subject.id);
@@ -48,8 +48,8 @@ export const subjectHandlers = [
     return json<Subject>(subject);
   }),
 
-  route('delete', '/subjects/:id', ({ id }) => {
-    requireRole('administrator');
+  route('delete', '/subjects/:id', ({ id, sessionUserId }) => {
+    requireRole(sessionUserId, 'administrator');
     const subject = findSubject(id);
     if (db.syllabi.some(({ subjectId }) => subjectId === subject.id)) {
       throw conflict('This subject is still used by a syllabus.');

@@ -7,4 +7,8 @@ export const environment: AppEnvironment = {
     const { startMockApi } = await import('../mocks/browser');
     await startMockApi();
   },
+  prepareServer: async () => {
+    const { startServerMockApi } = await import('../mocks/node');
+    startServerMockApi();
+  },
 };

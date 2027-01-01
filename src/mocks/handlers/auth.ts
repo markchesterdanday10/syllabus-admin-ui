@@ -70,13 +70,15 @@ export const authHandlers = [
     return json<Session>({ user: toUser(user) }, 201);
   }),
 
-  route('post', '/auth/logout', () => {
-    requireUser();
+  route('post', '/auth/logout', ({ sessionUserId }) => {
+    requireUser(sessionUserId);
     endSession();
     return noContent();
   }),
 
-  route('get', '/auth/session', () => json<Session>({ user: toUser(requireUser()) })),
+  route('get', '/auth/session', ({ sessionUserId }) =>
+    json<Session>({ user: toUser(requireUser(sessionUserId)) }),
+  ),
 
   route('post', '/auth/forgot-password', async ({ readBody }) => {
     const request = parseBody<ForgotPasswordRequest>(await readBody(), { email });

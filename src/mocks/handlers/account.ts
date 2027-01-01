@@ -24,8 +24,8 @@ import {
 } from '../validation';
 
 export const accountHandlers = [
-  route('patch', '/account', async ({ readBody }) => {
-    const user = requireUser();
+  route('patch', '/account', async ({ readBody, sessionUserId }) => {
+    const user = requireUser(sessionUserId);
     const changes = parsePatch<UpdateProfileRequest>(await readBody(), {
       employeeId: text(LIMITS.employeeId),
       name: text(LIMITS.name),
@@ -40,8 +40,8 @@ export const accountHandlers = [
     return json<User>(toUser(user));
   }),
 
-  route('put', '/account/email', async ({ readBody }) => {
-    const user = requireUser();
+  route('put', '/account/email', async ({ readBody, sessionUserId }) => {
+    const user = requireUser(sessionUserId);
     const request = parseBody<ChangeEmailRequest>(await readBody(), {
       email,
       currentPassword: existingPassword,
@@ -52,8 +52,8 @@ export const accountHandlers = [
     return json<User>(toUser(user));
   }),
 
-  route('put', '/account/password', async ({ readBody }) => {
-    const user = requireUser();
+  route('put', '/account/password', async ({ readBody, sessionUserId }) => {
+    const user = requireUser(sessionUserId);
     const request = parseBody<ChangePasswordRequest>(await readBody(), {
       currentPassword: existingPassword,
       newPassword,
@@ -63,8 +63,8 @@ export const accountHandlers = [
     return noContent();
   }),
 
-  route('delete', '/account', async ({ readBody }) => {
-    const user = requireUser();
+  route('delete', '/account', async ({ readBody, sessionUserId }) => {
+    const user = requireUser(sessionUserId);
     const request = parseBody<DeleteAccountRequest>(await readBody(), {
       currentPassword: existingPassword,
     });

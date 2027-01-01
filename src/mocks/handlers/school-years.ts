@@ -24,18 +24,18 @@ const SCHOOL_YEAR_LIST: ListDefinition<SchoolYear> = {
 };
 
 export const schoolYearHandlers = [
-  route('get', '/school-years', ({ query }) => {
-    requireUser();
+  route('get', '/school-years', ({ query, sessionUserId }) => {
+    requireUser(sessionUserId);
     return json<Page<SchoolYear>>(listPage(db.schoolYears, query, SCHOOL_YEAR_LIST));
   }),
 
-  route('get', '/school-years/:id', ({ id }) => {
-    requireUser();
+  route('get', '/school-years/:id', ({ id, sessionUserId }) => {
+    requireUser(sessionUserId);
     return json<SchoolYear>(findSchoolYear(id));
   }),
 
-  route('post', '/school-years', async ({ readBody }) => {
-    requireRole('administrator');
+  route('post', '/school-years', async ({ readBody, sessionUserId }) => {
+    requireRole(sessionUserId, 'administrator');
     const values = parseSchoolYear(await readBody());
     const title = uniqueTitle(values);
     const schoolYear: SchoolYear = { ...values, title, id: newId(), createdAt: timestamp() };
@@ -43,8 +43,8 @@ export const schoolYearHandlers = [
     return json<SchoolYear>(schoolYear, 201);
   }),
 
-  route('put', '/school-years/:id', async ({ id, readBody }) => {
-    requireRole('administrator');
+  route('put', '/school-years/:id', async ({ id, readBody, sessionUserId }) => {
+    requireRole(sessionUserId, 'administrator');
     const schoolYear = findSchoolYear(id);
     const values = parseSchoolYear(await readBody());
     const title = uniqueTitle(values, schoolYear.id);
@@ -52,8 +52,8 @@ export const schoolYearHandlers = [
     return json<SchoolYear>(schoolYear);
   }),
 
-  route('delete', '/school-years/:id', ({ id }) => {
-    requireRole('administrator');
+  route('delete', '/school-years/:id', ({ id, sessionUserId }) => {
+    requireRole(sessionUserId, 'administrator');
     const schoolYear = findSchoolYear(id);
     if (db.syllabi.some(({ schoolYearId }) => schoolYearId === schoolYear.id)) {
       throw conflict('This school year is still used by a syllabus.');
