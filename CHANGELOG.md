@@ -3,6 +3,19 @@
 Every merge into `master`, newest first. The release workflow writes this file, and `RELEASE.md`
 explains how. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.4.0](https://github.com/markchesterdanday10/syllabus-admin-ui/compare/v0.3.1...v0.4.0) - 2027-01-01
+
+**Merged [#17](https://github.com/markchesterdanday10/syllabus-admin-ui/pull/17):** feat: follow spartan's sidebar with a sticky header\
+Branch `feat/sidebar-sticky-header` · Commit [`83ebefc`](https://github.com/markchesterdanday10/syllabus-admin-ui/commit/83ebefc8363c247da9fe72b4290e0efcba0e036f43507b8774f2409fdf78431b) · Author [@markchesterdanday10](https://github.com/markchesterdanday10)
+
+### Added
+
+- **layout:** follow spartan's sidebar with a sticky header ([`170f527`](https://github.com/markchesterdanday10/syllabus-admin-ui/commit/170f5272d50d46ecfbacbfd4be3526e738fff9fa65ce77265bda37cfe334afab))
+- **layout:** go back with the breadcrumb instead of a link on the page ([`d4fa34e`](https://github.com/markchesterdanday10/syllabus-admin-ui/commit/d4fa34e73f043cccd8a8ac81d70b65e5a1390eb783c7e01b333bd9e27a934d25))
+- **layout:** add a search box to the header ([`1db5c16`](https://github.com/markchesterdanday10/syllabus-admin-ui/commit/1db5c162051d998a8dbc4950b268afd3b288252922e908494d4d65ff19a05d13))
+- **theme:** use Geist, the font of spartan's own site ([`06aba7a`](https://github.com/markchesterdanday10/syllabus-admin-ui/commit/06aba7a14974f85e86caec3ab8be244f348106ef3c25038b00c03f60abc4ebe6))
+- **layout:** match the text size of spartan's block ([`83ebefc`](https://github.com/markchesterdanday10/syllabus-admin-ui/commit/83ebefc8363c247da9fe72b4290e0efcba0e036f43507b8774f2409fdf78431b))
+
 ## [0.3.1](https://github.com/markchesterdanday10/syllabus-admin-ui/compare/v0.3.0...v0.3.1) - 2026-12-30
 
 **Merged [#16](https://github.com/markchesterdanday10/syllabus-admin-ui/pull/16):** ci: only run the tests and the build\
