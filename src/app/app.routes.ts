@@ -31,7 +31,8 @@ export const routes: Routes = [
           {
             path: 'dashboard',
             title: 'Dashboard',
-            loadComponent: () => import('./features/dashboard/dashboard').then((m) => m.Dashboard),
+            loadComponent: () =>
+              import('./features/dashboard/dashboard.component').then((m) => m.DashboardComponent),
           },
           {
             path: 'syllabi',

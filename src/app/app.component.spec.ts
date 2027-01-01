@@ -25,7 +25,7 @@ describe('AppComponent', () => {
         import('./layout/shell/shell'),
         import('./features/auth/login/login.component'),
         import('./features/account/account.component'),
-        import('./features/dashboard/dashboard'),
+        import('./features/dashboard/dashboard.component'),
         import('./features/faculty/faculty.routes'),
         import('./features/faculty/faculty-detail/faculty-detail'),
         import('./features/faculty/faculty-list/faculty-list'),

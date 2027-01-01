@@ -8,16 +8,16 @@ import { ChartRow } from '../../shared/interface/chart.interface';
 import { LoadState } from '../../shared/load-state/load-state';
 import { PageHeader } from '../../shared/page-header/page-header';
 import { StatusChip } from '../../shared/status-chip/status-chip';
-import { ChartCard } from './chart-card/chart-card';
+import { ChartCardComponent } from './chart-card/chart-card.component';
 import { TOP_SUBJECTS } from './dashboard.constant';
 import { DashboardService } from './dashboard.service';
 
 @Component({
-  imports: [ChartCard, HlmCardImports, LoadState, PageHeader, RouterLink, StatusChip],
+  imports: [ChartCardComponent, HlmCardImports, LoadState, PageHeader, RouterLink, StatusChip],
   selector: 'app-dashboard',
-  templateUrl: './dashboard.html',
+  templateUrl: './dashboard.component.html',
 })
-export class Dashboard {
+export class DashboardComponent {
   private readonly auth = inject(AuthService);
   private readonly dashboard = inject(DashboardService);
 
