@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { Router, provideRouter } from '@angular/router';
-import { AuthService } from '../core/auth/auth.service';
-import { NotifyService } from '../core/notify/notify.service';
+import { AuthService } from '../../core/auth/auth.service';
+import { NotifyService } from '../../core/notify/notify.service';
 import {
   chooseMenuItem,
   findDialog,
@@ -10,8 +10,8 @@ import {
   nameOf,
   press,
   pressEscape,
-} from '../shared/testing';
-import { testUser } from './test-user';
+} from '../../shared/testing';
+import { testUser } from '../test-user';
 import { UserMenu } from './user-menu';
 
 describe('UserMenu', () => {
@@ -21,7 +21,7 @@ describe('UserMenu', () => {
   let navigate: ReturnType<typeof vi.spyOn>;
 
   // The first load can outlast a test's own waiting time on a busy machine.
-  beforeAll(() => import('../shared/confirm-dialog/confirm-dialog'), 30_000);
+  beforeAll(() => import('../../shared/confirm-dialog/confirm-dialog'), 30_000);
 
   beforeEach(async () => {
     auth.logout.mockReset().mockResolvedValue();
