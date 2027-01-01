@@ -1,20 +1,9 @@
 import type { ComponentType } from '@angular/cdk/portal';
 import { inject, Injectable, type TemplateRef } from '@angular/core';
-import {
-  type BrnDialogOptions,
-  type BrnDialogRef,
-  BrnDialogService,
-  cssClassesToArray,
-} from '@spartan-ng/brain/dialog';
+import { type BrnDialogRef, BrnDialogService, cssClassesToArray } from '@spartan-ng/brain/dialog';
 import { HlmDialogContent } from './hlm-dialog-content';
-import { hlmDialogOverlayClass } from './hlm-dialog-overlay';
-
-export type HlmDialogOptions<DialogContext = unknown> = BrnDialogOptions & {
-  contentClass?: string;
-  showCloseButton?: boolean;
-  closeLabel?: string;
-  context?: DialogContext;
-};
+import { hlmDialogOverlayClass } from './hlm-dialog-overlay.constant';
+import type { HlmDialogOptions } from './hlm-dialog.service.type';
 
 @Injectable({
   providedIn: 'root',

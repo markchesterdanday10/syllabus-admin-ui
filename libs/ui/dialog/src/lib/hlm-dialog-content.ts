@@ -1,5 +1,4 @@
 import type { BooleanInput } from '@angular/cdk/coercion';
-import type { ComponentType } from '@angular/cdk/portal';
 import { NgComponentOutlet } from '@angular/common';
 import {
   booleanAttribute,
@@ -16,13 +15,7 @@ import { HlmButton } from '@spartan-ng/helm/button';
 
 import { classes } from '@spartan-ng/helm/utils';
 import { HlmDialogClose } from './hlm-dialog-close';
-
-type HlmDialogContentContext = {
-  $component?: ComponentType<unknown>;
-  $dynamicComponentClass?: string;
-  $showCloseButton?: boolean;
-  $closeLabel?: string;
-};
+import type { HlmDialogContentContext } from './hlm-dialog-content.type';
 
 @Component({
   selector: 'hlm-dialog-content',
@@ -34,20 +27,7 @@ type HlmDialogContentContext = {
     'data-slot': 'dialog-content',
     '[attr.data-state]': 'state()',
   },
-  template: `
-    @if (component) {
-      <ng-container [ngComponentOutlet]="component" />
-    } @else {
-      <ng-content />
-    }
-
-    @if (showCloseButton()) {
-      <button hlmBtn variant="ghost" size="icon-sm" class="absolute end-2 top-2" hlmDialogClose>
-        <span class="sr-only">{{ closeLabel() }}</span>
-        <ng-icon name="lucideX" />
-      </button>
-    }
-  `,
+  templateUrl: './hlm-dialog-content.html',
 })
 export class HlmDialogContent {
   private readonly _dialogRef = inject(BrnDialogRef);

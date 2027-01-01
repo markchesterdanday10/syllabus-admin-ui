@@ -16,10 +16,12 @@ export * from './lib/hlm-dialog-description';
 export * from './lib/hlm-dialog-footer';
 export * from './lib/hlm-dialog-header';
 export * from './lib/hlm-dialog-overlay';
+export * from './lib/hlm-dialog-overlay.constant';
 export * from './lib/hlm-dialog-portal';
 export * from './lib/hlm-dialog-title';
 export * from './lib/hlm-dialog-trigger';
 export * from './lib/hlm-dialog.service';
+export * from './lib/hlm-dialog.service.type';
 
 export const HlmDialogImports = [
   HlmDialog,
