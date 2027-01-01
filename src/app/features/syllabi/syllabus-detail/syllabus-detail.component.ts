@@ -14,10 +14,10 @@ import { StatusChip } from '../../../shared/status-chip/status-chip';
 import { canOpenFaculty } from '../../faculty/faculty-access';
 import { SyllabiService } from '../syllabi.service';
 import { canEditSyllabus } from '../syllabus-access';
-import { SyllabusComments } from '../syllabus-comments/syllabus-comments';
-import { SyllabusVersions } from '../syllabus-versions/syllabus-versions';
+import { SyllabusCommentsComponent } from '../syllabus-comments/syllabus-comments.component';
+import { SyllabusVersionsComponent } from '../syllabus-versions/syllabus-versions.component';
 import { formatFileSize } from './file-size';
-import { StatusMenu } from './status-menu/status-menu';
+import { StatusMenuComponent } from './status-menu/status-menu.component';
 
 @Component({
   imports: [
@@ -27,14 +27,14 @@ import { StatusMenu } from './status-menu/status-menu';
     PageHeader,
     RouterLink,
     StatusChip,
-    StatusMenu,
-    SyllabusComments,
-    SyllabusVersions,
+    StatusMenuComponent,
+    SyllabusCommentsComponent,
+    SyllabusVersionsComponent,
   ],
   selector: 'app-syllabus-detail',
-  templateUrl: './syllabus-detail.html',
+  templateUrl: './syllabus-detail.component.html',
 })
-export class SyllabusDetail {
+export class SyllabusDetailComponent {
   private readonly auth = inject(AuthService);
   private readonly confirm = inject(ConfirmService);
   private readonly notify = inject(NotifyService);

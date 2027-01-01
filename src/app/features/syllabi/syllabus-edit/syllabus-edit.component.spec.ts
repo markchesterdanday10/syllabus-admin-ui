@@ -10,10 +10,10 @@ import { schoolYearWith } from '../../school-years/testing';
 import { SubjectsService } from '../../subjects/subjects.service';
 import { subjectWith } from '../../subjects/testing';
 import { SyllabiService } from '../syllabi.service';
-import { SyllabusForm } from '../syllabus-form/syllabus-form';
+import { SyllabusFormComponent } from '../syllabus-form/syllabus-form.component';
 import { fileNote, linksNamed } from '../syllabus-form/testing';
 import { syllabusWith, userWith } from '../testing';
-import { SyllabusEdit } from './syllabus-edit';
+import { SyllabusEditComponent } from './syllabus-edit.component';
 
 const FILE = { name: 'web-fundamentals.pdf', mimeType: 'application/pdf', sizeBytes: 1000 };
 const SUBJECTS = [
@@ -27,15 +27,15 @@ const SCHOOL_YEARS = [
   schoolYearWith({ id: 'y3', title: 'SY 2025-2026', status: 'closed' }),
 ];
 
-describe('SyllabusEdit', () => {
+describe('SyllabusEditComponent', () => {
   const get = vi.fn<(id: string) => Promise<Syllabus>>();
   const update = vi.fn();
   const listSubjects = vi.fn();
   const listSchoolYears = vi.fn();
   const success = vi.fn();
   const user = signal<User | null>(null);
-  let fixture: ComponentFixture<SyllabusEdit>;
-  let page: FormPage<SyllabusEdit>;
+  let fixture: ComponentFixture<SyllabusEditComponent>;
+  let page: FormPage<SyllabusEditComponent>;
 
   beforeEach(() => {
     vi.resetAllMocks();
@@ -54,7 +54,7 @@ describe('SyllabusEdit', () => {
         { provide: SyllabiService, useValue: { get, update } },
       ],
     });
-    fixture = TestBed.createComponent(SyllabusEdit);
+    fixture = TestBed.createComponent(SyllabusEditComponent);
     fixture.componentRef.setInput('areaPath', '/my-files');
     fixture.componentRef.setInput('id', 'x1');
     page = new FormPage(fixture);
@@ -204,7 +204,7 @@ describe('SyllabusEdit', () => {
   });
 });
 
-describe('SyllabusForm', () => {
+describe('SyllabusFormComponent', () => {
   it('keeps what was typed when the same syllabus arrives again', async () => {
     TestBed.configureTestingModule({
       providers: [
@@ -213,7 +213,7 @@ describe('SyllabusForm', () => {
         { provide: SyllabiService, useValue: {} },
       ],
     });
-    const fixture = TestBed.createComponent(SyllabusForm);
+    const fixture = TestBed.createComponent(SyllabusFormComponent);
     fixture.componentRef.setInput('areaPath', '/my-files');
     fixture.componentRef.setInput('subjects', SUBJECTS);
     fixture.componentRef.setInput('schoolYears', SCHOOL_YEARS);

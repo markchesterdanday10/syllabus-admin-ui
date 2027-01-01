@@ -18,9 +18,9 @@ import { SyllabiService } from '../../syllabi.service';
   imports: [HlmButton, HlmDropdownMenuImports, HlmSpinner, NgIcon],
   providers: [provideIcons({ lucideChevronDown })],
   selector: 'app-status-menu',
-  templateUrl: './status-menu.html',
+  templateUrl: './status-menu.component.html',
 })
-export class StatusMenu {
+export class StatusMenuComponent {
   private readonly destroyRef = inject(DestroyRef);
   private readonly notify = inject(NotifyService);
   private readonly syllabi = inject(SyllabiService);

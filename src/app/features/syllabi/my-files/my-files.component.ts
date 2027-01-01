@@ -5,14 +5,14 @@ import { AuthService } from '../../../core/auth/auth.service';
 import { TableQuery } from '../../../shared/interface/table.interface';
 import { PageHeader } from '../../../shared/page-header/page-header';
 import { SyllabiService } from '../syllabi.service';
-import { SyllabusTable } from '../syllabus-list/syllabus-table/syllabus-table';
+import { SyllabusTableComponent } from '../syllabus-list/syllabus-table/syllabus-table.component';
 
 @Component({
-  imports: [HlmButton, PageHeader, RouterLink, SyllabusTable],
+  imports: [HlmButton, PageHeader, RouterLink, SyllabusTableComponent],
   selector: 'app-my-files',
-  templateUrl: './my-files.html',
+  templateUrl: './my-files.component.html',
 })
-export class MyFiles {
+export class MyFilesComponent {
   private readonly auth = inject(AuthService);
   private readonly syllabi = inject(SyllabiService);
 

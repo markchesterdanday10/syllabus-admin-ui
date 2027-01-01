@@ -7,12 +7,12 @@ import { SubjectsService } from '../../subjects/subjects.service';
 import { subjectWith } from '../../subjects/testing';
 import { SyllabiService } from '../syllabi.service';
 import { fileNote, linksNamed } from '../syllabus-form/testing';
-import { SyllabusNew } from './syllabus-new';
+import { SyllabusNewComponent } from './syllabus-new.component';
 
 const MY_FILES = { areaPath: '/my-files' };
 const SYLLABI = { areaPath: '/syllabi' };
 
-describe('SyllabusNew', () => {
+describe('SyllabusNewComponent', () => {
   const create = vi.fn();
   const listSubjects = vi.fn();
   const listSchoolYears = vi.fn();
@@ -40,9 +40,10 @@ describe('SyllabusNew', () => {
     });
   });
 
-  const open = (area = MY_FILES) => openFormPage(SyllabusNew, {}, { apiError, success }, area);
+  const open = (area = MY_FILES) =>
+    openFormPage(SyllabusNewComponent, {}, { apiError, success }, area);
 
-  async function fillIn(page: FormPage<SyllabusNew>): Promise<void> {
+  async function fillIn(page: FormPage<SyllabusNewComponent>): Promise<void> {
     await page.type('Title', ' Day section ');
     await page.choose('Subject', 'WEB-201: Mobile Apps');
     await page.choose('School year', 'SY 2026-2027');

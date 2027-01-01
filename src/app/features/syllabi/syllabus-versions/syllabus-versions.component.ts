@@ -10,9 +10,9 @@ import { SyllabiService } from '../syllabi.service';
   host: { class: 'block max-w-160' },
   imports: [DetailList, LoadState, StatusChip],
   selector: 'app-syllabus-versions',
-  templateUrl: './syllabus-versions.html',
+  templateUrl: './syllabus-versions.component.html',
 })
-export class SyllabusVersions {
+export class SyllabusVersionsComponent {
   private readonly syllabi = inject(SyllabiService);
 
   readonly syllabusId = input.required<string>();

@@ -4,13 +4,13 @@ import { SyllabusComment } from '../../../core/models';
 import { formatDateTime } from '../../../shared/format';
 import { FormPage, apiFailure, openFormPage } from '../../../shared/forms/testing';
 import { SyllabiService } from '../syllabi.service';
-import { SyllabusComments } from './syllabus-comments';
+import { SyllabusCommentsComponent } from './syllabus-comments.component';
 
 const LABEL = 'Add a comment';
 const syllabusId = signal('x1');
 
 @Component({
-  imports: [SyllabusComments],
+  imports: [SyllabusCommentsComponent],
   selector: 'app-host',
   template: `<app-syllabus-comments [syllabusId]="syllabusId()" />`,
 })
@@ -36,7 +36,7 @@ function deferred<T>() {
   return { promise, resolve };
 }
 
-describe('SyllabusComments', () => {
+describe('SyllabusCommentsComponent', () => {
   const listComments = vi.fn();
   const addComment = vi.fn();
   const apiError = vi.fn();

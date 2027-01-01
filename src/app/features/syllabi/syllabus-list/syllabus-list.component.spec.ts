@@ -6,14 +6,14 @@ import { findButton, press } from '../../../shared/testing';
 import { syllabusWith, userWith } from '../testing';
 import { ListApi, openList, pageOf, SCHOOL_YEARS, SUBJECTS } from './testing';
 
-describe('SyllabusList', () => {
+describe('SyllabusListComponent', () => {
   const list = vi.fn<ListApi['list']>();
   const schoolYears = vi.fn<ListApi['schoolYears']>();
   const subjects = vi.fn<ListApi['subjects']>();
   let page: FormPage<unknown>;
 
   // The first load can outlast a test's own waiting time on a busy machine.
-  beforeAll(() => import('./syllabus-list'), 30_000);
+  beforeAll(() => import('./syllabus-list.component'), 30_000);
 
   beforeEach(() => {
     list.mockReset().mockResolvedValue(pageOf(syllabusWith()));

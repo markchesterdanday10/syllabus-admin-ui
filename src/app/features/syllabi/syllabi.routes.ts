@@ -5,13 +5,15 @@ const SYLLABUS_PAGES: Routes = [
   {
     path: ':id',
     title: 'Syllabus',
-    loadComponent: () => import('./syllabus-detail/syllabus-detail').then((m) => m.SyllabusDetail),
+    loadComponent: () =>
+      import('./syllabus-detail/syllabus-detail.component').then((m) => m.SyllabusDetailComponent),
   },
   {
     path: ':id/edit',
     title: 'Edit syllabus',
     data: { parentTitle: 'Syllabus' },
-    loadComponent: () => import('./syllabus-edit/syllabus-edit').then((m) => m.SyllabusEdit),
+    loadComponent: () =>
+      import('./syllabus-edit/syllabus-edit.component').then((m) => m.SyllabusEditComponent),
   },
 ];
 
@@ -26,13 +28,15 @@ export const SYLLABI_ROUTES: Routes = [
       {
         path: '',
         title: 'Syllabi',
-        loadComponent: () => import('./syllabus-list/syllabus-list').then((m) => m.SyllabusList),
+        loadComponent: () =>
+          import('./syllabus-list/syllabus-list.component').then((m) => m.SyllabusListComponent),
       },
       {
         path: 'new',
         title: 'Add syllabus',
         canActivate: [roleGuard(['administrator'])],
-        loadComponent: () => import('./syllabus-new/syllabus-new').then((m) => m.SyllabusNew),
+        loadComponent: () =>
+          import('./syllabus-new/syllabus-new.component').then((m) => m.SyllabusNewComponent),
       },
       ...SYLLABUS_PAGES,
     ],
@@ -48,12 +52,14 @@ export const MY_FILES_ROUTES: Routes = [
       {
         path: '',
         title: 'My files',
-        loadComponent: () => import('./my-files/my-files').then((m) => m.MyFiles),
+        loadComponent: () =>
+          import('./my-files/my-files.component').then((m) => m.MyFilesComponent),
       },
       {
         path: 'new',
         title: 'Add syllabus',
-        loadComponent: () => import('./syllabus-new/syllabus-new').then((m) => m.SyllabusNew),
+        loadComponent: () =>
+          import('./syllabus-new/syllabus-new.component').then((m) => m.SyllabusNewComponent),
       },
       ...SYLLABUS_PAGES,
     ],
