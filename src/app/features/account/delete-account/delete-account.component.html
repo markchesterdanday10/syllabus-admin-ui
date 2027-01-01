@@ -1,6 +1,6 @@
 <h2 class="mt-8 mb-3 text-base font-semibold">Delete account</h2>
 <p>Your syllabi and comments are kept. You will not be able to log in again.</p>
-<form class="mt-4 flex flex-col gap-4" novalidate (submit)="submit($event)">
+<form class="mt-4 flex flex-col gap-4" novalidate (submit)="submit()">
   <!-- Tells password managers whose password this is. -->
   <input hidden readonly autocomplete="username" [value]="email()" />
 

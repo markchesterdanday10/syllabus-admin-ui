@@ -31,8 +31,7 @@ export class ForgotPasswordComponent {
     effect(() => this.confirmation()?.nativeElement.focus());
   }
 
-  protected async submit(event: Event): Promise<void> {
-    event.preventDefault();
+  protected async submit(): Promise<void> {
     await submitForm(
       this.form,
       async () => {

@@ -1,4 +1,4 @@
-import { contentChild, Directive, ElementRef, inject } from '@angular/core';
+import { afterNextRender, contentChild, Directive, ElementRef, inject } from '@angular/core';
 import {
   BrnPopover,
   provideBrnPopoverConfig,
@@ -46,9 +46,11 @@ export class HlmSelect {
     classes(() => 'block');
 
     // Ours. To show what is wrong, a form calls `focus()` on this element, but only the button inside
-    // can take the focus.
+    // can take the focus. Elements on the server do not allow this, and never get the focus.
     const element = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
-    element.focus = (options) => this.focus(options);
+    afterNextRender(() => {
+      element.focus = (options) => this.focus(options);
+    });
   }
 
   public focus(options?: FocusOptions): void {

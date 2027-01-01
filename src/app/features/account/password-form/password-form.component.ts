@@ -38,7 +38,6 @@ export class PasswordFormComponent {
   );
 
   protected async submit(event: SubmitEvent): Promise<void> {
-    event.preventDefault();
     await submitAndEmpty(
       event,
       this.form,

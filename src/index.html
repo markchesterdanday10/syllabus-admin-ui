@@ -27,6 +27,9 @@
         }
         root.classList.toggle('dark', isDark);
       }
+      // The app sends every form itself. The server's page shows them before it can, and the browser
+      // would then put a password in the address. Angular repeats the submit once it is ready.
+      addEventListener('submit', (event) => event.preventDefault(), { capture: true });
     </script>
   </head>
   <body>

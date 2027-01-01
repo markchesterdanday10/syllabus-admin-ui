@@ -1,9 +1,11 @@
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
+import { REQUEST, TransferState } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { User } from '../models';
 import { NotifyService } from '../notify/notify.service';
 import { AuthService } from './auth.service';
+import { SESSION_STATE } from './auth.service.constant';
 
 const user: User = {
   id: 'u1',
@@ -116,5 +118,68 @@ describe('AuthService', () => {
 
     await expect(logout).rejects.toBeTruthy();
     expect(auth.user()).toEqual(user);
+  });
+
+  describe('when the server renders the page', () => {
+    /** What the server hands to the browser. Undefined when it has no answer. */
+    async function handedOver(
+      cookie: string,
+      answer?: (http: HttpTestingController) => void,
+    ): Promise<User | null | undefined> {
+      TestBed.overrideProvider(REQUEST, { useValue: { headers: new Map([['cookie', cookie]]) } });
+      const load = TestBed.inject(AuthService).loadSession();
+      answer?.(TestBed.inject(HttpTestingController));
+      await load;
+      return TestBed.inject(TransferState).get(SESSION_STATE, undefined as never);
+    }
+
+    beforeEach(() => {
+      TestBed.resetTestingModule().configureTestingModule({
+        providers: [
+          provideHttpClient(),
+          provideHttpClientTesting(),
+          { provide: NotifyService, useValue: notify },
+        ],
+      });
+    });
+
+    // The outer check looks at a controller that is gone by now.
+    afterEach(() => TestBed.inject(HttpTestingController).verify());
+
+    it('hands over the user', async () => {
+      const state = await handedOver('sid=s1', (http) =>
+        http.expectOne('/api/auth/session').flush({ user }),
+      );
+      expect(state).toEqual(user);
+    });
+
+    it('hands over that nobody is signed in, without asking when there is no session', async () => {
+      expect(await handedOver('theme=dark')).toBeNull();
+    });
+
+    it('hands over that the session has ended', async () => {
+      const state = await handedOver('sid=old', (http) =>
+        http
+          .expectOne('/api/auth/session')
+          .flush(unauthenticated, { status: 401, statusText: 'Unauthorized' }),
+      );
+      expect(state).toBeNull();
+    });
+
+    it('leaves it to the browser when the API does not answer', async () => {
+      const state = await handedOver('sid=s1', (http) =>
+        http.expectOne('/api/auth/session').error(new ProgressEvent('error')),
+      );
+      expect(state).toBeUndefined();
+    });
+  });
+
+  it.each([user, null])('takes over what the server found, once: %o', async (found) => {
+    const state = TestBed.inject(TransferState);
+    state.set(SESSION_STATE, found);
+    await auth.loadSession();
+
+    expect(auth.user()).toEqual(found);
+    expect(state.hasKey(SESSION_STATE)).toBe(false);
   });
 });

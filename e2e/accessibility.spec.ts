@@ -135,7 +135,11 @@ test('theme follows the system until one is chosen', async ({ page }) => {
 });
 
 test('theme shows before the app starts, even when storage is blocked', async ({ page }) => {
-  await page.route('**/main.js', (route) => route.abort());
+  let appIsBlocked = false;
+  await page.route('**/main.js', (route) => {
+    appIsBlocked = true;
+    return route.abort();
+  });
   await page.addInitScript(() => {
     Object.defineProperty(window, 'localStorage', {
       get: () => {
@@ -146,7 +150,9 @@ test('theme shows before the app starts, even when storage is blocked', async ({
   await page.emulateMedia({ colorScheme: 'dark' });
   await page.goto('/login');
 
-  await expect(page.locator('app-root')).toBeEmpty();
+  // From the server, which does not know the theme.
+  await expectHeading(page, 'Welcome');
+  expect(appIsBlocked).toBe(true);
   await expect(page.locator('html')).toContainClass('dark');
 });
 

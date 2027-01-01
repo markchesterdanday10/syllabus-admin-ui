@@ -36,8 +36,7 @@ export class CommentFormComponent {
     return body.touched() && body.invalid();
   });
 
-  protected async submit(event: Event): Promise<void> {
-    event.preventDefault();
+  protected async submit(): Promise<void> {
     let posted = false;
     await submitForm(
       this.form,
