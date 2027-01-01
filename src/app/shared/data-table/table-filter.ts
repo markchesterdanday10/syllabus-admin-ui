@@ -1,7 +1,7 @@
 import { Component, computed, input, output, viewChild } from '@angular/core';
 import { HlmLabel } from '@spartan-ng/helm/label';
 import { HlmSelect, HlmSelectImports } from '@spartan-ng/helm/select';
-import { TableFilter } from './table.model';
+import { TableFilter } from '../interface/table.interface';
 
 /** A select above the table. Its value is empty when the filter is off. */
 @Component({

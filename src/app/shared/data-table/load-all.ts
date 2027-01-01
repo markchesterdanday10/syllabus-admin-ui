@@ -1,6 +1,6 @@
 import { Page } from '../../core/models';
+import { TableQuery } from '../interface/table.interface';
 import { MAX_PAGE_SIZE } from './table-params';
-import { TableQuery } from './table.model';
 
 /** Loads every row that matches, page by page. `isCancelled` is asked before each page. */
 export async function loadAll<T>(

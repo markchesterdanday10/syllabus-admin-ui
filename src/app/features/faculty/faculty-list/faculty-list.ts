@@ -3,13 +3,13 @@ import { AuthService } from '../../../core/auth/auth.service';
 import { DEPARTMENT_LABELS, DEPARTMENTS, ROLE_LABELS, ROLES, User } from '../../../core/models';
 import { DataTable } from '../../../shared/data-table/data-table';
 import { TableCell } from '../../../shared/data-table/table-cell';
+import { formatDate } from '../../../shared/format';
 import {
   TableColumn,
   TableConfig,
   TableFilter,
   TableQuery,
-} from '../../../shared/data-table/table.model';
-import { formatDate } from '../../../shared/format';
+} from '../../../shared/interface/table.interface';
 import { PageHeader } from '../../../shared/page-header/page-header';
 import { FacultyService } from '../faculty.service';
 

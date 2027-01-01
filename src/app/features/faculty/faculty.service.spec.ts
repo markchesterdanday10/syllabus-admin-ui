@@ -3,7 +3,7 @@ import { HttpTestingController, provideHttpClientTesting } from '@angular/common
 import { TestBed } from '@angular/core/testing';
 import { AuthService } from '../../core/auth/auth.service';
 import { testUser } from '../../layout/test-user';
-import { TableQuery } from '../../shared/data-table/table.model';
+import { TableQuery } from '../../shared/interface/table.interface';
 import { FacultyService } from './faculty.service';
 
 const user = testUser();

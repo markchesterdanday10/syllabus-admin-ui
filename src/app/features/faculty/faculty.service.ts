@@ -4,8 +4,8 @@ import { firstValueFrom } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import { AuthService } from '../../core/auth/auth.service';
 import { Page, Syllabus, UpdateUserRequest, User } from '../../core/models';
-import { TableQuery } from '../../shared/data-table/table.model';
 import { toHttpParams } from '../../shared/data-table/table-params';
+import { TableQuery } from '../../shared/interface/table.interface';
 
 /** Everyone with an account, whatever their role. */
 @Service()

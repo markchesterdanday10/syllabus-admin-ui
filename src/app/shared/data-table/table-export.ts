@@ -6,9 +6,9 @@ import { HlmButton } from '@spartan-ng/helm/button';
 import { HlmSpinner } from '@spartan-ng/helm/spinner';
 import { Page } from '../../core/models';
 import { NotifyService } from '../../core/notify/notify.service';
+import { TableColumn, TableQuery } from '../interface/table.interface';
 import { toCsv } from './csv';
 import { loadAll } from './load-all';
-import { TableColumn, TableQuery } from './table.model';
 
 /** Downloads every row that matches the query, not only the page on screen. */
 @Component({

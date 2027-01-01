@@ -12,8 +12,8 @@ import {
   SyllabusStatus,
   SyllabusVersion,
 } from '../../core/models';
-import { TableQuery } from '../../shared/data-table/table.model';
 import { toHttpParams } from '../../shared/data-table/table-params';
+import { TableQuery } from '../../shared/interface/table.interface';
 
 @Service()
 export class SyllabiService {
