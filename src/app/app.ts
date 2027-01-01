@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { Messages } from './core/notify/messages';
+import { Messages } from './core/notify/messages/messages';
 
 @Component({
   imports: [Messages, RouterOutlet],

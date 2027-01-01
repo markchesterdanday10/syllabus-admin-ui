@@ -9,12 +9,10 @@ import {
 } from '@angular/core';
 import { toast } from '@spartan-ng/brain/sonner';
 import { HlmToaster } from '@spartan-ng/helm/sonner';
-import { Message } from '../../shared/interface/message.interface';
-import { ThemeService } from '../theme/theme.service';
-import { NotifyService } from './notify.service';
-
-/** Screen readers only announce text in a live region that was already there a moment ago. */
-export const LIVE_REGION_DELAY_MS = 150;
+import { Message } from '../../../shared/interface/message.interface';
+import { ThemeService } from '../../theme/theme.service';
+import { NotifyService } from '../notify.service';
+import { LIVE_REGION_DELAY_MS } from './messages.constant';
 
 /**
  * Shows the messages of `NotifyService`. It is loaded separately because spartan's toaster is large,
@@ -24,14 +22,7 @@ export const LIVE_REGION_DELAY_MS = 150;
   host: { popover: 'manual', '(focusin)': 'rememberFocus($event)' },
   imports: [HlmToaster],
   selector: 'app-messages',
-  template: `
-    <hlm-toaster
-      class="font-sans!"
-      position="bottom-center"
-      [theme]="theme.preference()"
-      [toastOptions]="options"
-    />
-  `,
+  templateUrl: './messages.html',
 })
 export class Messages {
   private readonly document = inject(DOCUMENT);
