@@ -5,6 +5,6 @@ import { HlmButton } from '@spartan-ng/helm/button';
 @Component({
   imports: [HlmButton, RouterLink],
   selector: 'app-not-found',
-  templateUrl: './not-found.html',
+  templateUrl: './not-found.component.html',
 })
-export class NotFound {}
+export class NotFoundComponent {}
