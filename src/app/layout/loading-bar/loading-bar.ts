@@ -3,22 +3,14 @@ import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { Router } from '@angular/router';
 import { HlmProgressImports } from '@spartan-ng/helm/progress';
 import { map, of, switchMap, timer } from 'rxjs';
-
-/** Long enough that quick page loads do not flash the bar. */
-export const LOADING_BAR_DELAY_MS = 250;
+import { LOADING_BAR_DELAY_MS } from './loading-bar.constant';
 
 /** Shown along the bottom edge of its positioned parent while a page takes long to load. */
 @Component({
   host: { class: 'absolute inset-x-0 bottom-0' },
   imports: [HlmProgressImports],
   selector: 'app-loading-bar',
-  template: `
-    @if (visible()) {
-      <hlm-progress class="flex rounded-none" aria-label="Loading page">
-        <hlm-progress-indicator />
-      </hlm-progress>
-    }
-  `,
+  templateUrl: './loading-bar.html',
 })
 export class LoadingBar {
   protected readonly visible = toSignal(
