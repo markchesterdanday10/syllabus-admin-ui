@@ -3,7 +3,8 @@ import { signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { Chart } from 'chart.js';
 import { BehaviorSubject } from 'rxjs';
-import { ThemePreference, ThemeService } from '../../../core/theme/theme.service';
+import { ThemeService } from '../../../core/theme/theme.service';
+import { ThemePreference } from '../../../shared/type/theme-preference.type';
 import { stubCanvas } from '../testing-canvas';
 import { BarChart } from './bar-chart';
 
