@@ -7,43 +7,13 @@ import { SubmitButton } from '../../../shared/forms/submit-button/submit-button'
 import { PasswordField } from '../../../shared/password-field/password-field';
 import { AccountService } from '../account.service';
 import { submitAndEmpty } from '../submit-and-empty';
-
-const EMPTY = { currentPassword: '', newPassword: '', confirmPassword: '' };
+import { EMPTY } from './password-form.constant';
 
 @Component({
   host: { class: 'mt-8 block border-t' },
   imports: [FormField, PasswordField, SubmitButton],
   selector: 'app-password-form',
-  template: `
-    <h2 class="mt-8 mb-3 text-base font-semibold">Password</h2>
-    <form class="mt-4 flex flex-col gap-4" novalidate (submit)="submit($event)">
-      <!-- Tells password managers which saved password to update. -->
-      <input hidden readonly autocomplete="username" [value]="email()" />
-
-      <app-password-field
-        label="Current password"
-        autocomplete="current-password"
-        [formField]="form.currentPassword"
-      />
-
-      <app-password-field
-        label="New password"
-        autocomplete="new-password"
-        [hint]="passwordHint"
-        [formField]="form.newPassword"
-      />
-
-      <app-password-field
-        label="Confirm new password"
-        autocomplete="new-password"
-        [formField]="form.confirmPassword"
-      />
-
-      <app-submit-button class="self-start" [pending]="form().submitting()">
-        Change password
-      </app-submit-button>
-    </form>
-  `,
+  templateUrl: './password-form.html',
 })
 export class PasswordForm {
   private readonly account = inject(AccountService);
