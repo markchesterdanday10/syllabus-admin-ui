@@ -1,0 +1,13 @@
+<app-page-header heading="School years">
+  @if (isAdmin()) {
+    <a hlmBtn routerLink="/school-years/new">Add school year</a>
+  }
+</app-page-header>
+<app-data-table
+  label="School years"
+  searchLabel="Search by title"
+  emptyMessage="No school years yet."
+  [config]="config"
+  [load]="load"
+  [exportName]="isAdmin() ? 'school-years' : undefined"
+/>

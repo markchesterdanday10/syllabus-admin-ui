@@ -8,25 +8,12 @@ import { DataTable } from '../../../shared/data-table/data-table';
 import { TableConfig, TableQuery } from '../../../shared/interface/table.interface';
 import { PageHeader } from '../../../shared/page-header/page-header';
 import { SchoolYearsService } from '../school-years.service';
+import { dateFormat } from './school-year-list.constant';
 
 @Component({
   imports: [DataTable, HlmButton, PageHeader, RouterLink],
   selector: 'app-school-year-list',
-  template: `
-    <app-page-header heading="School years">
-      @if (isAdmin()) {
-        <a hlmBtn routerLink="/school-years/new">Add school year</a>
-      }
-    </app-page-header>
-    <app-data-table
-      label="School years"
-      searchLabel="Search by title"
-      emptyMessage="No school years yet."
-      [config]="config"
-      [load]="load"
-      [exportName]="isAdmin() ? 'school-years' : undefined"
-    />
-  `,
+  templateUrl: './school-year-list.html',
 })
 export class SchoolYearList {
   private readonly auth = inject(AuthService);
@@ -71,10 +58,6 @@ export class SchoolYearList {
 
   protected readonly load = (query: TableQuery) => this.schoolYears.list(query);
 }
-
-// The value is read as midnight UTC, so it has to be shown in UTC to keep its day. Not Angular's
-// `formatDate`, which would add 11 kB to the initial bundle.
-const dateFormat = new Intl.DateTimeFormat('en-US', { dateStyle: 'medium', timeZone: 'UTC' });
 
 /** "Aug 1, 2026". */
 function formatCalendarDate(value: string): string {
