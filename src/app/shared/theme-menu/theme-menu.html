@@ -1,0 +1,29 @@
+<button
+  hlmBtn
+  variant="ghost"
+  size="icon-lg"
+  type="button"
+  hlmTooltip="Theme"
+  align="end"
+  [attr.aria-label]="'Theme: ' + selected().label"
+  [hlmDropdownMenuTrigger]="menu"
+>
+  <ng-icon [name]="selected().icon" />
+</button>
+<ng-template #menu>
+  <hlm-dropdown-menu aria-label="Theme">
+    @for (option of options; track option.value) {
+      <button
+        hlmDropdownMenuRadio
+        type="button"
+        [checked]="option.value === selected().value"
+        [keepOpen]="false"
+        (triggered)="theme.setPreference(option.value)"
+      >
+        <ng-icon [name]="option.icon" />
+        {{ option.label }}
+        <hlm-dropdown-menu-radio-indicator />
+      </button>
+    }
+  </hlm-dropdown-menu>
+</ng-template>
