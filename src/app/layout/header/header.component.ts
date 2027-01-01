@@ -5,26 +5,26 @@ import { HlmInputGroupImports } from '@spartan-ng/helm/input-group';
 import { HlmSeparator } from '@spartan-ng/helm/separator';
 import { HlmSidebarService, HlmSidebarTrigger } from '@spartan-ng/helm/sidebar';
 import { ThemeMenu } from '../../shared/theme-menu/theme-menu';
-import { Breadcrumb } from '../breadcrumb/breadcrumb';
-import { LoadingBar } from '../loading-bar/loading-bar';
-import { NotificationsMenu } from '../notifications-menu/notifications-menu';
+import { BreadcrumbComponent } from '../breadcrumb/breadcrumb.component';
+import { LoadingBarComponent } from '../loading-bar/loading-bar.component';
+import { NotificationsMenuComponent } from '../notifications-menu/notifications-menu.component';
 
 @Component({
   imports: [
-    Breadcrumb,
+    BreadcrumbComponent,
     HlmInputGroupImports,
     HlmSeparator,
     HlmSidebarTrigger,
-    LoadingBar,
+    LoadingBarComponent,
     NgIcon,
-    NotificationsMenu,
+    NotificationsMenuComponent,
     ThemeMenu,
   ],
   providers: [provideIcons({ lucideSearch })],
   selector: 'app-header',
-  templateUrl: './header.html',
+  templateUrl: './header.component.html',
 })
-export class Header {
+export class HeaderComponent {
   private readonly sidebar = inject(HlmSidebarService);
 
   protected readonly expanded = computed(() =>

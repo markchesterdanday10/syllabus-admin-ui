@@ -5,13 +5,13 @@ import { AuthService } from '../../core/auth/auth.service';
 import { Role } from '../../core/models';
 import { textOf } from '../../shared/testing';
 import { testUser } from '../test-user';
-import { Sidebar } from './sidebar';
+import { SidebarComponent } from './sidebar.component';
 
 @Component({ template: '' })
 class Page {}
 
-describe('Sidebar', () => {
-  let fixture: ComponentFixture<Sidebar>;
+describe('SidebarComponent', () => {
+  let fixture: ComponentFixture<SidebarComponent>;
 
   async function render(role: Role, url = '/'): Promise<HTMLElement> {
     TestBed.configureTestingModule({
@@ -20,7 +20,7 @@ describe('Sidebar', () => {
         { provide: AuthService, useValue: {} },
       ],
     });
-    fixture = TestBed.createComponent(Sidebar);
+    fixture = TestBed.createComponent(SidebarComponent);
     fixture.componentRef.setInput('user', testUser({ role }));
     await TestBed.inject(Router).navigateByUrl(url);
     await fixture.whenStable();

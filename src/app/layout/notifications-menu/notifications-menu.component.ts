@@ -28,9 +28,9 @@ import { NotificationsService } from '../notifications.service';
   imports: [HlmButton, HlmDropdownMenuImports, NgIcon, RouterLink],
   providers: [provideIcons({ lucideBell, lucideCheckCheck })],
   selector: 'app-notifications-menu',
-  templateUrl: './notifications-menu.html',
+  templateUrl: './notifications-menu.component.html',
 })
-export class NotificationsMenu {
+export class NotificationsMenuComponent {
   private readonly document = inject(DOCUMENT);
   private readonly notify = inject(NotifyService);
   private readonly service = inject(NotificationsService);

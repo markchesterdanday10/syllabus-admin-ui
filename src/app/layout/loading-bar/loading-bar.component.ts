@@ -10,9 +10,9 @@ import { LOADING_BAR_DELAY_MS } from './loading-bar.constant';
   host: { class: 'absolute inset-x-0 bottom-0' },
   imports: [HlmProgressImports],
   selector: 'app-loading-bar',
-  templateUrl: './loading-bar.html',
+  templateUrl: './loading-bar.component.html',
 })
-export class LoadingBar {
+export class LoadingBarComponent {
   protected readonly visible = toSignal(
     toObservable(inject(Router).currentNavigation).pipe(
       switchMap((navigation) =>

@@ -14,9 +14,9 @@ import { ConfirmService } from '../../shared/confirm-dialog/confirm.service';
   imports: [Avatar, HlmDropdownMenuImports, HlmSidebarMenuButton, NgIcon, RouterLink],
   providers: [provideIcons({ lucideChevronsUpDown, lucideCircleUser, lucideLogOut })],
   selector: 'app-user-menu',
-  templateUrl: './user-menu.html',
+  templateUrl: './user-menu.component.html',
 })
-export class UserMenu {
+export class UserMenuComponent {
   private readonly auth = inject(AuthService);
   private readonly confirm = inject(ConfirmService);
   private readonly router = inject(Router);

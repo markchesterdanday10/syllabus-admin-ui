@@ -1,13 +1,13 @@
 import { Component } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { Router, provideRouter } from '@angular/router';
-import { Breadcrumb } from './breadcrumb';
+import { BreadcrumbComponent } from './breadcrumb.component';
 
 @Component({ template: '' })
 class Page {}
 
-describe('Breadcrumb', () => {
-  let fixture: ComponentFixture<Breadcrumb>;
+describe('BreadcrumbComponent', () => {
+  let fixture: ComponentFixture<BreadcrumbComponent>;
 
   async function render(url: string): Promise<HTMLElement> {
     TestBed.configureTestingModule({
@@ -32,7 +32,7 @@ describe('Breadcrumb', () => {
       ],
     });
     await TestBed.inject(Router).navigateByUrl(url);
-    fixture = TestBed.createComponent(Breadcrumb);
+    fixture = TestBed.createComponent(BreadcrumbComponent);
     await fixture.whenStable();
     return fixture.nativeElement as HTMLElement;
   }

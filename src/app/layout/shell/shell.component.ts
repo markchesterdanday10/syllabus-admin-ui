@@ -19,19 +19,19 @@ import {
 import { HlmSidebarService, HlmSidebarWrapper } from '@spartan-ng/helm/sidebar';
 import { AuthService } from '../../core/auth/auth.service';
 import { User } from '../../core/models';
-import { Header } from '../header/header';
-import { Sidebar } from '../sidebar/sidebar';
+import { HeaderComponent } from '../header/header.component';
+import { SidebarComponent } from '../sidebar/sidebar.component';
 
 /**
  * The frame around every signed-in page. It follows spartan's block "A sidebar with a sticky header":
  * https://spartan.ng/blocks/sidebar
  */
 @Component({
-  imports: [CdkScrollable, Header, HlmSidebarWrapper, RouterOutlet, Sidebar],
+  imports: [CdkScrollable, HeaderComponent, HlmSidebarWrapper, RouterOutlet, SidebarComponent],
   selector: 'app-shell',
-  templateUrl: './shell.html',
+  templateUrl: './shell.component.html',
 })
-export class Shell {
+export class ShellComponent {
   private readonly auth = inject(AuthService);
   private readonly injector = inject(Injector);
   private readonly router = inject(Router);
